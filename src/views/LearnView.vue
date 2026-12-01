@@ -1,24 +1,31 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import { RouterLink } from 'vue-router'
 import FlashCard from '@/components/FlashCard.vue'
 import MultipleChoice from '@/components/MultipleChoice.vue'
+import TypedAnswer from '@/components/TypedAnswer.vue'
 import { loadDeck } from '@/services/deckService'
 import type { Card } from '@/types/deck'
 
 // Temporary: walks through the git deck in order.
 // Real session logic with open/known piles follows in building block 4.
-const cards = ref<Card[]>([])
+const allCards = ref<Card[]>([])
 const index = ref(0)
 const error = ref('')
 // Temporary switch for trying out the modes. Moves to the start page in block 5.
-const mode = ref<'flashcard' | 'multipleChoice'>('flashcard')
+const mode = ref<'flashcard' | 'multipleChoice' | 'typed'>('flashcard')
 
+// Typed mode only uses cards that have accepted inputs.
+const cards = computed(() =>
+  mode.value === 'typed' ? allCards.value.filter((c) => c.typedAnswers.length) : allCards.value,
+)
 const current = computed(() => cards.value[index.value])
+
+watch(mode, () => (index.value = 0))
 
 onMounted(async () => {
   try {
-    cards.value = (await loadDeck('git.json')).cards
+    allCards.value = (await loadDeck('git.json')).cards
   } catch (e) {
     error.value = e instanceof Error ? e.message : 'Unknown error'
   }
@@ -38,6 +45,7 @@ function next(): void {
       <select v-model="mode">
         <option value="flashcard">Flashcard</option>
         <option value="multipleChoice">Multiple choice</option>
+        <option value="typed">Typed answer</option>
       </select>
     </label>
     <p v-if="error" role="alert">{{ error }}</p>
@@ -48,6 +56,13 @@ function next(): void {
         :question="current.question"
         :answer="current.answer"
         :choices="current.choices"
+        :explanation="current.explanation"
+        @grade="next"
+      />
+      <TypedAnswer
+        v-else-if="mode === 'typed'"
+        :question="current.question"
+        :accepted-answers="current.typedAnswers"
         :explanation="current.explanation"
         @grade="next"
       />
