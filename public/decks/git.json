@@ -1,0 +1,370 @@
+{
+  "version": 1,
+  "id": "git",
+  "title": "Git & GitHub",
+  "description": "Grundlagen der Versionsverwaltung mit Git und der Zusammenarbeit über GitHub.",
+  "language": "de",
+  "cards": [
+    {
+      "id": "git-001",
+      "question": "Was ist der Unterschied zwischen Git und GitHub?",
+      "answer": "Git ist ein Versionsverwaltungssystem, das lokal läuft. GitHub ist eine Plattform, die Git-Repositories online hostet und Funktionen für Zusammenarbeit bietet.",
+      "explanation": "Git funktioniert auch ganz ohne GitHub. GitHub ergänzt Dinge wie Pull Requests, Issues und Actions. Alternativen sind GitLab und Bitbucket.",
+      "choices": [
+        "Git ist die kostenpflichtige Version von GitHub.",
+        "GitHub ist ein Befehl innerhalb von Git, um Code hochzuladen.",
+        "Beides ist dasselbe, GitHub ist nur der neuere Name."
+      ],
+      "typedAnswers": [],
+      "terms": ["term-git-repository", "term-git-remote"],
+      "level": 1
+    },
+    {
+      "id": "git-002",
+      "question": "Was ist ein Repository?",
+      "answer": "Ein Projektordner, dessen Dateien und komplette Änderungsgeschichte von Git verwaltet werden.",
+      "explanation": "Die Geschichte liegt im versteckten Ordner .git. Ein Repository kann lokal und zusätzlich als Remote, zum Beispiel auf GitHub, existieren.",
+      "choices": [
+        "Ein Server, auf dem Git installiert ist.",
+        "Eine Liste aller Branches eines Projekts.",
+        "Eine Sicherungskopie, die GitHub automatisch anlegt."
+      ],
+      "typedAnswers": [],
+      "terms": ["term-git-repository"],
+      "level": 1
+    },
+    {
+      "id": "git-003",
+      "question": "Mit welchem Befehl legst du in einem Ordner ein neues Git-Repository an?",
+      "answer": "git init",
+      "explanation": "git init erstellt den Ordner .git. Ab dann kann Git Änderungen im Projekt verfolgen.",
+      "choices": ["git start", "git new", "git create"],
+      "typedAnswers": ["git init"],
+      "terms": ["term-git-repository"],
+      "level": 1
+    },
+    {
+      "id": "git-004",
+      "question": "Was ist der Unterschied zwischen git add, git commit und git push?",
+      "answer": "git add legt Änderungen in die Staging Area, git commit speichert sie als Version im lokalen Repository, git push lädt die Commits zum Remote hoch.",
+      "explanation": "Die drei Schritte trennen Auswählen, Speichern und Teilen. So kannst du entscheiden, welche Änderungen in einen Commit kommen, und erst später hochladen.",
+      "choices": [
+        "git add lädt Dateien hoch, git commit prüft sie, git push speichert sie lokal.",
+        "Alle drei laden Änderungen zu GitHub, nur in unterschiedlicher Geschwindigkeit.",
+        "git add erstellt einen Branch, git commit wechselt ihn, git push löscht ihn."
+      ],
+      "typedAnswers": [],
+      "terms": ["term-git-staging-area", "term-git-commit", "term-git-remote"],
+      "level": 1
+    },
+    {
+      "id": "git-005",
+      "question": "Mit welchem Befehl fügst du alle geänderten Dateien zur Staging Area hinzu?",
+      "answer": "git add .",
+      "explanation": "Der Punkt steht für das aktuelle Verzeichnis mit allen Unterordnern. git add -A erfasst zusätzlich gelöschte Dateien im ganzen Repository.",
+      "choices": ["git add *all", "git stage --everything", "git commit ."],
+      "typedAnswers": ["git add .", "git add -A", "git add --all"],
+      "terms": ["term-git-staging-area"],
+      "level": 1
+    },
+    {
+      "id": "git-006",
+      "question": "Wie erstellst du einen Commit mit der Nachricht \"fix typo\" in einem Befehl?",
+      "answer": "git commit -m \"fix typo\"",
+      "explanation": "-m steht für message. Ohne -m öffnet Git einen Editor für die Nachricht.",
+      "choices": [
+        "git save \"fix typo\"",
+        "git commit --name \"fix typo\"",
+        "git push -m \"fix typo\""
+      ],
+      "typedAnswers": [
+        "git commit -m \"fix typo\"",
+        "git commit -m 'fix typo'",
+        "git commit --message \"fix typo\""
+      ],
+      "terms": ["term-git-commit"],
+      "level": 1
+    },
+    {
+      "id": "git-007",
+      "question": "Welcher Befehl zeigt dir, welche Dateien geändert, gestaged oder noch nicht verfolgt sind?",
+      "answer": "git status",
+      "explanation": "git status ist der wichtigste Befehl zur Orientierung. Er verändert nichts und kann jederzeit ausgeführt werden.",
+      "choices": ["git log", "git diff", "git show"],
+      "typedAnswers": ["git status"],
+      "terms": ["term-git-staging-area"],
+      "level": 1
+    },
+    {
+      "id": "git-008",
+      "question": "Welcher Befehl zeigt die Liste der bisherigen Commits?",
+      "answer": "git log",
+      "explanation": "git log zeigt Autor, Datum, Nachricht und Hash jedes Commits. git log --oneline zeigt eine kompakte Liste.",
+      "choices": ["git history", "git status", "git commits"],
+      "typedAnswers": ["git log", "git log --oneline"],
+      "terms": ["term-git-commit"],
+      "level": 1
+    },
+    {
+      "id": "git-009",
+      "question": "Wofür ist git diff da?",
+      "answer": "Es zeigt die genauen Zeilenänderungen zwischen Arbeitsstand, Staging Area oder Commits.",
+      "explanation": "Ohne Zusatz zeigt git diff Änderungen, die noch nicht gestaged sind. git diff --staged zeigt, was im nächsten Commit landen würde.",
+      "choices": [
+        "Es vergleicht zwei Repositories auf GitHub.",
+        "Es löscht Änderungen, die sich von main unterscheiden.",
+        "Es zeigt, welche Branches es gibt."
+      ],
+      "typedAnswers": [],
+      "terms": ["term-git-staging-area"],
+      "level": 1
+    },
+    {
+      "id": "git-010",
+      "question": "Wofür ist die Datei .gitignore da?",
+      "answer": "Sie listet Dateien und Ordner, die Git nicht verfolgen soll, zum Beispiel node_modules, Build-Ordner oder .env.",
+      "explanation": "So landen keine Secrets, großen Abhängigkeiten oder erzeugten Dateien im Repository. Dateien, die schon committet sind, ignoriert Git dadurch aber nicht nachträglich.",
+      "choices": [
+        "Sie enthält Dateien, die bei einem Merge Conflict ignoriert werden.",
+        "Sie schützt Dateien vor dem Löschen.",
+        "Sie listet Nutzer, die keinen Zugriff auf das Repository haben."
+      ],
+      "typedAnswers": [],
+      "terms": [],
+      "level": 1
+    },
+    {
+      "id": "git-011",
+      "question": "Was ist ein Branch und wann verwendet man ihn?",
+      "answer": "Ein eigener Entwicklungszweig, in dem man an einem Feature oder Fix arbeitet, ohne den Hauptzweig zu verändern.",
+      "explanation": "Technisch ist ein Branch nur ein Zeiger auf einen Commit. Deshalb sind Branches in Git schnell und günstig. Fertige Arbeit wird per Merge oder Pull Request zurückgeführt.",
+      "choices": [
+        "Eine Kopie des Repositorys auf einem anderen Server.",
+        "Eine Sicherung, die Git vor jedem Commit anlegt.",
+        "Ein Ordner, in dem Tests abgelegt werden."
+      ],
+      "typedAnswers": [],
+      "terms": ["term-git-branch", "term-git-merge"],
+      "level": 1
+    },
+    {
+      "id": "git-012",
+      "question": "Mit welchem Befehl erstellst du den Branch feature-login und wechselst gleichzeitig dorthin?",
+      "answer": "git switch -c feature-login",
+      "explanation": "git switch ist der neuere Befehl für Branches, -c steht für create. Der ältere Weg git checkout -b funktioniert genauso.",
+      "choices": [
+        "git branch --go feature-login",
+        "git new feature-login",
+        "git merge feature-login"
+      ],
+      "typedAnswers": ["git switch -c feature-login", "git checkout -b feature-login"],
+      "terms": ["term-git-branch"],
+      "level": 1
+    },
+    {
+      "id": "git-013",
+      "question": "Mit welchem Befehl wechselst du auf den bestehenden Branch main?",
+      "answer": "git switch main",
+      "explanation": "Vor dem Wechsel sollten offene Änderungen committet oder mit git stash beiseitegelegt sein, sonst blockiert Git den Wechsel bei Konflikten.",
+      "choices": ["git go main", "git branch main", "git pull main"],
+      "typedAnswers": ["git switch main", "git checkout main"],
+      "terms": ["term-git-branch"],
+      "level": 1
+    },
+    {
+      "id": "git-014",
+      "question": "Was ist der Unterschied zwischen git pull und git fetch?",
+      "answer": "git fetch lädt neue Commits vom Remote, ohne sie einzuarbeiten. git pull macht fetch und führt die Änderungen danach direkt mit dem eigenen Branch zusammen.",
+      "explanation": "fetch ist gefahrlos, weil dein Arbeitsstand unverändert bleibt. Du kannst dir erst ansehen, was neu ist.",
+      "choices": [
+        "git pull lädt nur herunter, git fetch führt zusätzlich zusammen.",
+        "git fetch lädt hoch, git pull lädt herunter.",
+        "Beide machen dasselbe, fetch ist nur der ältere Name."
+      ],
+      "typedAnswers": [],
+      "terms": ["term-git-remote", "term-git-merge"],
+      "level": 2
+    },
+    {
+      "id": "git-015",
+      "question": "Was ist ein Pull Request und wozu dient er?",
+      "answer": "Eine Anfrage auf GitHub, Änderungen aus einem Branch in einen anderen zu übernehmen. Andere können den Code vorher prüfen und kommentieren.",
+      "explanation": "Pull Requests sind der übliche Weg für Code Reviews im Team. Oft laufen dabei auch automatische Tests. Bei GitLab heißt das Gleiche Merge Request.",
+      "choices": [
+        "Ein Befehl, mit dem man Code von GitHub herunterlädt.",
+        "Eine Anfrage, Schreibrechte für ein Repository zu bekommen.",
+        "Eine automatische Sicherung vor dem Push."
+      ],
+      "typedAnswers": [],
+      "terms": ["term-git-pull-request", "term-git-code-review"],
+      "level": 1
+    },
+    {
+      "id": "git-016",
+      "question": "Was ist ein Merge Conflict und wie löst man ihn?",
+      "answer": "Er entsteht, wenn zwei Branches dieselben Zeilen unterschiedlich geändert haben. Man entscheidet in der Datei, welche Fassung bleibt, entfernt die Konfliktmarker und committet das Ergebnis.",
+      "explanation": "Git markiert die Stellen mit <<<<<<<, ======= und >>>>>>>. Editoren wie VS Code zeigen Buttons zum Übernehmen einer oder beider Fassungen.",
+      "choices": [
+        "Er entsteht, wenn zwei Personen gleichzeitig pushen. Git löst ihn automatisch.",
+        "Er entsteht, wenn ein Branch gelöscht wird. Man legt ihn neu an.",
+        "Er entsteht bei fehlenden Rechten. Man fragt den Admin um Zugriff."
+      ],
+      "typedAnswers": [],
+      "terms": ["term-git-merge"],
+      "level": 2
+    },
+    {
+      "id": "git-017",
+      "question": "Was ist der Unterschied zwischen Merge und Rebase?",
+      "answer": "Merge führt Branches mit einem zusätzlichen Merge-Commit zusammen und erhält die Geschichte. Rebase setzt die eigenen Commits auf den neuesten Stand des Zielbranches und erzeugt eine gerade Geschichte.",
+      "explanation": "Rebase schreibt Commits neu. Deshalb gilt die Regel: keine Branches rebasen, die andere schon nutzen.",
+      "choices": [
+        "Merge löscht den Branch, Rebase behält ihn.",
+        "Rebase funktioniert nur auf GitHub, Merge nur lokal.",
+        "Beides ist identisch, Rebase ist nur schneller."
+      ],
+      "typedAnswers": [],
+      "terms": ["term-git-merge"],
+      "level": 3
+    },
+    {
+      "id": "git-018",
+      "question": "Was ist der Unterschied zwischen git revert und git reset?",
+      "answer": "git revert erstellt einen neuen Commit, der einen alten rückgängig macht. git reset setzt den Branch auf einen früheren Commit zurück und kann Commits aus der Geschichte entfernen.",
+      "explanation": "revert ist sicher für bereits gepushte Commits, weil die Geschichte erhalten bleibt. reset eignet sich für lokale Commits, die noch niemand hat.",
+      "choices": [
+        "git revert löscht Dateien, git reset stellt sie wieder her.",
+        "git reset erstellt einen neuen Commit, git revert entfernt alte Commits.",
+        "Beide setzen nur die Staging Area zurück."
+      ],
+      "typedAnswers": [],
+      "terms": ["term-git-commit"],
+      "level": 2
+    },
+    {
+      "id": "git-019",
+      "question": "Was ist der Unterschied zwischen Fork und Clone?",
+      "answer": "Ein Fork ist eine eigene Kopie eines fremden Repositorys auf GitHub. Ein Clone ist eine lokale Kopie eines Repositorys auf dem eigenen Rechner.",
+      "explanation": "In Open-Source-Projekten forkt man oft zuerst, klont dann den Fork und schickt Änderungen per Pull Request an das Original.",
+      "choices": [
+        "Ein Fork ist lokal, ein Clone liegt auf GitHub.",
+        "Ein Clone kopiert nur den main-Branch, ein Fork alle Branches lokal.",
+        "Beides ist dasselbe, Fork ist nur der Begriff bei GitHub."
+      ],
+      "typedAnswers": [],
+      "terms": ["term-git-remote", "term-git-pull-request"],
+      "level": 1
+    },
+    {
+      "id": "git-020",
+      "question": "Mit welchem Befehl lädst du ein Repository von einer URL auf deinen Rechner?",
+      "answer": "git clone <url>",
+      "explanation": "git clone legt einen neuen Ordner an, lädt die komplette Geschichte und richtet das Remote origin automatisch ein.",
+      "choices": ["git pull <url>", "git download <url>", "git fork <url>"],
+      "typedAnswers": ["git clone <url>", "git clone"],
+      "terms": ["term-git-remote"],
+      "level": 1
+    },
+    {
+      "id": "git-021",
+      "question": "Wofür ist git stash da?",
+      "answer": "Es legt unfertige Änderungen vorübergehend beiseite, damit man zum Beispiel den Branch wechseln kann. Mit git stash pop holt man sie zurück.",
+      "explanation": "Praktisch, wenn ein dringender Fix dazwischenkommt und der aktuelle Stand noch nicht commit-reif ist.",
+      "choices": [
+        "Es löscht alle ungespeicherten Änderungen dauerhaft.",
+        "Es lädt Änderungen in einen Branch auf GitHub.",
+        "Es fasst mehrere Commits zu einem zusammen."
+      ],
+      "typedAnswers": [],
+      "terms": [],
+      "level": 2
+    },
+    {
+      "id": "git-022",
+      "question": "Was ist origin?",
+      "answer": "Der Standardname für das Remote-Repository, von dem man geklont hat oder das man als Erstes hinzugefügt hat.",
+      "explanation": "origin ist nur ein Name, kein fester Begriff. git remote -v zeigt alle Remotes mit ihren Adressen.",
+      "choices": [
+        "Der erste Commit eines Repositorys.",
+        "Der Hauptbranch eines Projekts.",
+        "Der Ordner, in dem Git seine Daten speichert."
+      ],
+      "typedAnswers": [],
+      "terms": ["term-git-remote"],
+      "level": 1
+    },
+    {
+      "id": "git-023",
+      "question": "Was macht eine gute Commit-Nachricht aus?",
+      "answer": "Sie beschreibt kurz und konkret, was die Änderung bewirkt, zum Beispiel nach Conventional Commits: feat: add login form.",
+      "explanation": "Gute Nachrichten machen die Geschichte lesbar. Präfixe wie feat, fix, docs oder refactor zeigen die Art der Änderung auf einen Blick.",
+      "choices": [
+        "Sie ist möglichst lang und listet jede geänderte Datei auf.",
+        "Sie enthält Datum und Uhrzeit, weil Git diese nicht speichert.",
+        "Sie ist egal, solange der Code funktioniert."
+      ],
+      "typedAnswers": [],
+      "terms": ["term-git-commit"],
+      "level": 1
+    },
+    {
+      "id": "git-024",
+      "question": "Wie lädst du einen neuen lokalen Branch feature-login zum ersten Mal zu origin hoch und verknüpfst ihn?",
+      "answer": "git push -u origin feature-login",
+      "explanation": "-u setzt den Upstream. Danach reichen git push und git pull ohne weitere Angaben.",
+      "choices": [
+        "git upload feature-login",
+        "git push --new feature-login",
+        "git commit -u origin feature-login"
+      ],
+      "typedAnswers": [
+        "git push -u origin feature-login",
+        "git push --set-upstream origin feature-login"
+      ],
+      "terms": ["term-git-remote", "term-git-branch"],
+      "level": 2
+    }
+  ],
+  "terms": [
+    {
+      "id": "term-git-repository",
+      "term": "Repository",
+      "definition": "Ein Projekt samt seiner kompletten Änderungsgeschichte, verwaltet von Git."
+    },
+    {
+      "id": "term-git-commit",
+      "term": "Commit",
+      "definition": "Ein gespeicherter Stand des Projekts mit Nachricht, Autor, Zeitpunkt und eindeutigem Hash."
+    },
+    {
+      "id": "term-git-staging-area",
+      "term": "Staging Area",
+      "definition": "Zwischenbereich, in dem man die Änderungen sammelt, die in den nächsten Commit kommen sollen."
+    },
+    {
+      "id": "term-git-branch",
+      "term": "Branch",
+      "definition": "Ein eigener Entwicklungszweig. Technisch ein Zeiger auf einen Commit."
+    },
+    {
+      "id": "term-git-merge",
+      "term": "Merge",
+      "definition": "Das Zusammenführen der Änderungen aus einem Branch in einen anderen."
+    },
+    {
+      "id": "term-git-remote",
+      "term": "Remote",
+      "definition": "Eine entfernte Kopie des Repositorys, zum Beispiel auf GitHub, mit der man Commits austauscht."
+    },
+    {
+      "id": "term-git-pull-request",
+      "term": "Pull Request",
+      "definition": "Anfrage auf GitHub, Änderungen aus einem Branch in einen anderen zu übernehmen, meist verbunden mit einem Code Review."
+    },
+    {
+      "id": "term-git-code-review",
+      "term": "Code Review",
+      "definition": "Prüfung von Code durch andere Entwickler, bevor er übernommen wird."
+    }
+  ]
+}

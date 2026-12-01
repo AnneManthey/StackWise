@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "decks": [
+    {
+      "id": "git",
+      "title": "Git & GitHub",
+      "description": "Grundlagen der Versionsverwaltung mit Git und der Zusammenarbeit über GitHub.",
+      "file": "git.json"
+    }
+  ]
+}
