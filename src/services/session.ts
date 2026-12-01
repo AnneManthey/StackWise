@@ -58,6 +58,31 @@ export function isFinished(session: SessionProgress): boolean {
   return session.open.length === 0
 }
 
+/**
+ * Checks whether a saved session can be continued: same format version,
+ * same decks, same mode and not finished yet.
+ */
+export function canResume(
+  saved: SessionProgress | null,
+  deckIds: string[],
+  mode: LearnMode,
+): saved is SessionProgress {
+  if (!saved || saved.version !== PROGRESS_FORMAT_VERSION) return false
+  const sameDecks = [...saved.deckIds].sort().join() === [...deckIds].sort().join()
+  return sameDecks && saved.mode === mode && !isFinished(saved)
+}
+
+/**
+ * Aligns a saved session with the current deck content:
+ * removed items are dropped, new items are added to the open pile.
+ */
+export function syncWithItems(session: SessionProgress, itemIds: string[]): SessionProgress {
+  const current = new Set(itemIds)
+  const known = session.known.filter((id) => current.has(id))
+  const knownSet = new Set(known)
+  return { ...session, known, open: itemIds.filter((id) => !knownSet.has(id)) }
+}
+
 /** Moves all items back to the open pile, keeping decks and mode. */
 export function restartSession(session: SessionProgress): SessionProgress {
   return createSession(session.deckIds, [...session.known, ...session.open], session.mode)

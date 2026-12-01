@@ -1,5 +1,36 @@
 import { describe, expect, it } from 'vitest'
-import { createSession, isFinished, pickNext, recordAnswer, restartSession } from '../session'
+import {
+  canResume,
+  createSession,
+  isFinished,
+  pickNext,
+  recordAnswer,
+  restartSession,
+  syncWithItems,
+} from '../session'
+
+describe('canResume', () => {
+  it('accepts an unfinished session with the same decks and mode', () => {
+    const saved = createSession(['git', 'css'], ['a'], 'typed')
+    expect(canResume(saved, ['css', 'git'], 'typed')).toBe(true)
+  })
+
+  it('rejects a different mode, other decks or a finished session', () => {
+    const saved = createSession(['git'], ['a'], 'typed')
+    expect(canResume(saved, ['git'], 'flashcard')).toBe(false)
+    expect(canResume(saved, ['css'], 'typed')).toBe(false)
+    expect(canResume(recordAnswer(saved, 'a', true), ['git'], 'typed')).toBe(false)
+  })
+})
+
+describe('syncWithItems', () => {
+  it('drops removed items and adds new ones to open', () => {
+    const saved = recordAnswer(createSession(['git'], ['a', 'b'], 'flashcard'), 'a', true)
+    const synced = syncWithItems(saved, ['a', 'c'])
+    expect(synced.known).toEqual(['a'])
+    expect(synced.open).toEqual(['c'])
+  })
+})
 
 /** Session with three open items. */
 function newSession() {

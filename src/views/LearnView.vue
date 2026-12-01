@@ -45,6 +45,7 @@ watch(
       </select>
     </label>
     <p v-if="error" role="alert">{{ error }}</p>
+    <p v-if="store.saveError" role="alert">{{ store.saveError }}</p>
     <template v-else-if="store.current">
       <p>Known {{ store.knownCount }} of {{ store.total }}</p>
       <MultipleChoice

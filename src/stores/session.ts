@@ -1,58 +1,83 @@
 import { computed, ref } from 'vue'
 import { defineStore } from 'pinia'
 import { loadDeck } from '@/services/deckService'
+import { IndexedDbProgressStore } from '@/services/indexedDbProgressStore'
+import { MemoryProgressStore, type ProgressStore } from '@/services/progressStore'
 import {
+  canResume,
   createSession,
+  DEFAULT_PROFILE_ID,
   isFinished,
   pickNext,
   recordAnswer,
   restartSession,
+  syncWithItems,
 } from '@/services/session'
 import type { Card } from '@/types/deck'
 import type { LearnMode, SessionProgress } from '@/types/progress'
 
+// Falls back to memory where IndexedDB is missing, e.g. in tests.
+const progressStore: ProgressStore =
+  typeof indexedDB === 'undefined' ? new MemoryProgressStore() : new IndexedDbProgressStore()
+
 /**
  * Holds the running learning session: loaded cards, piles and the current card.
- * Components read from here instead of keeping their own state.
+ * Every change is saved, so a session can be continued after a reload.
  */
 export const useSessionStore = defineStore('session', () => {
   const session = ref<SessionProgress | null>(null)
   const cards = ref<Map<string, Card>>(new Map())
   const currentId = ref<string | undefined>()
+  const saveError = ref('')
 
   const current = computed(() => (currentId.value ? cards.value.get(currentId.value) : undefined))
   const finished = computed(() => (session.value ? isFinished(session.value) : false))
   const total = computed(() => cards.value.size)
   const knownCount = computed(() => session.value?.known.length ?? 0)
 
-  /** Loads the decks and starts a new session with all matching cards. */
+  /** Loads the decks, then continues a saved session or starts a new one. */
   async function start(deckFiles: string[], mode: LearnMode): Promise<void> {
     const decks = await Promise.all(deckFiles.map(loadDeck))
     const usable = decks.flatMap((d) => d.cards).filter((c) => fitsMode(c, mode))
     cards.value = new Map(usable.map((c) => [c.id, c]))
-    session.value = createSession(
-      decks.map((d) => d.id),
-      [...cards.value.keys()],
-      mode,
-    )
+    const deckIds = decks.map((d) => d.id)
+    const itemIds = [...cards.value.keys()]
+    const saved = await progressStore.load(DEFAULT_PROFILE_ID)
+    session.value = canResume(saved, deckIds, mode)
+      ? syncWithItems(saved, itemIds)
+      : createSession(deckIds, itemIds, mode)
     currentId.value = pickNext(session.value)
+    await persist()
   }
 
   /** Records the answer for the current card and moves on. */
-  function grade(correct: boolean): void {
+  async function grade(correct: boolean): Promise<void> {
     if (!session.value || !currentId.value) return
     session.value = recordAnswer(session.value, currentId.value, correct)
     currentId.value = pickNext(session.value, currentId.value)
+    await persist()
   }
 
   /** Puts all cards back into the open pile. */
-  function restart(): void {
+  async function restart(): Promise<void> {
     if (!session.value) return
     session.value = restartSession(session.value)
     currentId.value = pickNext(session.value)
+    await persist()
   }
 
-  return { session, current, finished, total, knownCount, start, grade, restart }
+  /** Saves the session. A failure is shown, but learning goes on. */
+  async function persist(): Promise<void> {
+    if (!session.value) return
+    try {
+      await progressStore.save(session.value)
+      saveError.value = ''
+    } catch {
+      saveError.value = 'Progress could not be saved.'
+    }
+  }
+
+  return { session, current, finished, total, knownCount, saveError, start, grade, restart }
 })
 
 /** Typed mode only works for cards with accepted inputs. */
