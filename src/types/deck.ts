@@ -40,6 +40,8 @@ export interface Deck {
   description: string
   /** Language of the content as BCP 47 code, e.g. "de" or "en". */
   language: string
+  /** Date of the last content review (YYYY-MM-DD). */
+  reviewedAt?: string
   cards: Card[]
   terms: Term[]
 }
