@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { RouterLink } from 'vue-router'
+import BackupPanel from '@/components/BackupPanel.vue'
 </script>
 
 <template>
@@ -8,4 +9,5 @@ import { RouterLink } from 'vue-router'
     <p>Deck selection follows in building block 5.</p>
     <RouterLink to="/learn">Start learning</RouterLink>
   </section>
+  <BackupPanel />
 </template>

@@ -1,5 +1,6 @@
 import { computed, ref } from 'vue'
 import { defineStore } from 'pinia'
+import { BackupError, createBackup, parseBackup } from '@/services/backup'
 import { loadDeck } from '@/services/deckService'
 import { IndexedDbProgressStore } from '@/services/indexedDbProgressStore'
 import { MemoryProgressStore, type ProgressStore } from '@/services/progressStore'
@@ -77,7 +78,36 @@ export const useSessionStore = defineStore('session', () => {
     }
   }
 
-  return { session, current, finished, total, knownCount, saveError, start, grade, restart }
+  /** Returns the saved progress as backup text, or null if nothing is saved. */
+  async function exportBackup(): Promise<string | null> {
+    const saved = await progressStore.load(DEFAULT_PROFILE_ID)
+    return saved ? createBackup([saved]) : null
+  }
+
+  /**
+   * Saves the progress from a backup. It is used on the next start.
+   * @throws BackupError if the text is not a valid backup.
+   */
+  async function importBackup(text: string): Promise<void> {
+    const [imported] = parseBackup(text)
+    if (!imported) throw new BackupError('The backup contains no sessions.')
+    await progressStore.save({ ...imported, profileId: DEFAULT_PROFILE_ID })
+    session.value = null
+  }
+
+  return {
+    session,
+    current,
+    finished,
+    total,
+    knownCount,
+    saveError,
+    start,
+    grade,
+    restart,
+    exportBackup,
+    importBackup,
+  }
 })
 
 /** Typed mode only works for cards with accepted inputs. */
