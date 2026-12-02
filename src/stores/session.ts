@@ -82,6 +82,12 @@ export const useSessionStore = defineStore('session', () => {
     }
   }
 
+  /** Returns the saved progress, or an empty one if nothing is saved yet. */
+  async function loadProgress(): Promise<ProgressData> {
+    const saved = await progressStore.load(DEFAULT_PROFILE_ID)
+    return isCurrentProgress(saved) ? saved : emptyProgress()
+  }
+
   /** Returns the saved progress as backup text, or null if nothing is saved. */
   async function exportBackup(): Promise<string | null> {
     const saved = await progressStore.load(DEFAULT_PROFILE_ID)
@@ -109,6 +115,7 @@ export const useSessionStore = defineStore('session', () => {
     start,
     grade,
     restart,
+    loadProgress,
     exportBackup,
     importBackup,
   }

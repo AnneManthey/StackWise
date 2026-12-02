@@ -2,27 +2,29 @@
 import { onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import BackupPanel from '@/components/BackupPanel.vue'
-import { loadDeckIndex } from '@/services/deckService'
+import ProgressOverview from '@/components/ProgressOverview.vue'
+import { loadDeck, loadDeckIndex } from '@/services/deckService'
+import { overviewOfDecks, type DeckOverview } from '@/services/overview'
+import { useSessionStore } from '@/stores/session'
 import type { DeckSummary } from '@/types/deck'
 import { LEARN_MODES, type LearnMode } from '@/types/progress'
 import { buildLearnQuery } from '@/utils/learnQuery'
+import { MODE_LABELS } from '@/utils/labels'
 
 const router = useRouter()
+const store = useSessionStore()
 const decks = ref<DeckSummary[]>([])
+const overview = ref<DeckOverview[]>([])
 const selected = ref<string[]>([])
 const mode = ref<LearnMode>('flashcard')
 const error = ref('')
 
-const MODE_LABELS: Record<LearnMode, string> = {
-  flashcard: 'Flashcards',
-  multipleChoice: 'Multiple choice',
-  typed: 'Typed answer',
-}
-
-/** Loads the list of decks to choose from. */
+/** Loads the decks to choose from and the progress made in them. */
 async function loadDecks(): Promise<void> {
   try {
     decks.value = (await loadDeckIndex()).decks
+    const loaded = await Promise.all(decks.value.map((deck) => loadDeck(deck.file)))
+    overview.value = overviewOfDecks(loaded, await store.loadProgress())
   } catch (e) {
     error.value = e instanceof Error ? e.message : 'The decks could not be loaded.'
   }
@@ -61,6 +63,7 @@ onMounted(loadDecks)
       <button type="submit" :disabled="selected.length === 0">Start learning</button>
     </form>
   </section>
+  <ProgressOverview v-if="overview.length" :decks="overview" />
   <BackupPanel />
 </template>
 
