@@ -1,9 +1,19 @@
+/** Characters around which spaces carry no meaning in CSS, HTML or the commands asked here. */
+const LOOSE_SPACING = /\s*([:;,(){}<>=])\s*/g
+
 /**
  * Normalizes typed input so small differences don't count as wrong:
- * case, surrounding and repeated spaces, and single vs. double quotes.
+ * case, surrounding and repeated spaces, single vs. double quotes, spaces
+ * around punctuation such as `:` and `;`, and a semicolon at the very end.
  */
 export function normalizeAnswer(input: string): string {
-  return input.trim().replace(/\s+/g, ' ').replace(/'/g, '"').toLowerCase()
+  return input
+    .trim()
+    .replace(/\s+/g, ' ')
+    .replace(/'/g, '"')
+    .toLowerCase()
+    .replace(LOOSE_SPACING, '$1')
+    .replace(/;$/, '')
 }
 
 /** Checks whether the input matches one of the accepted answers. */

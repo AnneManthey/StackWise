@@ -16,6 +16,29 @@ describe('isAcceptedAnswer', () => {
     expect(isAcceptedAnswer("git commit -m 'fix'", ['git commit -m "fix"'])).toBe(true)
   })
 
+  it('ignores spaces around colons, semicolons, commas and brackets', () => {
+    expect(isAcceptedAnswer('margin:auto', ['margin: auto'])).toBe(true)
+    expect(isAcceptedAnswer('margin : 0  auto ;', ['margin: 0 auto'])).toBe(true)
+    expect(isAcceptedAnswer('@media (max-width:600px){', ['@media (max-width: 600px) {'])).toBe(
+      true,
+    )
+    expect(
+      isAcceptedAnswer('width=device-width,initial-scale=1', [
+        'width=device-width, initial-scale=1',
+      ]),
+    ).toBe(true)
+  })
+
+  it('ignores a semicolon at the end', () => {
+    expect(isAcceptedAnswer('display: flex;', ['display: flex'])).toBe(true)
+    expect(isAcceptedAnswer('display: flex', ['display: flex;'])).toBe(true)
+  })
+
+  it('still tells commands apart that differ in their spaces between words', () => {
+    expect(isAcceptedAnswer('gitadd .', ['git add .'])).toBe(false)
+    expect(isAcceptedAnswer('git add.', ['git add .'])).toBe(false)
+  })
+
   it('rejects a different command', () => {
     expect(isAcceptedAnswer('git branch feature', accepted)).toBe(false)
   })
