@@ -1,3 +1,4 @@
+import { isDemoMode } from '@/services/demo'
 import {
   DECK_FORMAT_VERSION,
   INDEX_FORMAT_VERSION,
@@ -6,8 +7,16 @@ import {
   type DeckIndex,
 } from '@/types/deck'
 
-/** Base URL of the deck files. Swap it for an API URL later. */
-const DECKS_URL = `${import.meta.env.BASE_URL}decks/`
+/** Folder of the deck files. Swap it for an API URL later. */
+const DECKS_FOLDER = `${import.meta.env.BASE_URL}decks/`
+
+/** Folder of the placeholder decks that development mode can show instead. */
+const DEMO_FOLDER = `${import.meta.env.BASE_URL}decks-demo/`
+
+/** Base URL of the deck files, the placeholder decks in demo mode. */
+function decksUrl(): string {
+  return isDemoMode() ? DEMO_FOLDER : DECKS_FOLDER
+}
 
 /** Thrown when a deck file cannot be loaded or has an invalid format. */
 export class DeckError extends Error {
@@ -81,7 +90,7 @@ function assertSections(entries: unknown[], list: string, name: string): void {
 
 /** Loads the list of all available decks. */
 export async function loadDeckIndex(): Promise<DeckIndex> {
-  const data = await fetchJson(`${DECKS_URL}index.json`)
+  const data = await fetchJson(`${decksUrl()}index.json`)
   assertVersion(data, INDEX_FORMAT_VERSION, 'Deck index')
   assertArrays(data, ['decks'], 'Deck index')
   return data as unknown as DeckIndex
@@ -92,7 +101,7 @@ export async function loadDeckIndex(): Promise<DeckIndex> {
  * @param file Path relative to the decks folder, as listed in the index.
  */
 export async function loadDeck(file: string): Promise<Deck> {
-  const data = await fetchJson(`${DECKS_URL}${file}`)
+  const data = await fetchJson(`${decksUrl()}${file}`)
   const name = `Deck ${file}`
   assertVersion(data, DECK_FORMAT_VERSION, name)
   assertArrays(data, ['cards', 'terms'], name)

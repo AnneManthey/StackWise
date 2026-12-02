@@ -9,7 +9,7 @@ import { useSessionStore } from '@/stores/session'
 import type { DeckSummary } from '@/types/deck'
 import { LEARN_MODES, type LearnMode } from '@/types/progress'
 import { buildLearnQuery } from '@/utils/learnQuery'
-import { MODE_LABELS } from '@/utils/labels'
+import { MODE_HELP, MODE_LABELS } from '@/utils/labels'
 
 const router = useRouter()
 const store = useSessionStore()
@@ -18,6 +18,7 @@ const overview = ref<DeckOverview[]>([])
 const selected = ref<string[]>([])
 const mode = ref<LearnMode>('flashcard')
 const error = ref('')
+const loading = ref(true)
 
 /** Loads the decks to choose from and the progress made in them. */
 async function loadDecks(): Promise<void> {
@@ -27,7 +28,16 @@ async function loadDecks(): Promise<void> {
     overview.value = overviewOfDecks(loaded, await store.loadProgress())
   } catch (e) {
     error.value = e instanceof Error ? e.message : 'The decks could not be loaded.'
+  } finally {
+    loading.value = false
   }
+}
+
+/** Short status of a deck for its tile, empty if nothing was done yet. */
+function statusLabel(id: string): string {
+  const deck = overview.value.find((d) => d.id === id)
+  if (!deck || deck.status === 'notStarted') return ''
+  return deck.status === 'finished' ? 'Completed' : `In progress, ${deck.percent} %`
 }
 
 /** Opens the learn page with the chosen decks and mode. */
@@ -39,46 +49,202 @@ onMounted(loadDecks)
 </script>
 
 <template>
-  <section>
-    <h1>Choose your decks</h1>
-    <p v-if="error" role="alert">{{ error }}</p>
-    <form @submit.prevent="start">
-      <fieldset>
-        <legend>Decks</legend>
-        <label v-for="deck in decks" :key="deck.id" class="choice">
-          <input v-model="selected" type="checkbox" :value="deck.id" />
-          <span>
-            {{ deck.title }}
-            <small>{{ deck.description }}</small>
-          </span>
-        </label>
-      </fieldset>
-      <fieldset>
-        <legend>Learn mode</legend>
-        <label v-for="option in LEARN_MODES" :key="option" class="choice">
-          <input v-model="mode" type="radio" name="mode" :value="option" />
-          <span>{{ MODE_LABELS[option] }}</span>
-        </label>
-      </fieldset>
-      <button type="submit" :disabled="selected.length === 0">Start learning</button>
-    </form>
-  </section>
-  <ProgressOverview v-if="overview.length" :decks="overview" />
+  <div class="home">
+    <section class="choose">
+      <h1>What do you want to learn?</h1>
+      <p v-if="loading" role="status">Loading decks…</p>
+      <p v-if="error" role="alert" class="notice">{{ error }}</p>
+      <form @submit.prevent="start">
+        <fieldset>
+          <legend>Decks</legend>
+          <label v-for="deck in decks" :key="deck.id" class="tile">
+            <input v-model="selected" type="checkbox" :value="deck.id" />
+            <span class="tile-text">
+              <strong>{{ deck.title }}</strong>
+              <small>{{ deck.description }}</small>
+              <small v-if="statusLabel(deck.id)" class="tile-status">{{
+                statusLabel(deck.id)
+              }}</small>
+            </span>
+          </label>
+        </fieldset>
+        <fieldset>
+          <legend>Learn mode</legend>
+          <div class="segments">
+            <label v-for="option in LEARN_MODES" :key="option" class="segment">
+              <input
+                v-model="mode"
+                type="radio"
+                name="mode"
+                :value="option"
+                class="visually-hidden"
+              />
+              <span>{{ MODE_LABELS[option] }}</span>
+            </label>
+          </div>
+          <p class="mode-help">{{ MODE_HELP[mode] }}</p>
+        </fieldset>
+        <div class="start">
+          <button type="submit" class="btn-primary" :disabled="selected.length === 0">
+            Start learning
+          </button>
+          <p v-if="selected.length === 0" class="hint">Choose at least one deck.</p>
+        </div>
+      </form>
+    </section>
+    <ProgressOverview v-if="overview.length" :decks="overview" />
+  </div>
   <BackupPanel />
 </template>
 
 <style scoped>
-fieldset {
-  margin-bottom: 1.5rem;
+.home {
+  display: grid;
+  gap: var(--space-2xl);
 }
 
-.choice {
+@media (min-width: 56rem) {
+  .home {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: var(--space-3xl);
+  }
+}
+
+fieldset {
+  min-width: 0;
+  margin: 0 0 var(--space-lg);
+  padding: 0;
+  border: 0;
+}
+
+legend {
+  margin-bottom: var(--space-sm);
+  padding: 0;
+  font-size: var(--text-lg);
+  font-weight: 600;
+}
+
+.tile {
   display: flex;
-  gap: 0.5rem;
-  margin: 0.5rem 0;
+  align-items: flex-start;
+  gap: var(--space-md);
+  margin-bottom: var(--space-sm);
+  padding: var(--space-md);
+  border: 1px solid var(--color-edge);
+  border-radius: var(--radius-tile);
+  background: var(--color-surface);
+  cursor: pointer;
+  transition:
+    border-color var(--duration) ease,
+    background-color var(--duration) ease;
+}
+
+.tile:hover {
+  border-color: var(--color-teal);
+}
+
+.tile:has(input:checked) {
+  border-color: var(--color-teal);
+  background: var(--color-teal-tint);
+}
+
+.tile:has(input:focus-visible) {
+  outline: 2px solid var(--color-teal-strong);
+  outline-offset: 2px;
+}
+
+.tile input {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0.15rem 0 0;
+  accent-color: var(--color-teal-strong);
+}
+
+.tile-text {
+  display: flex;
+  flex-direction: column;
 }
 
 small {
-  display: block;
+  color: var(--color-ink-muted);
+  font-size: var(--text-sm);
+}
+
+.segments {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
+  gap: var(--space-xs);
+  padding: var(--space-xs);
+  border: 1px solid var(--color-edge);
+  border-radius: var(--radius-tile);
+  background: var(--color-muted);
+}
+
+.segment {
+  cursor: pointer;
+}
+
+.mode-help {
+  margin: var(--space-sm) 0 0;
+  color: var(--color-ink-muted);
+  font-size: var(--text-sm);
+}
+
+.tile-status {
+  margin-top: var(--space-xs);
+  color: var(--color-teal-strong);
+  font-weight: 600;
+}
+
+:root[data-theme='dark'] .tile-status {
+  color: var(--color-teal);
+}
+
+.segment span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--target-size);
+  padding: 0 var(--space-md);
+  border-radius: var(--radius-control);
+  font-weight: 600;
+  text-align: center;
+  transition: background-color var(--duration) ease;
+}
+
+.segment input:checked + span {
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.segment input:focus-visible + span {
+  outline: 2px solid var(--color-teal-strong);
+  outline-offset: 2px;
+}
+
+.start {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.start button {
+  min-width: 12rem;
+}
+
+.hint {
+  margin: 0;
+  color: var(--color-ink-muted);
+  font-size: var(--text-sm);
+}
+
+.notice {
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-control);
+  background: var(--color-ember-tint);
+  color: var(--color-ember);
+  font-weight: 600;
 }
 </style>

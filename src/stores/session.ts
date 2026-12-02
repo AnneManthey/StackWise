@@ -2,6 +2,7 @@ import { computed, ref } from 'vue'
 import { defineStore } from 'pinia'
 import { BackupError, createBackup, parseBackup } from '@/services/backup'
 import { loadDeck } from '@/services/deckService'
+import { isDemoMode, loadDemoUnits } from '@/services/demo'
 import { IndexedDbProgressStore } from '@/services/indexedDbProgressStore'
 import { MemoryProgressStore, type ProgressStore } from '@/services/progressStore'
 import {
@@ -34,6 +35,8 @@ export const useSessionStore = defineStore('session', () => {
   const plan = ref<PlannedUnit[]>([])
   const currentId = ref<string | undefined>()
   const saveError = ref('')
+  // Cards answered wrong at least once in this run, for the summary at the end.
+  const missedIds = ref<string[]>([])
 
   const cards = computed(() => new Map<string, Card>(plan.value.flatMap(unitCards)))
   const unitOfCard = computed(() => new Map<string, string>(plan.value.flatMap(unitCardKeys)))
@@ -44,13 +47,17 @@ export const useSessionStore = defineStore('session', () => {
   const finished = computed(() => units.value.length > 0 && units.value.every(isUnitFinished))
   const total = computed(() => cards.value.size)
   const knownCount = computed(() => units.value.reduce((sum, u) => sum + u.known.length, 0))
+  const missedCards = computed(() => missedIds.value.flatMap((id) => cards.value.get(id) ?? []))
+  const currentIsRepeat = computed(
+    () => !!currentId.value && missedIds.value.includes(currentId.value),
+  )
 
   /** Loads the decks, then continues the saved runs or begins new ones. */
   async function start(deckFiles: string[], mode: LearnMode): Promise<void> {
     const decks = await Promise.all(deckFiles.map(loadDeck))
     plan.value = planUnits(decks, mode)
-    const saved = await progressStore.load(DEFAULT_PROFILE_ID)
-    data.value = startRun(isCurrentProgress(saved) ? saved : emptyProgress(), plan.value)
+    data.value = startRun(await loadProgress(), plan.value)
+    missedIds.value = []
     currentId.value = pickNext(units.value)
     await persist()
   }
@@ -60,6 +67,7 @@ export const useSessionStore = defineStore('session', () => {
     const id = currentId.value
     const unit = id ? unitOfCard.value.get(id) : undefined
     if (!id || !unit) return
+    if (!correct && !missedIds.value.includes(id)) missedIds.value = [...missedIds.value, id]
     data.value = applyAnswer(data.value, unit, id, correct)
     currentId.value = pickNext(units.value, id)
     await persist()
@@ -68,6 +76,7 @@ export const useSessionStore = defineStore('session', () => {
   /** Begins the next run: all cards go back into the open pile. */
   async function restart(): Promise<void> {
     data.value = restartRun(data.value, plan.value)
+    missedIds.value = []
     currentId.value = pickNext(units.value)
     await persist()
   }
@@ -85,7 +94,10 @@ export const useSessionStore = defineStore('session', () => {
   /** Returns the saved progress, or an empty one if nothing is saved yet. */
   async function loadProgress(): Promise<ProgressData> {
     const saved = await progressStore.load(DEFAULT_PROFILE_ID)
-    return isCurrentProgress(saved) ? saved : emptyProgress()
+    const progress = isCurrentProgress(saved) ? saved : emptyProgress()
+    if (!isDemoMode()) return progress
+    // Demo mode: prepared state for the placeholder decks, saved answers win.
+    return { ...progress, units: { ...(await loadDemoUnits()), ...progress.units } }
   }
 
   /** Returns the saved progress as backup text, or null if nothing is saved. */
@@ -111,6 +123,8 @@ export const useSessionStore = defineStore('session', () => {
     finished,
     total,
     knownCount,
+    missedCards,
+    currentIsRepeat,
     saveError,
     start,
     grade,

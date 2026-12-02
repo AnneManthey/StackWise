@@ -1,18 +1,309 @@
-/* Minimal base styles. The real design follows in building block 5. */
+@import './tokens.css';
+
 *,
 *::before,
 *::after {
   box-sizing: border-box;
 }
 
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
 body {
   margin: 0;
-  font-family: system-ui, sans-serif;
-  line-height: 1.5;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: 1.6;
 }
 
 #app {
-  max-width: 960px;
+  max-width: 64rem;
   margin: 0 auto;
-  padding: 0 1.5rem;
+  padding: 0 var(--space-md) var(--space-3xl);
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 var(--space-md);
+  line-height: 1.25;
+  text-wrap: balance;
+  letter-spacing: -0.01em;
+}
+
+h1 {
+  font-size: var(--text-2xl);
+  font-weight: 700;
+}
+
+h2 {
+  font-size: var(--text-xl);
+  font-weight: 700;
+}
+
+h3 {
+  font-size: var(--text-lg);
+  font-weight: 600;
+}
+
+p {
+  margin: 0 0 var(--space-md);
+  max-width: 65ch;
+  text-wrap: pretty;
+}
+
+a:not(.btn) {
+  color: var(--color-teal-strong);
+  text-underline-offset: 0.2em;
+}
+
+:root[data-theme='dark'] a:not(.btn) {
+  color: var(--color-teal);
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  background: var(--color-muted);
+  border-radius: 4px;
+  padding: 0.1em 0.4em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-teal-strong);
+  outline-offset: 2px;
+}
+
+:root[data-theme='dark'] :focus-visible {
+  outline-color: var(--color-teal);
+}
+
+/* First stop for keyboard users: jumps over the header to the content. */
+.skip-link {
+  position: absolute;
+  top: var(--space-sm);
+  left: var(--space-sm);
+  z-index: 10;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-weight: 600;
+  transform: translateY(-300%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Buttons: one filled style for the main action, one outlined for the rest. */
+button,
+.btn {
+  min-height: var(--target-size);
+  padding: 0 var(--space-lg);
+  border: 1px solid var(--color-edge);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background-color var(--duration) ease,
+    border-color var(--duration) ease;
+}
+
+button:hover:not(:disabled),
+.btn:hover {
+  border-color: var(--color-teal);
+  background: var(--color-teal-tint);
+}
+
+button:disabled {
+  cursor: not-allowed;
+  border-style: dashed;
+  background: var(--color-muted);
+  color: var(--color-ink-muted);
+}
+
+.btn-primary {
+  background: var(--color-teal-strong);
+  border-color: var(--color-teal-strong);
+  color: var(--color-on-teal);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--color-teal-strong);
+  filter: brightness(1.08);
+}
+
+/* Small hint that shows the key which does the same as a button. */
+.key {
+  margin-left: var(--space-sm);
+  padding: 0 0.4em;
+  border: 1px solid var(--color-edge);
+  border-radius: 4px;
+  color: var(--color-ink-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  line-height: 1.4;
+}
+
+.btn-primary .key {
+  border-color: currentcolor;
+  color: inherit;
+}
+
+/* The study card sits on a stack. The stack thins out as cards get known. */
+.stack {
+  position: relative;
+  margin-bottom: var(--space-2xl);
+  isolation: isolate;
+}
+
+.stack::before,
+.stack::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  box-shadow: 0 1px 2px rgb(19 78 74 / 0.08);
+  opacity: 0;
+}
+
+.stack::before {
+  transform: translateY(0.75rem) scale(0.965);
+}
+
+.stack::after {
+  transform: translateY(1.5rem) scale(0.93);
+}
+
+.stack[data-depth='1']::before,
+.stack[data-depth='2']::before,
+.stack[data-depth='2']::after {
+  opacity: 1;
+}
+
+.study-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: var(--space-xl) var(--space-lg);
+}
+
+/* Long words in cards must wrap instead of pushing the card wider than the screen. */
+.card-question,
+.card-answer,
+.card-note {
+  overflow-wrap: anywhere;
+}
+
+.card-question {
+  margin: 0 0 var(--space-lg);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.card-answer {
+  font-size: var(--text-lg);
+  font-weight: 600;
+}
+
+.card-note {
+  color: var(--color-ink-muted);
+  font-size: var(--text-sm);
+}
+
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+/* Right and wrong are shown with an icon and words, never by colour alone. */
+.feedback {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin: var(--space-md) 0;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-control);
+  font-weight: 600;
+}
+
+.feedback svg {
+  flex: none;
+}
+
+.feedback.is-right {
+  background: var(--color-teal-tint);
+  color: var(--color-teal-strong);
+}
+
+:root[data-theme='dark'] .feedback.is-right {
+  color: var(--color-teal);
+}
+
+.feedback.is-not-yet {
+  background: var(--color-ember-tint);
+  color: var(--color-ember);
+}
+
+/* Native progress element, styled so the fill is round and smooth. */
+progress {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 0.5rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--color-muted);
+  overflow: hidden;
+}
+
+progress::-webkit-progress-bar {
+  background: var(--color-muted);
+}
+
+progress::-webkit-progress-value {
+  background: var(--color-teal);
+  border-radius: 999px;
+  transition: width var(--duration) ease;
+}
+
+progress::-moz-progress-bar {
+  background: var(--color-teal);
+  border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }

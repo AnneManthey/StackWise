@@ -29,6 +29,11 @@ async function importProgress(event: Event): Promise<void> {
   const input = event.target as HTMLInputElement
   const file = input.files?.[0]
   if (!file) return
+  // Importing replaces the saved progress, so ask first.
+  if (!window.confirm('Replace your saved progress with this backup?')) {
+    input.value = ''
+    return
+  }
   try {
     await store.importBackup(await file.text())
     message.value = 'Backup restored. Start learning to continue.'
@@ -40,26 +45,56 @@ async function importProgress(event: Event): Promise<void> {
 </script>
 
 <template>
-  <section class="backup">
-    <h2>Backup</h2>
+  <details class="backup">
+    <summary>Backup and restore</summary>
     <p>Your progress is stored in this browser. Download a backup to keep it safe.</p>
-    <button type="button" @click="exportProgress">Export progress</button>
-    <label class="import">
-      Import progress
-      <input type="file" accept="application/json,.json" @change="importProgress" />
-    </label>
-    <p v-if="message" role="status">{{ message }}</p>
-  </section>
+    <div class="actions">
+      <button type="button" @click="exportProgress">Export progress</button>
+      <label class="btn import">
+        Import progress
+        <input
+          type="file"
+          accept="application/json,.json"
+          class="visually-hidden"
+          @change="importProgress"
+        />
+      </label>
+    </div>
+    <p v-if="message" role="status" class="message">{{ message }}</p>
+  </details>
 </template>
 
 <style scoped>
 .backup {
-  margin-top: 3rem;
+  margin-top: var(--space-3xl);
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--color-border);
 }
 
-.import {
-  display: inline-flex;
-  gap: 0.5rem;
-  margin-left: 1rem;
+summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+p {
+  margin-top: var(--space-md);
+  color: var(--color-ink-muted);
+  font-size: var(--text-sm);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.import:has(input:focus-visible) {
+  outline: 2px solid var(--color-teal-strong);
+  outline-offset: 2px;
+}
+
+.message {
+  color: var(--color-ink);
+  font-weight: 600;
 }
 </style>

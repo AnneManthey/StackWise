@@ -8,6 +8,13 @@ export const MODE_LABELS: Record<LearnMode, string> = {
   typed: 'Typed answer',
 }
 
+/** One line that says what each learn mode does. */
+export const MODE_HELP: Record<LearnMode, string> = {
+  flashcard: 'Flip the card, then say whether you knew the answer.',
+  multipleChoice: 'Pick the right answer from several options.',
+  typed: 'Type the answer yourself, for example a command.',
+}
+
 /** Names of the deck sections as shown in the interface. */
 export const SECTION_LABELS: Record<Section, string> = {
   basics: 'Basics',
@@ -16,7 +23,19 @@ export const SECTION_LABELS: Record<Section, string> = {
   level3: 'Level 3',
 }
 
-/** The date part of an ISO date and time, e.g. 2026-12-02. */
+const DATE_FORMAT = new Intl.DateTimeFormat('en-GB', {
+  day: 'numeric',
+  month: 'short',
+  year: 'numeric',
+  timeZone: 'UTC',
+})
+
+/** The day of an ISO date and time in plain words, e.g. 2 Dec 2026. */
 export function formatDate(iso: string): string {
-  return iso.slice(0, 10)
+  return DATE_FORMAT.format(new Date(`${iso.slice(0, 10)}T00:00:00Z`))
+}
+
+/** "once", "2 times", ... for counting completed runs. */
+export function formatTimes(count: number): string {
+  return count === 1 ? 'once' : `${count} times`
 }

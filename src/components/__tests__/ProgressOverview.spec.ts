@@ -36,8 +36,17 @@ describe('ProgressOverview', () => {
 
   it('lists decks in progress with their units', () => {
     const wrapper = mount(ProgressOverview, { props: { decks: [overview('git', 'inProgress')] } })
-    expect(wrapper.text()).toContain('GIT: 30 %')
-    expect(wrapper.text()).toContain('Basics, Flashcards: 3 of 10 (30 %)')
+    expect(wrapper.get('.deck-title').text()).toBe('GIT')
+    expect(wrapper.get('.deck-percent').text()).toBe('30 %')
+    expect(wrapper.text()).toContain('Basics, Flashcards: 3 of 10 known')
+  })
+
+  it('draws a progress bar for the deck and one for each unit', () => {
+    const wrapper = mount(ProgressOverview, { props: { decks: [overview('git', 'inProgress')] } })
+    const bars = wrapper.findAll('progress')
+    expect(bars).toHaveLength(2)
+    expect(bars[1]!.attributes('value')).toBe('3')
+    expect(bars[1]!.attributes('max')).toBe('10')
   })
 
   it('shows an earlier completion next to the current run', () => {
@@ -45,7 +54,7 @@ describe('ProgressOverview', () => {
     deck.units[0]!.completions = ['2026-12-01T09:00:00.000Z']
     const wrapper = mount(ProgressOverview, { props: { decks: [deck] } })
     expect(wrapper.text()).toContain(
-      'Basics, Flashcards: completed 1x (last 2026-12-01), run 2: 3 of 10 (30 %)',
+      'Basics, Flashcards: completed once, last on 1 Dec 2026, round 2, 3 of 10 known',
     )
   })
 
@@ -53,6 +62,7 @@ describe('ProgressOverview', () => {
     const decks = [overview('git', 'finished'), overview('css', 'notStarted')]
     const wrapper = mount(ProgressOverview, { props: { decks } })
     expect(wrapper.text()).toContain('1 of 2 decks completed')
-    expect(wrapper.text()).toContain('GIT (last completed 2026-12-02)')
+    expect(wrapper.text()).toContain('GIT')
+    expect(wrapper.text()).toContain('last completed 2 Dec 2026')
   })
 })

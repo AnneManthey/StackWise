@@ -1,10 +1,29 @@
-<!DOCTYPE html>
-<html lang="">
+<!doctype html>
+<html lang="en">
   <head>
-    <meta charset="UTF-8">
-    <link rel="icon" href="/favicon.ico">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vite App</title>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="StackWise, a learning app that trains technical terms and fundamentals."
+    />
+    <meta name="theme-color" content="#f4f8f7" />
+    <title>StackWise - Learn terms and fundamentals</title>
+    <script>
+      // Sets the colour scheme before the first paint, so there is no flash.
+      // Keep the logic in sync with resolveTheme() in src/utils/theme.ts.
+      try {
+        var stored = localStorage.getItem('stackwise-theme')
+        var dark = window.matchMedia('(prefers-color-scheme: dark)').matches
+        var theme = stored === 'light' || stored === 'dark' ? stored : dark ? 'dark' : 'light'
+        document.documentElement.dataset.theme = theme
+        document.querySelector('meta[name=theme-color]').content =
+          theme === 'dark' ? '#0f1e1d' : '#f4f8f7'
+      } catch (e) {
+        document.documentElement.dataset.theme = 'light'
+      }
+    </script>
   </head>
   <body>
     <div id="app"></div>

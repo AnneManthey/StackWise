@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted, ref, watch } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
 import FlashCard from '@/components/FlashCard.vue'
 import MultipleChoice from '@/components/MultipleChoice.vue'
@@ -7,6 +7,7 @@ import TypedAnswer from '@/components/TypedAnswer.vue'
 import { loadDeckIndex } from '@/services/deckService'
 import { useSessionStore } from '@/stores/session'
 import type { LearnMode } from '@/types/progress'
+import { MODE_LABELS } from '@/utils/labels'
 import { parseLearnQuery, type LearnSelection } from '@/utils/learnQuery'
 
 const store = useSessionStore()
@@ -15,6 +16,9 @@ const router = useRouter()
 const error = ref('')
 const mode = ref<LearnMode>('flashcard')
 const ready = ref(false)
+
+// The stack behind the card thins out when fewer cards are left: 2, 1 or 0 layers.
+const stackDepth = computed(() => Math.max(0, Math.min(2, store.total - store.knownCount - 1)))
 
 /** Reads the decks and mode chosen on the start page, or sets an error. */
 async function readSelection(): Promise<LearnSelection | null> {
@@ -47,36 +51,85 @@ watch(
 </script>
 
 <template>
-  <section>
-    <h1>Learn</h1>
-    <RouterLink to="/">Back to start</RouterLink>
-    <p v-if="error" role="alert">{{ error }}</p>
-    <p v-if="store.saveError" role="alert">{{ store.saveError }}</p>
-    <p v-if="ready && !store.total">There are no cards for this mode in the chosen decks.</p>
+  <section class="learn">
+    <RouterLink to="/" class="back">Back to start</RouterLink>
+    <h1>{{ MODE_LABELS[mode] }}</h1>
+    <p v-if="!ready && !error" role="status">Loading cards…</p>
+    <p v-if="error" role="alert" class="notice">{{ error }}</p>
+    <p v-if="store.saveError" role="alert" class="notice">{{ store.saveError }}</p>
+    <p v-if="ready && !store.total" class="notice">
+      There are no cards for this mode in the chosen decks. Pick another learn mode on the start
+      page.
+    </p>
     <template v-if="store.current">
-      <p>Known {{ store.knownCount }} of {{ store.total }}</p>
-      <MultipleChoice
-        v-if="mode === 'multipleChoice'"
-        :question="store.current.question"
-        :answer="store.current.answer"
-        :choices="store.current.choices"
-        :explanation="store.current.explanation"
-        @grade="store.grade"
-      />
-      <TypedAnswer
-        v-else-if="mode === 'typed'"
-        :question="store.current.question"
-        :accepted-answers="store.current.typedAnswers"
-        :explanation="store.current.explanation"
-        @grade="store.grade"
-      />
-      <FlashCard
-        v-else
-        :front="store.current.question"
-        :back="store.current.answer"
-        :note="store.current.explanation"
-        @grade="store.grade"
-      />
+      <div class="status">
+        <progress
+          :value="store.knownCount"
+          :max="store.total"
+          aria-label="Cards known in this run"
+        />
+        <p>{{ store.knownCount }} of {{ store.total }} known</p>
+        <p v-if="store.currentIsRepeat" class="again">
+          You missed this card before. Take another look.
+        </p>
+        <p v-else-if="store.missedCards.length > 0" class="again">
+          Cards you miss come back later.
+        </p>
+      </div>
+      <div class="stack" :data-depth="stackDepth">
+        <MultipleChoice
+          v-if="mode === 'multipleChoice'"
+          :question="store.current.question"
+          :answer="store.current.answer"
+          :choices="store.current.choices"
+          :explanation="store.current.explanation"
+          @grade="store.grade"
+        />
+        <TypedAnswer
+          v-else-if="mode === 'typed'"
+          :question="store.current.question"
+          :accepted-answers="store.current.typedAnswers"
+          :explanation="store.current.explanation"
+          @grade="store.grade"
+        />
+        <FlashCard
+          v-else
+          :front="store.current.question"
+          :back="store.current.answer"
+          :note="store.current.explanation"
+          @grade="store.grade"
+        />
+      </div>
     </template>
   </section>
 </template>
+
+<style scoped>
+.learn {
+  max-width: 40rem;
+  margin: 0 auto;
+}
+
+.back {
+  display: inline-block;
+  margin-bottom: var(--space-md);
+}
+
+.status {
+  margin-bottom: var(--space-lg);
+}
+
+.status p {
+  margin: var(--space-sm) 0 0;
+  color: var(--color-ink-muted);
+  font-size: var(--text-sm);
+}
+
+.notice {
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-control);
+  background: var(--color-ember-tint);
+  color: var(--color-ember);
+  font-weight: 600;
+}
+</style>

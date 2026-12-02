@@ -9,9 +9,18 @@ const props = {
   explanation: 'It changes nothing.',
 }
 
+/** Text of a button without its key hint. */
+function label(button: {
+  text(): string
+  find(selector: string): { exists(): boolean; text(): string }
+}) {
+  const option = button.find('.option-text')
+  return option.exists() ? option.text() : button.text()
+}
+
 /** Clicks the option button with the given text. */
 async function choose(wrapper: ReturnType<typeof mount>, text: string): Promise<void> {
-  const button = wrapper.findAll('button').find((b) => b.text() === text)
+  const button = wrapper.findAll('button').find((b) => label(b) === text)
   await button!.trigger('click')
 }
 
@@ -32,6 +41,25 @@ describe('MultipleChoice', () => {
     expect(wrapper.text()).toContain('Correct!')
     await next(wrapper)
     expect(wrapper.emitted('grade')).toEqual([[true]])
+  })
+
+  it('chooses an option with the number keys and goes on with Enter', async () => {
+    const wrapper = mount(MultipleChoice, { props, attachTo: document.body })
+    window.dispatchEvent(new KeyboardEvent('keydown', { key: '1' }))
+    await wrapper.vm.$nextTick()
+    expect(wrapper.text()).toMatch(/Correct!|Not quite\./)
+    ;(document.activeElement as HTMLElement | null)?.blur()
+    document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }))
+    expect(wrapper.emitted('grade')).toHaveLength(1)
+    wrapper.unmount()
+  })
+
+  it('moves the focus to Next after answering', async () => {
+    const wrapper = mount(MultipleChoice, { props, attachTo: document.body })
+    await choose(wrapper, 'git log')
+    await wrapper.vm.$nextTick()
+    expect(document.activeElement?.textContent?.trim()).toBe('Next')
+    wrapper.unmount()
   })
 
   it('reports a wrong answer and shows the explanation', async () => {

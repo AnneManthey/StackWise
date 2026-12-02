@@ -1,0 +1,66 @@
+/*
+ * Design tokens, see design-system/stackwise/design-plan.md.
+ * Dark mode is set by the data-theme attribute on <html> (see utils/theme.ts).
+ */
+:root {
+  color-scheme: light;
+
+  --color-paper: #f4f8f7;
+  --color-surface: #ffffff;
+  --color-muted: #e8f1f4;
+  --color-ink: #134e4a;
+  --color-ink-muted: #475569;
+  --color-border: #d3e4e1;
+  /* Edge of controls (inputs, tiles, buttons): 3:1 against the page, border is for dividers. */
+  --color-edge: #6b8a86;
+  --color-teal: #0d9488;
+  --color-teal-strong: #0f766e;
+  --color-on-teal: #ffffff;
+  --color-teal-tint: #e0f5f1;
+  --color-ember: #c2410c;
+  --color-ember-tint: #fff1e8;
+  --shadow-card: 0 1px 2px rgb(19 78 74 / 0.06), 0 10px 28px rgb(19 78 74 / 0.07);
+
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, monospace;
+
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 4rem;
+
+  --radius-control: 8px;
+  --radius-tile: 10px;
+  --radius-card: 18px;
+
+  --duration: 150ms;
+  --target-size: 2.75rem;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-paper: #0f1e1d;
+  --color-surface: #1b3231;
+  --color-muted: #21403e;
+  --color-ink: #e5f3f0;
+  --color-ink-muted: #a3bdb8;
+  --color-border: #3a5a56;
+  --color-edge: #5f827d;
+  --color-teal: #2dd4bf;
+  --color-teal-strong: #2dd4bf;
+  --color-on-teal: #04211e;
+  --color-teal-tint: #12332f;
+  --color-ember: #fdba74;
+  --color-ember-tint: #3a2416;
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.35), 0 10px 28px rgb(0 0 0 / 0.35);
+}

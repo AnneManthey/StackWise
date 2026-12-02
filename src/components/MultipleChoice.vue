@@ -1,5 +1,9 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed, nextTick, onMounted, ref, watch } from 'vue'
+import FeedbackMessage from '@/components/FeedbackMessage.vue'
+import StateIcon from '@/components/StateIcon.vue'
+import { useKeydown } from '@/composables/useKeydown'
+import { hasFinePointer } from '@/utils/pointer'
 import { shuffle } from '@/utils/shuffle'
 
 /**
@@ -19,6 +23,8 @@ const emit = defineEmits<{
 }>()
 
 const selected = ref<string | null>(null)
+const optionButtons = ref<HTMLButtonElement[]>([])
+const nextButton = ref<HTMLButtonElement>()
 
 // Shuffled once per question, so the order stays stable while answering.
 const options = computed(() => shuffle([props.answer, ...props.choices]))
@@ -27,12 +33,42 @@ const correct = computed(() => selected.value === props.answer)
 
 watch(
   () => props.question,
-  () => (selected.value = null),
+  () => {
+    selected.value = null
+    focusControl()
+  },
 )
 
-/** Locks in the chosen option. Further clicks are ignored. */
-function select(option: string): void {
-  if (!answered.value) selected.value = option
+onMounted(focusControl)
+
+// Keys 1 to 9 choose an option. Enter goes on when no control has the focus.
+useKeydown((key, event) => {
+  const option = options.value[Number(key) - 1]
+  if (option !== undefined) select(option)
+  else if (answered.value && key === 'Enter' && event.target === document.body) next()
+})
+
+/** Puts the focus on the control that fits the state, so the keyboard keeps working. */
+async function focusControl(): Promise<void> {
+  await nextTick()
+  if (!answered.value && !hasFinePointer()) return
+  const target = answered.value ? nextButton.value : optionButtons.value.find(Boolean)
+  target?.focus()
+}
+
+/**
+ * Locks in the chosen option. Further clicks are ignored. The focus only moves
+ * on to "Next" when the keyboard chose, not after a mouse click.
+ */
+function select(option: string, event?: MouseEvent): void {
+  if (answered.value) return
+  selected.value = option
+  if (!event || event.detail === 0) focusControl()
+}
+
+/** Reports the result and moves on to the next question. */
+function next(): void {
+  emit('grade', correct.value)
 }
 
 /** Returns the CSS class that marks an option after answering. */
@@ -44,64 +80,76 @@ function optionClass(option: string): string {
 </script>
 
 <template>
-  <article class="multiple-choice">
-    <p class="question">{{ question }}</p>
+  <article class="study-card">
+    <p class="card-question">{{ question }}</p>
 
     <ul class="options">
-      <li v-for="option in options" :key="option">
+      <li v-for="(option, index) in options" :key="option">
         <button
+          ref="optionButtons"
           type="button"
+          class="option"
           :class="optionClass(option)"
           :disabled="answered"
-          @click="select(option)"
+          :aria-keyshortcuts="String(index + 1)"
+          @click="select(option, $event)"
         >
-          {{ option }}
+          <StateIcon v-if="optionClass(option) === 'is-correct'" kind="right" />
+          <StateIcon v-else-if="optionClass(option) === 'is-wrong'" kind="not-yet" />
+          <span class="option-text">{{ option }}</span>
+          <kbd class="key" aria-hidden="true">{{ index + 1 }}</kbd>
         </button>
       </li>
     </ul>
 
     <template v-if="answered">
-      <p role="status">{{ correct ? 'Correct!' : 'Not quite.' }}</p>
-      <p v-if="explanation" class="note">{{ explanation }}</p>
-      <button type="button" @click="emit('grade', correct)">Next</button>
+      <FeedbackMessage :correct="correct" />
+      <p v-if="explanation" class="card-note">{{ explanation }}</p>
+      <button ref="nextButton" type="button" class="btn-primary" @click="next">Next</button>
     </template>
   </article>
 </template>
 
 <style scoped>
-.multiple-choice {
-  border: 1px solid #ccc;
-  border-radius: 8px;
-  padding: 1.5rem;
-}
-
-.question {
-  font-weight: 600;
-}
-
 .options {
   list-style: none;
+  margin: 0 0 var(--space-md);
   padding: 0;
   display: grid;
-  gap: 0.5rem;
+  gap: var(--space-sm);
 }
 
-.options button {
+.option {
   width: 100%;
+  justify-content: flex-start;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
   text-align: left;
-  padding: 0.75rem;
+  font-weight: 500;
+  line-height: 1.4;
 }
 
-.is-correct {
-  border: 2px solid green;
+.option-text {
+  flex: 1;
 }
 
-.is-wrong {
-  border: 2px solid crimson;
+/* After answering the buttons are locked, but their text stays easy to read. */
+.option:disabled {
+  background: var(--color-surface);
+  border-style: solid;
+  color: var(--color-ink-muted);
+  cursor: default;
 }
 
-.note {
-  color: #555;
-  font-size: 0.9rem;
+.option.is-correct {
+  background: var(--color-teal-tint);
+  border: 2px solid var(--color-teal);
+  color: var(--color-ink);
+}
+
+.option.is-wrong {
+  background: var(--color-ember-tint);
+  border: 2px solid var(--color-ember);
+  color: var(--color-ink);
 }
 </style>
