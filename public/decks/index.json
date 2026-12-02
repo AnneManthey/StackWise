@@ -30,6 +30,12 @@
       "title": "Angular",
       "description": "Komponenten, Bindings, Services, Routing, Formulare, Observables und Signals: die Grundlagen von Angular.",
       "file": "angular.json"
+    },
+    {
+      "id": "apis-http",
+      "title": "APIs & HTTP",
+      "description": "Wie Client und Server kommunizieren: HTTP, REST, Statuscodes, Header, CORS und die Arbeit mit JSON.",
+      "file": "apis-http.json"
     }
   ]
 }

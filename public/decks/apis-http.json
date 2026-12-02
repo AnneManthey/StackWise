@@ -1,0 +1,1330 @@
+{
+  "version": 2,
+  "id": "apis-http",
+  "title": "APIs & HTTP",
+  "description": "Wie Client und Server kommunizieren: HTTP, REST, Statuscodes, Header, CORS und die Arbeit mit JSON.",
+  "language": "de",
+  "reviewedAt": "2026-12-02",
+  "cards": [
+    {
+      "id": "http-001",
+      "question": "Was ist eine API?",
+      "answer": "Eine Schnittstelle, über die ein Programm Funktionen oder Daten eines anderen nutzen kann, ohne dessen Innenleben zu kennen.",
+      "explanation": "API steht für Application Programming Interface. Bei Webanwendungen meint man meist eine Web-API, die man über HTTP aufruft, zum Beispiel um Daten für das Frontend zu laden.",
+      "choices": [
+        "Eine Oberfläche, über die Nutzer ein Programm bedienen und Eingaben in Formularen machen.",
+        "Eine Datenbank, in der ein Programm Daten dauerhaft in Tabellen mit festen Spalten speichert.",
+        "Eine Programmiersprache, mit der man Webseiten und Server für eine Anwendung gleichzeitig baut."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-http-api"
+      ],
+      "section": "basics"
+    },
+    {
+      "id": "http-002",
+      "question": "Wofür werden Web-APIs verwendet?",
+      "answer": "Damit Anwendungen Daten abrufen und ändern können, zum Beispiel ein Frontend, das Daten von einem Backend holt.",
+      "explanation": "Auch Mobile-Apps und andere Dienste sprechen über APIs mit einem Server. Die API legt fest, welche Anfragen erlaubt sind und wie die Antworten aussehen.",
+      "choices": [
+        "Damit Webseiten schneller dargestellt werden, indem der Server das Layout vorab berechnet.",
+        "Damit Programmiersprachen untereinander Code austauschen, ohne dass man ihn installieren muss.",
+        "Damit Browser Skripte ausführen können, die auf der Seite Animationen und Effekte erzeugen."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-http-api",
+        "term-http-client-server"
+      ],
+      "section": "basics"
+    },
+    {
+      "id": "http-003",
+      "question": "Was ist HTTP?",
+      "answer": "Das Protokoll, über das Client und Server im Web Daten austauschen: Der Client sendet eine Anfrage, der Server eine Antwort.",
+      "explanation": "HTTP steht für Hypertext Transfer Protocol. Jede Anfrage (Request) bekommt genau eine Antwort (Response). Der Server meldet sich von sich aus nicht.",
+      "choices": [
+        "Das Format, in dem Webseiten gespeichert werden, mit Überschriften, Absätzen und Links.",
+        "Die Programmiersprache, in der Webserver geschrieben werden und Anfragen bearbeiten.",
+        "Das Verfahren, mit dem Daten in einer Datenbank gespeichert und wieder abgefragt werden."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-http-http",
+        "term-http-request",
+        "term-http-response"
+      ],
+      "section": "basics"
+    },
+    {
+      "id": "http-004",
+      "question": "Was ist der Unterschied zwischen Client und Server?",
+      "answer": "Der Client sendet Anfragen, zum Beispiel ein Browser oder eine App. Der Server nimmt sie an und liefert die Antwort.",
+      "explanation": "Ein Gerät kann beides sein. Ein Backend ist für das Frontend ein Server, ruft es selbst eine andere API auf, ist es dort Client.",
+      "choices": [
+        "Der Client speichert die Daten dauerhaft, der Server zeigt sie dem Nutzer im Browser an.",
+        "Der Client läuft immer auf dem Handy, der Server immer auf einem Rechner in einem Rechenzentrum.",
+        "Der Client schreibt den Code der Anwendung, der Server führt ihn nur noch Zeile für Zeile aus."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-http-client-server"
+      ],
+      "section": "basics"
+    },
+    {
+      "id": "http-005",
+      "question": "Aus welchen Teilen besteht eine HTTP-Anfrage und eine Antwort?",
+      "answer": "Die Anfrage hat Methode, URL, Header und optional einen Body. Die Antwort hat Statuscode, Header und optional einen Body.",
+      "explanation": "Die Methode sagt, was der Client will, die URL, wo. Die Header liefern Zusatzinformationen, im Body stehen Daten, zum Beispiel JSON.",
+      "choices": [
+        "Die Anfrage hat Statuscode, URL und Body, die Antwort hat Methode, Header und Cookie.",
+        "Die Anfrage hat nur eine URL, die Antwort nur einen Body, alles andere sendet der Browser.",
+        "Die Anfrage hat Methode und Statuscode, die Antwort hat URL und Header, der Body fehlt immer."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-http-request",
+        "term-http-response",
+        "term-http-method",
+        "term-http-header",
+        "term-http-body",
+        "term-http-url",
+        "term-http-status-code"
+      ],
+      "section": "basics"
+    },
+    {
+      "id": "http-006",
+      "question": "Was ist REST?",
+      "answer": "Ein Architekturstil für Web-APIs: Ressourcen haben eigene URLs und werden mit den HTTP-Methoden bearbeitet.",
+      "explanation": "REST steht für Representational State Transfer. Statt Funktionsnamen wie /getUser nennt die URL die Ressource, zum Beispiel /users/42, und die Methode die Aktion.",
+      "choices": [
+        "Ein Protokoll, das Daten verschlüsselt und nur zwischen zwei bekannten Rechnern überträgt.",
+        "Ein Programm, das Anfragen sammelt und sie in fester Reihenfolge an den Server weiterleitet.",
+        "Ein Datenformat, das Objekte und Listen als Text darstellt und von vielen Sprachen gelesen wird."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-http-rest",
+        "term-http-resource"
+      ],
+      "section": "basics"
+    },
+    {
+      "id": "http-007",
+      "question": "Welche Vorteile haben REST-APIs?",
+      "answer": "Sie nutzen HTTP-Standards und sind einfach von jedem Client nutzbar. Weil sie zustandslos sind, lassen sie sich gut skalieren.",
+      "explanation": "Jede Sprache kann HTTP-Anfragen senden. Weil der Server nichts zwischen den Anfragen speichert, lassen sich mehrere Server leicht hinter einen Load Balancer (Verteiler) schalten. Antworten lassen sich zudem zwischenspeichern.",
+      "choices": [
+        "Sie liefern immer genau die Felder, die der Client braucht, in einer einzigen Anfrage.",
+        "Sie senden Änderungen von selbst an den Client, ohne dass dieser neu nachfragen muss.",
+        "Sie brauchen keine Dokumentation, weil sich der Aufbau der Daten aus der URL ergibt."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-http-rest",
+        "term-http-stateless"
+      ],
+      "section": "basics"
+    },
+    {
+      "id": "http-008",
+      "question": "Welche Nachteile und Grenzen haben REST-APIs?",
+      "answer": "Man bekommt oft zu viele oder zu wenige Daten, und für verwandte Daten braucht es mehrere Anfragen.",
+      "explanation": "Das nennt man Over- und Underfetching. Außerdem gibt es keine feste Vorgabe für Fehlerformate und Versionierung. GraphQL löst einige dieser Punkte, hat aber eigene Nachteile.",
+      "choices": [
+        "Sie laufen nur im Browser, und andere Programme können sie nicht aufrufen oder nutzen.",
+        "Sie brauchen eine feste Verbindung zum Server, die über die ganze Sitzung offen bleiben muss.",
+        "Sie lassen sich nicht zwischenspeichern, weil jede Antwort bei jeder Anfrage neu entsteht."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-http-rest"
+      ],
+      "section": "basics"
+    },
+    {
+      "id": "http-009",
+      "question": "Mit welchem Datenformat tauschen die meisten REST-APIs ihre Daten aus?",
+      "answer": "JSON",
+      "explanation": "JSON (JavaScript Object Notation) ist ein Textformat aus Objekten und Listen. Es ist leicht lesbar und von fast jeder Programmiersprache zu verarbeiten.",
+      "choices": [
+        "XML",
+        "CSV",
+        "YAML"
+      ],
+      "typedAnswers": [
+        "JSON",
+        "JavaScript Object Notation"
+      ],
+      "terms": [
+        "term-http-json"
+      ],
+      "section": "basics"
+    },
+    {
+      "id": "http-010",
+      "question": "Was bedeutet zustandslos (stateless) bei REST?",
+      "answer": "Jede Anfrage enthält alles, was der Server zur Bearbeitung braucht. Der Server merkt sich nichts zwischen den Anfragen.",
+      "explanation": "Zum Beispiel schickt der Client bei jeder Anfrage sein Token mit, statt dass der Server sich die Anmeldung merkt. Das macht die Anwendung leichter skalierbar.",
+      "choices": [
+        "Der Server speichert nach jeder Anfrage den Zustand des Clients und liefert ihn bei der nächsten wieder.",
+        "Die Antwort enthält nur einen Statuscode und keine Daten, damit sie möglichst klein bleibt.",
+        "Der Client sendet seine Anfrage nur einmal und bekommt danach alle Änderungen automatisch."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-http-stateless"
+      ],
+      "section": "basics"
+    },
+    {
+      "id": "http-011",
+      "question": "Welche wichtigen HTTP-Methoden gibt es, und wofür verwendet man sie?",
+      "answer": "GET liest Daten, POST legt neue an, PUT ersetzt sie, PATCH ändert Teile davon, DELETE löscht sie.",
+      "explanation": "Diese Methoden entsprechen grob den Datenbankaktionen Lesen, Anlegen, Ändern und Löschen (CRUD). Daneben gibt es zum Beispiel HEAD und OPTIONS.",
+      "choices": [
+        "GET legt Daten an, POST liest sie, PUT löscht sie, PATCH ersetzt sie, DELETE ändert Teile davon.",
+        "GET löscht Daten, POST ändert sie, PUT liest sie, PATCH legt sie an, DELETE ersetzt sie.",
+        "GET und HEAD lesen Daten, POST und PUT löschen sie, PATCH legt sie an, DELETE ändert Teile davon."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-http-method",
+        "term-http-resource"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "http-012",
+      "question": "Welche HTTP-Methode ruft Daten ab, ohne sie zu verändern?",
+      "answer": "GET",
+      "explanation": "GET ist die Standardmethode beim Aufruf einer Adresse im Browser. Sie ändert nichts am Server und hat normalerweise keinen Body.",
+      "choices": [
+        "POST",
+        "PUT",
+        "DELETE"
+      ],
+      "typedAnswers": [
+        "GET",
+        "GET-Methode",
+        "GET Methode",
+        "GET-Request",
+        "GET Request",
+        "GET-Anfrage"
+      ],
+      "terms": [
+        "term-http-method"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "http-013",
+      "question": "Welche HTTP-Methode legt typischerweise eine neue Ressource an?",
+      "answer": "POST",
+      "explanation": "Die Daten stehen im Body, zum Beispiel als JSON. Bei Erfolg antwortet der Server meist mit 201 Created.",
+      "choices": [
+        "GET",
+        "PATCH",
+        "CREATE"
+      ],
+      "typedAnswers": [
+        "POST",
+        "POST-Methode",
+        "POST Methode",
+        "POST-Request",
+        "POST Request",
+        "POST-Anfrage"
+      ],
+      "terms": [
+        "term-http-method"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "http-014",
+      "question": "Welche HTTP-Methode löscht eine Ressource?",
+      "answer": "DELETE",
+      "explanation": "Bei Erfolg antwortet der Server meist mit 204 No Content. Die Adresse nennt die Ressource, ein Body ist normalerweise nicht nötig.",
+      "choices": [
+        "PUT",
+        "PATCH",
+        "REMOVE"
+      ],
+      "typedAnswers": [
+        "DELETE",
+        "DELETE-Methode",
+        "DELETE Methode",
+        "DELETE-Request",
+        "DELETE Request",
+        "DELETE-Anfrage"
+      ],
+      "terms": [
+        "term-http-method"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "http-015",
+      "question": "Was ist der Unterschied zwischen PUT und PATCH?",
+      "answer": "PUT ersetzt die Ressource vollständig, PATCH ändert nur die mitgeschickten Felder.",
+      "explanation": "Bei PUT schickt man das ganze Objekt, fehlende Felder gehen verloren. Bei PATCH reichen die Felder, die sich ändern, zum Beispiel nur der Name.",
+      "choices": [
+        "PUT ändert nur die mitgeschickten Felder, PATCH ersetzt die Ressource vollständig.",
+        "PUT legt eine neue Ressource an, PATCH löscht die vorhandene Ressource wieder.",
+        "PUT liest die Ressource nur, PATCH liest sie und ändert dabei zugleich alle Felder."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-http-method"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "http-016",
+      "question": "Aus welchen Teilen besteht eine URL?",
+      "answer": "Aus Schema (auch Protokoll genannt, zum Beispiel https), Host, optional Port, Pfad und optional Query-Parametern.",
+      "explanation": "Beispiel: http://localhost:8000/users?page=2#top. Hier sind http das Schema, localhost der Host, 8000 der Port, /users der Pfad, page=2 ein Query-Parameter und #top das Fragment, das nicht an den Server gesendet wird.",
+      "choices": [
+        "Aus Methode, Host, Statuscode, Pfad und Header der Anfrage.",
+        "Aus Protokoll, Datenbankname, Tabelle, Spalte und Wert der Abfrage.",
+        "Aus Domain, Format, Version, Schlüssel und Token der Schnittstelle."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-http-url",
+        "term-http-query-parameter"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "http-017",
+      "question": "Was ist ein Endpoint?",
+      "answer": "Eine bestimmte Adresse einer API, unter der eine Funktion erreichbar ist, zum Beispiel GET /api/users.",
+      "explanation": "Ein Endpoint besteht aus URL und Methode. Dieselbe URL kann je nach Methode etwas anderes tun: GET /users liest die Liste, POST /users legt einen Eintrag an.",
+      "choices": [
+        "Ein Programm, das am Ende einer Anfrage die Verbindung zum Server schließt.",
+        "Eine Datei mit den Zugangsdaten, die man zum Aufruf einer API mitschicken muss.",
+        "Ein Statuscode, der anzeigt, dass der Server die Anfrage vollständig bearbeitet hat."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-http-endpoint",
+        "term-http-url"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "http-018",
+      "question": "Wie sehen die URLs einer REST-API typischerweise aus?",
+      "answer": "Sie nennen die Ressource als Substantiv, meist im Plural, zum Beispiel /users/42. Die Methode legt die Aktion fest.",
+      "explanation": "Statt /getUserById?id=42 schreibt man GET /users/42. Statt /deleteUser DELETE /users/42. So bleiben die URLs einheitlich und leicht zu erraten.",
+      "choices": [
+        "Sie nennen die Aktion als Verb, zum Beispiel /getUser oder /deleteUser, und die Methode ist immer GET.",
+        "Sie enthalten den Namen der Datenbanktabelle und der Spalte, zum Beispiel /users_table/name.",
+        "Sie bestehen aus einer einzigen Adresse, an die man in jeder Anfrage einen Befehl im Body schickt."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-http-rest",
+        "term-http-resource",
+        "term-http-endpoint"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "http-019",
+      "question": "Was sind Query-Parameter?",
+      "answer": "Angaben hinter dem Fragezeichen in der URL, zum Beispiel ?page=2&sort=name, etwa für Filter, Sortierung und Seiten.",
+      "explanation": "Mehrere Parameter trennt man mit &. Sie sind meist optional und verändern, welche Daten oder welchen Ausschnitt man bekommt.",
+      "choices": [
+        "Angaben im Body der Anfrage, mit denen der Client Daten im JSON-Format an den Server sendet.",
+        "Angaben im Header der Antwort, die dem Client mitteilen, wie lange er sie speichern darf.",
+        "Angaben im Pfad der URL, die eine einzelne Ressource eindeutig bezeichnen, zum Beispiel /users/42."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-http-query-parameter",
+        "term-http-url"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "http-020",
+      "question": "In welche Gruppen teilt man HTTP-Statuscodes ein?",
+      "answer": "1xx Information, 2xx Erfolg, 3xx Weiterleitung, 4xx Fehler des Clients, 5xx Fehler des Servers.",
+      "explanation": "Die erste Ziffer sagt, in welche Richtung es ging. Bei 4xx sollte der Client seine Anfrage ändern, bei 5xx liegt das Problem beim Server.",
+      "choices": [
+        "1xx Information, 2xx Weiterleitung, 3xx Erfolg, 4xx Fehler des Servers, 5xx Fehler des Clients.",
+        "1xx Erfolg, 2xx Weiterleitung, 3xx Fehler des Clients, 4xx Fehler des Servers, 5xx Information.",
+        "1xx Weiterleitung, 2xx Fehler des Clients, 3xx Fehler des Servers, 4xx Erfolg, 5xx Information."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-http-status-code"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "http-021",
+      "question": "Was bedeuten die Statuscodes 200, 201 und 204?",
+      "answer": "Alle drei melden Erfolg: 200 OK, 201 Created (neue Ressource angelegt), 204 No Content (ohne Inhalt, zum Beispiel nach DELETE).",
+      "explanation": "Alle drei stehen für Erfolg. 200 liefert meist Daten im Body, 201 den neuen Eintrag, 204 gar keinen Body.",
+      "choices": [
+        "200 Created, 201 No Content, 204 OK, alle drei melden einen Fehler beim Anlegen der Ressource.",
+        "200 No Content, 201 OK, 204 Created, alle drei melden eine Weiterleitung an eine andere Adresse.",
+        "200 OK, 201 Redirect, 204 Not Found, alle drei melden eine Weiterleitung auf eine andere Adresse."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-http-status-code"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "http-022",
+      "question": "Was bedeuten die Statuscodes 400, 404 und 500?",
+      "answer": "400 und 404 sind Fehler des Clients (Bad Request, Not Found), 500 ist ein Fehler des Servers (Internal Server Error).",
+      "explanation": "400 und 404 liegen am Client, zum Beispiel falsche Daten oder falsche Adresse. Bei 500 hat der Server selbst ein Problem, der Client kann dafür nichts. 502, 503 und 504 sind ebenfalls Serverfehler.",
+      "choices": [
+        "400 Not Found, 404 Bad Request, 500 Forbidden, alle drei melden Fehler des Clients.",
+        "400 Forbidden, 404 Created, 500 Not Found, alle drei melden Fehler bei der Anmeldung.",
+        "400 Internal Server Error, 404 Bad Request, 500 Not Found, alle drei melden Fehler des Servers."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-http-status-code"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "http-023",
+      "question": "Welcher Statuscode bedeutet, dass die Ressource nicht gefunden wurde?",
+      "answer": "404",
+      "explanation": "404 Not Found: Zur Adresse gibt es keine Ressource. Das passiert zum Beispiel bei einem Tippfehler in der URL oder wenn der Eintrag gelöscht wurde.",
+      "choices": [
+        "403",
+        "500",
+        "400"
+      ],
+      "typedAnswers": [
+        "404",
+        "404 Not Found",
+        "Not Found",
+        "404 Error",
+        "Fehler 404",
+        "404-Fehler"
+      ],
+      "terms": [
+        "term-http-status-code"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "http-024",
+      "question": "Was ist der Unterschied zwischen 401 und 403?",
+      "answer": "401 heißt nicht angemeldet, 403 heißt angemeldet, aber ohne Berechtigung.",
+      "explanation": "Bei 401 fehlen gültige Anmeldedaten, der Nutzer soll sich anmelden. Bei 403 weiß der Server, wer anfragt, erlaubt ihm den Zugriff aber nicht. 401 heißt offiziell Unauthorized, meint aber nicht authentifiziert.",
+      "choices": [
+        "401 heißt angemeldet, aber ohne Berechtigung, 403 heißt nicht angemeldet.",
+        "401 heißt Ressource nicht gefunden, 403 heißt Server nicht erreichbar.",
+        "401 heißt falsche Methode, 403 heißt zu große Anfrage an den Server."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-http-status-code",
+        "term-http-authentication",
+        "term-http-authorization"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "http-025",
+      "question": "Was sind HTTP-Header?",
+      "answer": "Zusatzinformationen zu Anfrage oder Antwort als Name-Wert-Paare, zum Beispiel Content-Type oder Authorization.",
+      "explanation": "Header beschreiben, was im Body steht, wer anfragt und wie die Antwort zu behandeln ist. Sie sind kein Teil der eigentlichen Nutzdaten.",
+      "choices": [
+        "Die Daten selbst, die ein Client an den Server schickt, zum Beispiel ein neues Objekt als JSON.",
+        "Die Überschrift einer Webseite, die der Browser im Tab oder in der Titelleiste anzeigt.",
+        "Die erste Zeile der Antwort, in der der Server die Zahl und den Text des Statuscodes nennt."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-http-header"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "http-026",
+      "question": "Mit welchem Header teilt man dem Server mit, in welchem Format der Body gesendet wird?",
+      "answer": "Content-Type",
+      "explanation": "Bei JSON steht dort application/json. Der Gegenpart ist der Header Accept, mit dem der Client sagt, welches Format er zurückhaben möchte.",
+      "choices": [
+        "Accept",
+        "Authorization",
+        "Content-Length"
+      ],
+      "typedAnswers": [
+        "Content-Type",
+        "Content-Type: application/json",
+        "Content Type",
+        "Content-Type Header",
+        "ContentType"
+      ],
+      "terms": [
+        "term-http-header",
+        "term-http-json"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "http-027",
+      "question": "Was ist der Request-Body, und wann verwendet man ihn?",
+      "answer": "Die Daten, die der Client mitschickt, meist als JSON bei POST, PUT und PATCH. Bei GET gibt es normalerweise keinen.",
+      "explanation": "Der Body enthält zum Beispiel das neue oder geänderte Objekt. Welches Format er hat, steht im Header Content-Type.",
+      "choices": [
+        "Die Antwort des Servers, die der Client nach seiner Anfrage bekommt und im Browser anzeigt.",
+        "Die Adresse der Ressource, die der Client abrufen oder ändern möchte, mit Pfad und Parametern.",
+        "Die Liste der Header, die der Browser bei jeder Anfrage automatisch an den Server sendet."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-http-body",
+        "term-http-request"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "http-028",
+      "question": "Was ist der Unterschied zwischen HTTP und HTTPS?",
+      "answer": "HTTPS verschlüsselt die Verbindung mit TLS und schützt vor Mitlesen und Manipulation.",
+      "explanation": "Ohne Verschlüsselung könnten Dritte im selben Netz Passwörter und Daten mitlesen. Browser kennzeichnen HTTP-Seiten deshalb als nicht sicher. Das Zertifikat belegt außerdem, dass man mit dem richtigen Server spricht.",
+      "choices": [
+        "HTTPS ist die neuere Version von HTTP und überträgt Daten schneller, aber unverschlüsselt.",
+        "HTTPS speichert Daten dauerhaft im Browser, HTTP löscht sie nach dem Schließen des Tabs.",
+        "HTTPS gilt nur für Webseiten, HTTP gilt nur für APIs, beide verschlüsseln die Verbindung."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-http-https"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "http-029",
+      "question": "Was ist der Unterschied zwischen Authentifizierung und Autorisierung?",
+      "answer": "Authentifizierung prüft, wer jemand ist. Autorisierung prüft, was die Person darf.",
+      "explanation": "Zuerst meldet man sich an, danach entscheidet der Server, welche Daten man sehen oder ändern darf. Bei 401 fehlt die Authentifizierung, bei 403 die Autorisierung.",
+      "choices": [
+        "Authentifizierung prüft, was jemand darf. Autorisierung prüft, wer die Person ist.",
+        "Authentifizierung verschlüsselt die Daten. Autorisierung speichert sie in der Datenbank.",
+        "Authentifizierung gilt für Nutzer. Autorisierung gilt für Server und tauscht nur Schlüssel aus."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-http-authentication",
+        "term-http-authorization"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "http-030",
+      "question": "Was bedeutet idempotent, und welche Methoden sind es?",
+      "answer": "Mehrfaches Senden derselben Anfrage hat dieselbe Wirkung wie einmaliges. GET, PUT und DELETE sind idempotent, POST nicht.",
+      "explanation": "Zweimal DELETE /users/42 löscht den Nutzer nur einmal, der zweite Aufruf kann aber 404 liefern, der Zustand bleibt gleich. Zweimal POST legt zwei Einträge an. Auch HEAD und OPTIONS sind idempotent. PATCH kann es sein, muss es aber nicht, zum Beispiel bei erhöhe den Zähler um 1. Das ist wichtig bei Wiederholungen nach Verbindungsabbrüchen. GET ist zudem sicher (safe), weil es nichts ändert.",
+      "choices": [
+        "Mehrfaches Senden derselben Anfrage wird abgelehnt. GET und HEAD lassen sich beliebig oft wiederholen.",
+        "Die Antwort wird zwischengespeichert. GET, POST und PATCH sind das, PUT und DELETE nicht.",
+        "Die Anfrage wird verschlüsselt übertragen. GET und POST sind das, alle anderen Methoden nicht."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-http-idempotent",
+        "term-http-method",
+        "term-http-safe"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "http-031",
+      "question": "Wann nimmt man Pfad-Parameter und wann Query-Parameter?",
+      "answer": "Pfad-Parameter bezeichnen eine bestimmte Ressource (/users/42), Query-Parameter filtern, sortieren oder teilen die Liste in Seiten auf (?sort=name).",
+      "explanation": "Der Pfad gehört zur Identität der Ressource und ist daher Pflicht. Query-Parameter sind optional und ändern nur den Ausschnitt.",
+      "choices": [
+        "Pfad-Parameter filtern und sortieren die Liste, Query-Parameter bezeichnen eine einzelne Ressource.",
+        "Pfad-Parameter gelten nur bei POST, Query-Parameter nur bei GET, beide sind in der Adresse optional.",
+        "Pfad-Parameter stehen im Body der Anfrage, Query-Parameter im Header, beide sind immer Pflicht."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-http-query-parameter",
+        "term-http-url",
+        "term-http-resource"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "http-032",
+      "question": "In welchem Standard-Header schickt man ein Token zur Anmeldung mit?",
+      "answer": "Authorization, zum Beispiel Authorization: Bearer <token>.",
+      "explanation": "Der Server prüft das Token und weiß dadurch, wer anfragt. Weil REST zustandslos ist, schickt der Client es bei jeder Anfrage mit.",
+      "choices": [
+        "Authentication",
+        "Credentials",
+        "Login"
+      ],
+      "typedAnswers": [
+        "Authorization",
+        "Authorization: Bearer",
+        "Authorization: Bearer <token>",
+        "Authorization Bearer",
+        "Authorization-Header",
+        "authorization header"
+      ],
+      "terms": [
+        "term-http-header",
+        "term-http-bearer-token",
+        "term-http-stateless"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "http-033",
+      "question": "Was ist ein API-Key, und wie geht man damit um?",
+      "answer": "Ein Schlüssel, der die aufrufende Anwendung ausweist und meist geheim bleibt. Geheime Keys gehören nicht ins Frontend und nicht ins Repository.",
+      "explanation": "Er sagt dem Anbieter, welche Anwendung anfragt, aber nicht, welche Person. Steht ein geheimer Schlüssel im Frontend-Code oder im Repository, kann ihn jeder auslesen. Er liegt deshalb in einer Umgebungsvariable oder einer .env-Datei, die nicht eingecheckt wird. Manche Keys sind bewusst öffentlich und auf eine Domain beschränkt.",
+      "choices": [
+        "Ein Schlüssel, der den Nutzer ausweist und deshalb in jedem Fall im Frontend-Code stehen muss.",
+        "Ein Passwort des Nutzers, das der Browser bei jeder Anfrage automatisch im Klartext mitschickt.",
+        "Ein Schlüssel, der den Body der Anfrage verschlüsselt und nur für eine einzige Anfrage gilt."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-http-api-key",
+        "term-http-authentication"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "http-034",
+      "question": "Was ist eine Origin?",
+      "answer": "Die Kombination aus Schema, Host und Port, zum Beispiel http://localhost:4200.",
+      "explanation": "Zwei Adressen haben dieselbe Origin, wenn alle drei Teile gleich sind. Der Pfad zählt nicht. Eine Seite auf http://localhost:4200, die eine API auf http://localhost:8000 aufruft, ist eine fremde Origin, weil der Port abweicht.",
+      "choices": [
+        "Die Adresse des Servers, auf dem die Seite liegt, ohne Schema und ohne Port.",
+        "Die IP-Adresse des Clients, die der Server bei jeder Anfrage im Header mitgeteilt bekommt.",
+        "Der Pfad einer URL bis zum ersten Fragezeichen, ohne Host und ohne Query-Parameter."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-http-origin",
+        "term-http-url"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "http-035",
+      "question": "Was ist die Same-Origin-Policy?",
+      "answer": "Eine Browser-Regel: Skripte einer Seite dürfen Antworten fremder Origins nicht lesen. CORS lockert sie gezielt.",
+      "explanation": "Sie schützt davor, dass eine fremde Seite im Namen des Nutzers Daten einer anderen Seite ausliest. Die Anfrage selbst kann trotzdem gesendet werden, der Browser reicht die Antwort nur nicht weiter. Einfache Anfragen wie ein Formular-POST gehen deshalb trotzdem raus, daher braucht es zusätzlich CSRF-Schutz.",
+      "choices": [
+        "Eine Server-Regel: Der Server nimmt nur Anfragen an, die von seiner eigenen IP-Adresse kommen.",
+        "Eine Regel für Cookies: Sie gelten nur für eine einzige Seite und verfallen beim Schließen.",
+        "Eine Regel für Datenbanken: Nur ein Programm darf gleichzeitig auf eine Tabelle zugreifen."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-http-same-origin-policy",
+        "term-http-origin",
+        "term-http-cors"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "http-036",
+      "question": "Was ist CORS, und wie löst man Probleme damit?",
+      "answer": "Ein Schutz im Browser: Fremde Origins dürfen Antworten nur lesen, wenn der Server es per Header erlaubt. Gelöst wird es im Server.",
+      "explanation": "CORS lockert die Same-Origin-Policy, die Browser standardmäßig durchsetzen. Der Server muss den Header Access-Control-Allow-Origin mit der erlaubten Herkunft senden, in Django zum Beispiel mit django-cors-headers. Im Frontend lässt es sich nur für die Entwicklung umgehen, etwa mit einem Proxy wie der Datei proxy.conf in Angular. Postman und andere Server unterliegen CORS nicht, nur Browser.",
+      "choices": [
+        "Ein Schutz im Server: Er nimmt Anfragen von anderen Herkünften nur an, wenn der Client sich zuvor anmeldet.",
+        "Ein Verfahren, das den Body verschlüsselt, damit nur die Seite mit dem passenden Schlüssel ihn lesen kann.",
+        "Ein Format, das Daten aus mehreren Quellen in einer Antwort zusammenfasst und an den Browser liefert."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-http-cors",
+        "term-http-origin",
+        "term-http-same-origin-policy"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "http-037",
+      "question": "Was ist der Unterschied zwischen localStorage, sessionStorage und Cookies?",
+      "answer": "localStorage bleibt dauerhaft, sessionStorage bis zum Schließen des Tabs, Cookies gehen bei jeder Anfrage an die passende Domain automatisch mit.",
+      "explanation": "localStorage und sessionStorage liegen nur im Browser und fassen mehrere MB, der Server sieht sie nicht. Cookies sind klein, können ablaufen und mit Flags wie HttpOnly und Secure geschützt werden.",
+      "choices": [
+        "localStorage bleibt bis zum Schließen des Tabs, sessionStorage dauerhaft, Cookies liegen nur im Server.",
+        "localStorage geht bei jeder Anfrage automatisch an den Server, Cookies bleiben nur im Browser.",
+        "localStorage und sessionStorage liegen auf dem Server, Cookies liegen nur im Arbeitsspeicher."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-http-cookie",
+        "term-http-local-storage"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "http-038",
+      "question": "Wofür verwendet man Pagination?",
+      "answer": "Die Antwort wird in Seiten aufgeteilt, zum Beispiel ?page=2&page_size=20, damit nicht alle Daten auf einmal geladen werden.",
+      "explanation": "Bei großen Listen spart das Zeit und Speicher. Die Antwort enthält meist die Gesamtzahl und Links oder Hinweise auf die nächste Seite.",
+      "choices": [
+        "Die Antwort wird verschlüsselt, damit nur der Client mit dem passenden Token die Daten lesen kann.",
+        "Die Antwort wird zwischengespeichert, damit der Server bei der nächsten Anfrage nicht neu rechnen muss.",
+        "Die Antwort wird zusammengefasst, sodass mehrere Anfragen zu einer einzigen Antwort zusammenlaufen."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-http-pagination",
+        "term-http-query-parameter"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "http-039",
+      "question": "Wirft fetch bei einer Antwort mit Statuscode 404 einen Fehler?",
+      "answer": "Nein. fetch meldet nur Netzwerkfehler als Fehler. Bei 404 oder 500 muss man response.ok oder response.status prüfen.",
+      "explanation": "Das Promise wird auch bei HTTP-Fehlern erfüllt. response.ok ist true bei Statuscodes von 200 bis 299. Bibliotheken wie Axios werfen dagegen bei 4xx und 5xx, ebenso Angulars HttpClient (HttpErrorResponse).",
+      "choices": [
+        "Ja. fetch wirft bei jedem Statuscode ab 400 einen Fehler, den man mit catch abfängt.",
+        "Nein, aber bei 5xx wirft fetch einen Fehler, bei 4xx liefert es eine normale Antwort.",
+        "Nein. fetch liefert bei 404 eine leere Antwort, response.ok ist dann trotzdem true."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-http-fetch",
+        "term-http-status-code"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "http-040",
+      "question": "Wie sendet man mit fetch JSON an einen Server?",
+      "answer": "Mit method: 'POST', dem Header Content-Type: application/json (im Objekt headers) und body: JSON.stringify(daten).",
+      "explanation": "JSON.stringify wandelt das Objekt in einen Text um. Der Header sagt dem Server, dass der Body JSON ist. Die Antwort liest man mit response.json().",
+      "choices": [
+        "Mit method: 'GET', dem Header Accept: application/json und body: daten, ohne weitere Umwandlung.",
+        "Mit method: 'POST', dem Header Authorization: json und body: JSON.parse(daten), mit await davor.",
+        "Mit method: 'PUT', dem Header Content-Length: json und body: JSON.parse(daten), ohne Anführungszeichen."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-http-fetch",
+        "term-http-json",
+        "term-http-header",
+        "term-http-body"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "http-041",
+      "question": "Mit welcher Funktion wandelt man in JavaScript einen JSON-Text in ein Objekt um?",
+      "answer": "JSON.parse",
+      "explanation": "Das Gegenstück ist JSON.stringify, das ein Objekt in einen JSON-Text umwandelt. Bei fetch liest response.json() den Body und ruft intern dieselbe Umwandlung auf.",
+      "choices": [
+        "JSON.stringify",
+        "Object.fromJSON",
+        "JSON.toObject"
+      ],
+      "typedAnswers": [
+        "JSON.parse",
+        "JSON.parse()",
+        "JSON.parse(text)",
+        "JSON.parse(data)",
+        "JSON.parse(jsonString)"
+      ],
+      "terms": [
+        "term-http-json"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "http-042",
+      "question": "Worin unterscheidet sich JSON von einem JavaScript-Objekt?",
+      "answer": "JSON ist Text. Schlüssel stehen in doppelten Anführungszeichen, und es gibt keine Funktionen, Kommentare oder undefined.",
+      "explanation": "Ein JavaScript-Objekt ist ein Wert im Speicher. JSON ist ein Text, der sich in ein solches Objekt umwandeln lässt. Einfache Anführungszeichen und ein Komma nach dem letzten Eintrag sind in JSON ein Fehler.",
+      "choices": [
+        "JSON ist ein Objekt im Speicher. Schlüssel stehen ohne Anführungszeichen, und Funktionen sind erlaubt.",
+        "JSON ist Text. Schlüssel stehen in einfachen Anführungszeichen, und Kommentare sind erlaubt.",
+        "JSON ist ein Zahlenformat. Schlüssel sind nur Zahlen, und es gibt weder Texte noch Listen."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-http-json"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "http-043",
+      "question": "Was bedeuten die Statuscodes 301 und 302?",
+      "answer": "301 Moved Permanently (dauerhaft umgezogen), 302 Found (vorübergehend umgeleitet).",
+      "explanation": "Bei 301 darf der Client die neue Adresse dauerhaft merken, Suchmaschinen übernehmen sie. 302 gilt nur für diesen Aufruf. Die neue Adresse steht im Header Location.",
+      "choices": [
+        "301 Not Modified, 302 Moved Permanently. Beide melden, dass die Antwort aus dem Cache kommt.",
+        "301 Bad Request, 302 Not Found. Beide melden einen Fehler in der Anfrage des Clients.",
+        "301 Created, 302 No Content. Beide melden, dass der Server eine neue Ressource angelegt hat."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-http-status-code",
+        "term-http-header"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "http-044",
+      "question": "Wofür verwendet man Postman?",
+      "answer": "Um Anfragen an eine API von Hand zu senden und die Antworten zu prüfen, ohne ein Frontend zu bauen.",
+      "explanation": "Man legt Methode, URL, Header und Body fest und sieht Statuscode und Antwort. Anfragen lassen sich in Collections speichern. Postman unterliegt nicht den CORS-Regeln, die Browser durchsetzen.",
+      "choices": [
+        "Um den Code einer API automatisch zu schreiben und auf einem Server bereitzustellen.",
+        "Um Datenbanken zu verwalten und Tabellen einer API in einer Oberfläche zu bearbeiten.",
+        "Um Frontends zu gestalten und die Antworten einer API als Seite im Browser darzustellen."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-http-postman"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "http-045",
+      "question": "Was ist der Unterschied zwischen GET und POST?",
+      "answer": "GET liest Daten und schickt Parameter in der URL, POST sendet Daten im Body und legt etwas an oder löst eine Aktion aus.",
+      "explanation": "GET ist sicher und idempotent und lässt sich zwischenspeichern. Daten in der URL landen im Verlauf und in Logs, deshalb gehören Passwörter in den Body eines POST, und zwar immer über HTTPS. POST ist weder sicher noch idempotent.",
+      "choices": [
+        "GET sendet Daten im Body und ändert sie, POST schickt Parameter in der URL und liest sie nur.",
+        "GET gilt nur für Webseiten, POST nur für APIs, beide senden ihre Daten im Header der Anfrage.",
+        "GET ist verschlüsselt, POST nicht, deshalb nimmt man GET für Passwörter und POST für Bilder."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-http-method",
+        "term-http-idempotent",
+        "term-http-safe",
+        "term-http-body"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "http-046",
+      "question": "Was bedeuten die Statuscodes 405, 409 und 410?",
+      "answer": "405 Method Not Allowed (Methode für diese URL nicht erlaubt), 409 Conflict (Konflikt mit dem Zustand), 410 Gone (dauerhaft entfernt).",
+      "explanation": "Beispiele: ein POST auf eine URL, die nur GET kennt (405), ein Eintrag mit dieser E-Mail existiert schon (409), eine gelöschte Ressource, die nie wiederkommt (410).",
+      "choices": [
+        "405 Conflict (Methode für diese URL nicht erlaubt), 409 Gone (Konflikt mit dem Zustand), 410 Method Not Allowed (dauerhaft entfernt).",
+        "405 Gone (Methode für diese URL nicht erlaubt), 409 Method Not Allowed (Konflikt mit dem Zustand), 410 Conflict (dauerhaft entfernt).",
+        "405 Method Not Allowed (Konflikt mit dem Zustand), 409 Conflict (dauerhaft entfernt), 410 Gone (Methode für diese URL nicht erlaubt)."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-http-status-code",
+        "term-http-method"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "http-047",
+      "question": "Was ist der Unterschied zwischen Sessions mit Cookie und Token-Authentifizierung?",
+      "answer": "Bei Sessions speichert der Server die Anmeldung, das Cookie enthält nur eine Kennung. Beim Token schickt der Client bei jeder Anfrage ein Token mit, oft ein JWT mit den Angaben darin.",
+      "explanation": "Sessions brauchen Speicher auf dem Server, JWTs passen besser zu zustandslosen APIs. Bei DRF-TokenAuthentication liegt das Token dagegen in der Datenbank. Ein Token im localStorage können Skripte auslesen (XSS), ein Cookie mit HttpOnly nicht. Tokens können auch in HttpOnly-Cookies liegen.",
+      "choices": [
+        "Bei Sessions trägt der Client alles Nötige selbst, beim Token speichert der Server die Anmeldung.",
+        "Bei Sessions läuft die Anmeldung über den Header Authorization, beim Token über ein Cookie, das der Server setzt.",
+        "Bei Sessions schickt der Client Name und Passwort bei jeder Anfrage mit, beim Token nur einmal beim Start der App."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-http-cookie",
+        "term-http-authentication",
+        "term-http-stateless",
+        "term-http-bearer-token"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "http-048",
+      "question": "Was passiert grob, wenn man im Browser eine Adresse aufruft?",
+      "answer": "Der Browser löst den Hostnamen per DNS auf, baut eine Verbindung auf (bei HTTPS mit Verschlüsselung per TLS), sendet den Request und zeigt die Response an.",
+      "explanation": "Bei einem API-Aufruf läuft derselbe Ablauf, nur dass das Frontend die Antwort mit JavaScript verarbeitet, statt dass der Browser sie als Seite anzeigt.",
+      "choices": [
+        "Der Browser sendet den Request sofort, DNS und TLS entfallen, weil der Server die Adresse beim Start meldet.",
+        "Der Browser fragt zuerst den Server nach dessen Programmcode und führt ihn lokal aus, ohne Request.",
+        "Der Browser baut die Seite lokal auf und sendet den Request erst danach an den Server."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-http-dns",
+        "term-http-https",
+        "term-http-request",
+        "term-http-response"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "http-049",
+      "question": "Was ist ein Preflight-Request bei CORS?",
+      "answer": "Eine vorab gesendete OPTIONS-Anfrage, mit der der Browser klärt, ob der Server die eigentliche Anfrage erlaubt.",
+      "explanation": "Der Browser schickt sie bei Anfragen an eine fremde Origin mit besonderen Methoden oder Headern, zum Beispiel PUT, DELETE, Authorization oder einem POST mit Content-Type: application/json. Der Server antwortet mit den erlaubten Methoden und Headern. Mit Access-Control-Max-Age lässt sich die Antwort zwischenspeichern.",
+      "choices": [
+        "Eine Anfrage nach dem Ende der Verbindung, mit der der Server die Antwort bestätigt und abschließt.",
+        "Eine Anfrage mit GET, mit der der Server prüft, ob das Frontend erreichbar ist und antwortet.",
+        "Eine Anfrage, die der Server selbst an den Client stellt, bevor er die Antwort sendet."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-http-preflight",
+        "term-http-cors",
+        "term-http-method"
+      ],
+      "section": "level3"
+    },
+    {
+      "id": "http-050",
+      "question": "Warum ist Access-Control-Allow-Origin: * keine gute Dauerlösung?",
+      "answer": "Es erlaubt jeder Seite den Zugriff und ist mit Cookies nicht erlaubt. Besser nennt man konkrete Origins.",
+      "explanation": "Der Stern ist für öffentliche APIs ohne Anmeldung in Ordnung. Bei Anmeldung mit Cookies ist er nicht erlaubt und unsicher. Dann trägt man die erlaubten Origins ein, zum Beispiel die Adresse des eigenen Frontends.",
+      "choices": [
+        "Es erlaubt nur Anfragen von derselben Origin, deshalb löst es das eigentliche CORS-Problem nicht.",
+        "Es verschlüsselt die Antwort so stark, dass der Browser sie danach nicht mehr lesen kann.",
+        "Es gilt nur für GET, alle anderen Methoden brauchen einen eigenen Header, der den Stern ersetzt."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-http-cors",
+        "term-http-origin"
+      ],
+      "section": "level3"
+    },
+    {
+      "id": "http-051",
+      "question": "Wie nutzt man HTTP-Caching, und was bedeutet 304?",
+      "answer": "Der Server sendet Cache-Control und ETag. Der Client fragt mit If-None-Match nach, und 304 Not Modified heißt, die Kopie ist noch aktuell.",
+      "explanation": "Bei 304 schickt der Server keinen Body, der Client nutzt die gespeicherte Kopie. Das spart Datenvolumen und Rechenzeit. Cache-Control legt fest, wie lange eine Antwort wiederverwendet werden darf.",
+      "choices": [
+        "Der Client sendet Cache-Control und ETag. Der Server antwortet mit 304 und schickt die neue Kopie im Body.",
+        "Der Server speichert jede Anfrage in einer Datenbank. 304 heißt, die Anfrage wurde schon einmal gestellt.",
+        "Der Browser lädt Seiten vorab. 304 heißt, die Seite wurde vorab geladen und der Cache ist gefüllt."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-http-caching",
+        "term-http-status-code",
+        "term-http-header"
+      ],
+      "section": "level3"
+    },
+    {
+      "id": "http-052",
+      "question": "Was bedeutet 422?",
+      "answer": "422 Unprocessable Content: Die Anfrage ist syntaktisch korrekt, aber inhaltlich nicht verarbeitbar, zum Beispiel wegen Validierungsfehlern.",
+      "explanation": "422 trennt Validierungsfehler von kaputtem JSON (400). Django REST Framework bleibt bei Validierungsfehlern trotzdem bei 400. Wichtig ist, dass der Body sagt, welche Felder falsch sind.",
+      "choices": [
+        "422 Bad Request: Die Anfrage ist syntaktisch kaputt, zum Beispiel wegen ungültigem JSON.",
+        "422 Unauthorized: Der Client ist nicht angemeldet und muss zuerst Anmeldedaten schicken.",
+        "422 Not Found: Die Ressource existiert nicht, zum Beispiel wegen einer falschen Id in der Adresse."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-http-status-code"
+      ],
+      "section": "level3"
+    },
+    {
+      "id": "http-053",
+      "question": "Was bedeutet 429, und wozu dient Rate Limiting?",
+      "answer": "429 Too Many Requests: Der Client hat das Limit überschritten. Rate Limiting begrenzt die Anfragen pro Zeitraum.",
+      "explanation": "Rate Limiting schützt den Server vor Überlastung und Missbrauch. Bei 429 kann der Header Retry-After angeben, wann man es erneut versuchen darf.",
+      "choices": [
+        "429 Payload Too Large: Die Antwort ist zu groß. Rate Limiting begrenzt die Länge des Bodys.",
+        "429 Service Unavailable: Der Server ist ausgefallen. Rate Limiting startet ihn danach neu.",
+        "429 Not Modified: Die Kopie ist aktuell. Rate Limiting prüft, ob Daten im Cache liegen."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-http-status-code",
+        "term-http-rate-limiting"
+      ],
+      "section": "level3"
+    },
+    {
+      "id": "http-054",
+      "question": "Wofür verwendet man Versionierung bei APIs, und wie sieht sie aus?",
+      "answer": "Damit alte Clients weiter funktionieren, wenn sich die API ändert. Üblich ist die Version in der URL, zum Beispiel /api/v1/users.",
+      "explanation": "Neue, nicht abwärtskompatible Änderungen erscheinen unter /api/v2/. Alternativ kann die Version in einem Header stehen. Alte Versionen bleiben für eine Übergangszeit erreichbar.",
+      "choices": [
+        "Damit Änderungen am Code nachvollziehbar bleiben. Üblich ist die Version im Commit, zum Beispiel ein Tag v1.",
+        "Damit die Antworten kleiner werden. Üblich ist die Version im Cookie, das der Browser zurückschickt.",
+        "Damit jeder Nutzer eine eigene Version wählt. Üblich ist die Version im Body, zum Beispiel version: 1."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-http-versioning",
+        "term-http-endpoint"
+      ],
+      "section": "level3"
+    },
+    {
+      "id": "http-055",
+      "question": "Was ist ein Webhook, und wie unterscheidet er sich von Polling?",
+      "answer": "Der Server ruft eine hinterlegte Adresse des Empfängers auf, sobald etwas passiert. Beim Polling fragt der Client regelmäßig nach.",
+      "explanation": "Ein Webhook spart unnötige Anfragen und liefert Ereignisse sofort, zum Beispiel eine Zahlungsbestätigung. Der Empfänger braucht dafür eine öffentlich erreichbare Adresse.",
+      "choices": [
+        "Der Client ruft den Server regelmäßig auf. Beim Polling meldet sich der Server von selbst.",
+        "Der Server verschlüsselt jede Antwort mit einem Schlüssel. Beim Polling sind alle Antworten unverschlüsselt.",
+        "Der Client speichert Daten im Browser. Beim Polling werden sie bei jeder Anfrage neu vom Server geholt."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-http-webhook"
+      ],
+      "section": "level3"
+    },
+    {
+      "id": "http-056",
+      "question": "Was ist GraphQL, und wie unterscheidet es sich von REST?",
+      "answer": "Eine Abfragesprache für APIs: Über einen einzigen Endpoint beschreibt der Client genau die Felder, die er braucht.",
+      "explanation": "Dadurch entfallen Over- und Underfetching, und verwandte Daten kommen in einer Anfrage. Dafür sind Caching und Fehlerbehandlung aufwendiger. Meist geht jede Anfrage per POST an dieselbe Adresse.",
+      "choices": [
+        "Ein Datenformat für Antworten: Es ersetzt JSON und speichert die Felder als Bilder und Diagramme.",
+        "Ein Protokoll für Verschlüsselung: Es ersetzt HTTPS und sichert jeden einzelnen Endpoint der API ab.",
+        "Ein Werkzeug für Tests: Es ersetzt Postman und sendet jede Anfrage an einen eigenen Endpoint."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-http-graphql",
+        "term-http-endpoint",
+        "term-http-rest"
+      ],
+      "section": "level3"
+    },
+    {
+      "id": "http-057",
+      "question": "Wofür verwendet man OpenAPI (Swagger)?",
+      "answer": "Es beschreibt eine API maschinenlesbar, damit man daraus Dokumentation, Tests und Client-Code erzeugen kann.",
+      "explanation": "Die Beschreibung steht in einer YAML- oder JSON-Datei mit Endpoints, Parametern und Antworten. Swagger UI zeigt sie als Seite an, in der man Aufrufe direkt ausprobieren kann.",
+      "choices": [
+        "Es prüft eine API automatisch auf Sicherheitslücken und meldet Fehler in einem Bericht.",
+        "Es verwaltet die Anmeldedaten einer API und gibt Tokens an berechtigte Clients aus.",
+        "Es speichert Antworten einer API zwischen, damit der Server schneller reagieren kann."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-http-openapi"
+      ],
+      "section": "level3"
+    },
+    {
+      "id": "http-058",
+      "question": "Was bedeuten die Statuscodes 502, 503 und 504?",
+      "answer": "502 Bad Gateway (ungültige Antwort eines vorgeschalteten Servers), 503 Service Unavailable (vorübergehend nicht verfügbar), 504 Gateway Timeout (vorgeschalteter Server antwortet nicht rechtzeitig).",
+      "explanation": "Alle drei sind Serverfehler. Sie treten oft auf, wenn ein vorgeschalteter Server (Proxy oder Load Balancer) die Anwendung dahinter nicht erreicht, weil sie abgestürzt ist oder zu lange braucht.",
+      "choices": [
+        "502 Service Unavailable (ungültige Antwort eines vorgeschalteten Servers), 503 Gateway Timeout (vorübergehend nicht verfügbar), 504 Bad Gateway (vorgeschalteter Server antwortet nicht rechtzeitig).",
+        "502 Gateway Timeout (ungültige Antwort eines vorgeschalteten Servers), 503 Bad Gateway (vorübergehend nicht verfügbar), 504 Service Unavailable (vorgeschalteter Server antwortet nicht rechtzeitig).",
+        "502 Bad Gateway (vorgeschalteter Server antwortet nicht rechtzeitig), 503 Service Unavailable (ungültige Antwort eines vorgeschalteten Servers), 504 Gateway Timeout (vorübergehend nicht verfügbar)."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-http-status-code"
+      ],
+      "section": "level3"
+    },
+    {
+      "id": "http-059",
+      "question": "Was ist der Unterschied zwischen no-cache und no-store bei Cache-Control?",
+      "answer": "no-store verbietet jedes Speichern. no-cache erlaubt es, verlangt aber vor jeder Nutzung eine Prüfung beim Server, ob die Kopie noch aktuell ist.",
+      "explanation": "max-age legt dagegen fest, wie lange eine Antwort ohne Nachfrage wiederverwendet werden darf. no-store nutzt man für sensible Daten, no-cache, wenn die Kopie immer geprüft werden soll. Die Prüfung läuft meist mit ETag und If-None-Match, bei Erfolg antwortet der Server mit 304.",
+      "choices": [
+        "no-cache verbietet jedes Speichern. no-store erlaubt es, verlangt aber vor jeder Nutzung eine Prüfung beim Server, ob die Kopie noch aktuell ist.",
+        "no-cache gilt nur für den Browser, no-store nur für Server, beide löschen die Antwort nach einer Stunde.",
+        "no-cache legt die Dauer in Sekunden fest, no-store legt das Format fest, in dem die Antwort gespeichert wird."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-http-caching",
+        "term-http-header"
+      ],
+      "section": "level3"
+    },
+    {
+      "id": "http-060",
+      "question": "Wie unterscheiden sich Polling, WebSockets und Server-Sent Events?",
+      "answer": "Beim Polling fragt der Client regelmäßig nach. WebSockets halten eine Verbindung offen, über die beide Seiten senden. Server-Sent Events lassen nur den Server senden.",
+      "explanation": "Für Chats oder Live-Daten nutzt man WebSockets oder Server-Sent Events statt Polling, weil Daten sofort ankommen. Server-Sent Events laufen über normales HTTP und verbinden sich bei einem Abbruch automatisch neu.",
+      "choices": [
+        "Beim Polling hält der Server eine Verbindung offen. WebSockets fragen regelmäßig nach. Server-Sent Events lassen nur den Client senden.",
+        "Beim Polling senden beide Seiten über dieselbe Verbindung. WebSockets lassen nur den Client senden. Server-Sent Events fragen regelmäßig nach.",
+        "Beim Polling sendet nur der Server. WebSockets fragen regelmäßig nach. Server-Sent Events halten eine Verbindung offen, über die beide Seiten senden."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-http-polling",
+        "term-http-websocket"
+      ],
+      "section": "level3"
+    }
+  ],
+  "terms": [
+    {
+      "id": "term-http-api",
+      "term": "API",
+      "definition": "Schnittstelle, über die ein Programm Funktionen oder Daten eines anderen nutzt. Bei Webanwendungen meist eine Web-API über HTTP.",
+      "section": "basics"
+    },
+    {
+      "id": "term-http-http",
+      "term": "HTTP",
+      "definition": "Protokoll für den Austausch zwischen Client und Server im Web. Der Client sendet eine Anfrage, der Server eine Antwort.",
+      "section": "basics"
+    },
+    {
+      "id": "term-http-client-server",
+      "term": "Client und Server",
+      "definition": "Der Client sendet Anfragen, zum Beispiel ein Browser oder eine App. Der Server nimmt sie an und liefert die Antwort.",
+      "section": "basics"
+    },
+    {
+      "id": "term-http-request",
+      "term": "Request",
+      "definition": "HTTP-Anfrage des Clients mit Methode, URL, Header und optional einem Body.",
+      "section": "basics"
+    },
+    {
+      "id": "term-http-response",
+      "term": "Response",
+      "definition": "HTTP-Antwort des Servers mit Statuscode, Header und optional einem Body.",
+      "section": "basics"
+    },
+    {
+      "id": "term-http-method",
+      "term": "HTTP-Methode",
+      "definition": "Sagt dem Server, was der Client will, zum Beispiel GET, POST, PUT, PATCH oder DELETE.",
+      "section": "basics"
+    },
+    {
+      "id": "term-http-header",
+      "term": "Header",
+      "definition": "Zusatzinformation zu Anfrage oder Antwort als Name-Wert-Paar, zum Beispiel Content-Type.",
+      "section": "basics"
+    },
+    {
+      "id": "term-http-body",
+      "term": "Body",
+      "definition": "Nutzdaten einer Anfrage oder Antwort, zum Beispiel ein Objekt als JSON.",
+      "section": "basics"
+    },
+    {
+      "id": "term-http-rest",
+      "term": "REST",
+      "definition": "Architekturstil für Web-APIs: Ressourcen haben eigene URLs und werden mit HTTP-Methoden bearbeitet.",
+      "section": "basics"
+    },
+    {
+      "id": "term-http-resource",
+      "term": "Ressource",
+      "definition": "Ein Ding, das die API verwaltet, zum Beispiel ein Nutzer. Es hat eine eigene URL wie /users/42.",
+      "section": "basics"
+    },
+    {
+      "id": "term-http-json",
+      "term": "JSON",
+      "definition": "Textformat aus Objekten und Listen, das fast jede Sprache lesen kann. Schlüssel stehen in doppelten Anführungszeichen.",
+      "section": "basics"
+    },
+    {
+      "id": "term-http-stateless",
+      "term": "Zustandslos (stateless)",
+      "definition": "Jede Anfrage enthält alles, was der Server braucht. Er merkt sich nichts zwischen den Anfragen.",
+      "section": "basics"
+    },
+    {
+      "id": "term-http-url",
+      "term": "URL",
+      "definition": "Adresse einer Ressource aus Schema, Host, optional Port, Pfad und optional Query-Parametern.",
+      "section": "basics"
+    },
+    {
+      "id": "term-http-endpoint",
+      "term": "Endpoint",
+      "definition": "Bestimmte Adresse einer API mit Methode, unter der eine Funktion erreichbar ist, zum Beispiel GET /api/users.",
+      "section": "level1"
+    },
+    {
+      "id": "term-http-query-parameter",
+      "term": "Query-Parameter",
+      "definition": "Angabe hinter dem Fragezeichen in der URL, zum Beispiel ?page=2, meist für Filter und Sortierung.",
+      "section": "level1"
+    },
+    {
+      "id": "term-http-status-code",
+      "term": "Statuscode",
+      "definition": "Dreistellige Zahl der Antwort: 2xx Erfolg, 3xx Weiterleitung, 4xx Fehler des Clients, 5xx Fehler des Servers.",
+      "section": "basics"
+    },
+    {
+      "id": "term-http-https",
+      "term": "HTTPS",
+      "definition": "HTTP mit Verschlüsselung (TLS). Schützt vor Mitlesen und Manipulation.",
+      "section": "level1"
+    },
+    {
+      "id": "term-http-idempotent",
+      "term": "Idempotent",
+      "definition": "Mehrfaches Senden derselben Anfrage hat dieselbe Wirkung wie einmaliges. GET, PUT und DELETE sind es, POST nicht.",
+      "section": "level2"
+    },
+    {
+      "id": "term-http-safe",
+      "term": "Sichere Methode (safe)",
+      "definition": "Methode, die nur lesen soll und keine Änderung an Daten beabsichtigt, zum Beispiel GET, HEAD und OPTIONS. Der Server darf trotzdem Logs schreiben.",
+      "section": "level2"
+    },
+    {
+      "id": "term-http-same-origin-policy",
+      "term": "Same-Origin-Policy",
+      "definition": "Browser-Regel: Skripte dürfen Antworten fremder Origins nicht lesen. CORS lockert sie gezielt.",
+      "section": "level2"
+    },
+    {
+      "id": "term-http-dns",
+      "term": "DNS",
+      "definition": "System, das einen Hostnamen wie example.com in eine IP-Adresse umwandelt.",
+      "section": "level2"
+    },
+    {
+      "id": "term-http-polling",
+      "term": "Polling",
+      "definition": "Der Client fragt in regelmäßigen Abständen nach, ob es etwas Neues gibt.",
+      "section": "level3"
+    },
+    {
+      "id": "term-http-websocket",
+      "term": "WebSocket",
+      "definition": "Dauerhaft offene Verbindung, über die Client und Server jederzeit Daten senden können.",
+      "section": "level3"
+    },
+    {
+      "id": "term-http-authentication",
+      "term": "Authentifizierung",
+      "definition": "Prüft, wer jemand ist, zum Beispiel per Passwort oder Token.",
+      "section": "level1"
+    },
+    {
+      "id": "term-http-authorization",
+      "term": "Autorisierung",
+      "definition": "Prüft, was eine angemeldete Person darf.",
+      "section": "level1"
+    },
+    {
+      "id": "term-http-bearer-token",
+      "term": "Bearer-Token",
+      "definition": "Token, das im Header Authorization mit dem Wort Bearer mitgeschickt wird und den Nutzer ausweist.",
+      "section": "level2"
+    },
+    {
+      "id": "term-http-api-key",
+      "term": "API-Key",
+      "definition": "Geheimer Schlüssel, der die aufrufende Anwendung ausweist. Gehört nicht in Frontend-Code oder Repository.",
+      "section": "level2"
+    },
+    {
+      "id": "term-http-cors",
+      "term": "CORS",
+      "definition": "Mechanismus, mit dem ein Server per Header erlaubt, dass Skripte einer anderen Origin seine Antworten lesen dürfen.",
+      "section": "level2"
+    },
+    {
+      "id": "term-http-origin",
+      "term": "Origin",
+      "definition": "Kombination aus Schema, Host und Port, zum Beispiel http://localhost:4200.",
+      "section": "level2"
+    },
+    {
+      "id": "term-http-cookie",
+      "term": "Cookie",
+      "definition": "Kleine Textinformation im Browser, die bei jeder Anfrage an die passende Domain mitgeschickt wird. Kann ablaufen und mit Flags wie HttpOnly geschützt werden.",
+      "section": "level2"
+    },
+    {
+      "id": "term-http-local-storage",
+      "term": "localStorage und sessionStorage",
+      "definition": "Speicher im Browser. localStorage bleibt dauerhaft, sessionStorage bis zum Schließen des Tabs.",
+      "section": "level2"
+    },
+    {
+      "id": "term-http-pagination",
+      "term": "Pagination",
+      "definition": "Aufteilen einer langen Antwort in Seiten, zum Beispiel ?page=2&page_size=20.",
+      "section": "level2"
+    },
+    {
+      "id": "term-http-fetch",
+      "term": "fetch",
+      "definition": "Funktion im Browser für HTTP-Anfragen, liefert ein Promise. Wirft bei 404 oder 500 keinen Fehler.",
+      "section": "level2"
+    },
+    {
+      "id": "term-http-postman",
+      "term": "Postman",
+      "definition": "Werkzeug, um Anfragen an eine API von Hand zu senden und Antworten zu prüfen.",
+      "section": "level2"
+    },
+    {
+      "id": "term-http-preflight",
+      "term": "Preflight-Request",
+      "definition": "Vorab gesendete OPTIONS-Anfrage, mit der der Browser klärt, ob der Server die eigentliche Anfrage erlaubt.",
+      "section": "level3"
+    },
+    {
+      "id": "term-http-caching",
+      "term": "HTTP-Caching",
+      "definition": "Wiederverwenden gespeicherter Antworten, gesteuert über Cache-Control und ETag. 304 heißt: Kopie noch aktuell.",
+      "section": "level3"
+    },
+    {
+      "id": "term-http-rate-limiting",
+      "term": "Rate Limiting",
+      "definition": "Begrenzung der Anfragen pro Zeitraum. Bei Überschreitung antwortet der Server mit 429.",
+      "section": "level3"
+    },
+    {
+      "id": "term-http-versioning",
+      "term": "Versionierung",
+      "definition": "Kennzeichnung der API-Version, zum Beispiel /api/v1/, damit alte Clients nach Änderungen weiter funktionieren.",
+      "section": "level3"
+    },
+    {
+      "id": "term-http-webhook",
+      "term": "Webhook",
+      "definition": "Der Server ruft eine hinterlegte Adresse des Empfängers auf, sobald etwas passiert, statt dass dieser nachfragt.",
+      "section": "level3"
+    },
+    {
+      "id": "term-http-graphql",
+      "term": "GraphQL",
+      "definition": "Abfragesprache für APIs: Über einen Endpoint wählt der Client genau die Felder, die er braucht.",
+      "section": "level3"
+    },
+    {
+      "id": "term-http-openapi",
+      "term": "OpenAPI (Swagger)",
+      "definition": "Maschinenlesbare Beschreibung einer API in YAML oder JSON, aus der sich Dokumentation, Tests und Client-Code erzeugen lassen.",
+      "section": "level3"
+    }
+  ]
+}
