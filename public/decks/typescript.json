@@ -1,0 +1,1173 @@
+{
+  "version": 2,
+  "id": "typescript",
+  "title": "TypeScript",
+  "description": "Typen, Interfaces, Union-Types, Generics und Type Guards: was TypeScript zu JavaScript ergänzt.",
+  "language": "de",
+  "reviewedAt": "2026-12-02",
+  "cards": [
+    {
+      "id": "ts-001",
+      "question": "Wofür wird TypeScript verwendet?",
+      "answer": "Um JavaScript mit Typen abzusichern und Fehler schon beim Schreiben zu finden.",
+      "explanation": "Der Editor und der Compiler zeigen Typfehler sofort an, noch bevor der Code läuft. Das hilft vor allem bei größeren Projekten und im Team.",
+      "choices": [
+        "Um Webseiten zu gestalten und das Layout für verschiedene Bildschirme anzupassen.",
+        "Um Daten in Tabellen zu speichern und mit Abfragen wieder auszulesen.",
+        "Um Server schneller zu machen, indem der Code direkt als Maschinencode läuft."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-ts-typescript",
+        "term-ts-static-typing"
+      ],
+      "section": "basics"
+    },
+    {
+      "id": "ts-002",
+      "question": "In welchem Verhältnis steht TypeScript zu JavaScript?",
+      "answer": "TypeScript ist eine Obermenge von JavaScript: Jeder gültige JavaScript-Code ist syntaktisch auch gültiger TypeScript-Code.",
+      "explanation": "TypeScript ergänzt JavaScript um Typen und einige weitere Sprachmittel. Eine bestehende .js-Datei lässt sich deshalb Schritt für Schritt umstellen. Der Compiler kann bei altem Code aber Typfehler melden.",
+      "choices": [
+        "TypeScript ist eine eigene Sprache, die mit JavaScript nur den Namen gemeinsam hat.",
+        "TypeScript ist ein Framework, das auf JavaScript aufbaut und fertige Bausteine liefert.",
+        "TypeScript ist die ältere Fassung von JavaScript, die heute kaum noch genutzt wird."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-ts-typescript"
+      ],
+      "section": "basics"
+    },
+    {
+      "id": "ts-003",
+      "question": "Läuft TypeScript direkt im Browser?",
+      "answer": "Nein, der Browser versteht nur JavaScript. Die Typen müssen vorher entfernt werden, meist durch Kompilieren.",
+      "explanation": "Der Compiler prüft die Typen und erzeugt daraus normales JavaScript. Neuere Node.js-Versionen (ab 23.6) sowie Deno und Bun können .ts-Dateien auch direkt starten, indem sie die Typen einfach entfernen. Geprüft werden die Typen dabei nicht.",
+      "choices": [
+        "Ja, alle modernen Browser enthalten einen eigenen TypeScript-Interpreter.",
+        "Ja, aber nur wenn man im Browser ein Plug-in für TypeScript installiert hat.",
+        "Nein, es läuft nur in Node.js, weil der Browser keine Typen auswerten darf."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-ts-compiler"
+      ],
+      "section": "basics"
+    },
+    {
+      "id": "ts-004",
+      "question": "Welche Vorteile hat TypeScript?",
+      "answer": "Fehler fallen vor der Ausführung auf, der Editor hilft besser, und die Typen dienen als Dokumentation.",
+      "explanation": "Autovervollständigung und sicheres Umbenennen funktionieren mit Typen deutlich besser. Wer fremden Code liest, sieht an den Typen, was eine Funktion erwartet und zurückgibt.",
+      "choices": [
+        "Der Code läuft im Browser schneller, weil der Compiler ihn für das Gerät optimiert.",
+        "Man braucht kein JavaScript mehr, weil der Browser TypeScript selbst ausführt.",
+        "Typfehler fallen erst beim Testen mit echten Daten auf, dafür ist der Code kürzer."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-ts-static-typing",
+        "term-ts-compiler"
+      ],
+      "section": "basics"
+    },
+    {
+      "id": "ts-005",
+      "question": "Welche Nachteile und Grenzen hat TypeScript?",
+      "answer": "Es braucht einen Build-Schritt und Einarbeitung, und die Typen gelten nur beim Entwickeln, nicht zur Laufzeit.",
+      "explanation": "Nach dem Kompilieren sind die Typangaben verschwunden. Daten von außen, zum Beispiel aus einer API, prüft TypeScript deshalb nicht selbst.",
+      "choices": [
+        "Es läuft nur auf wenigen Plattformen, und bestehende JavaScript-Bibliotheken lassen sich damit nicht nutzen.",
+        "Es macht den Code zur Laufzeit langsamer, weil jeder Wert bei jedem Zugriff geprüft wird.",
+        "Es ersetzt JavaScript vollständig, sodass alter Code komplett neu geschrieben werden muss."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-ts-type-erasure",
+        "term-ts-compiler"
+      ],
+      "section": "basics"
+    },
+    {
+      "id": "ts-006",
+      "question": "Wie ist TypeScript typisiert?",
+      "answer": "Statisch: Die Typen werden beim Kompilieren geprüft, bevor der Code läuft.",
+      "explanation": "JavaScript prüft Typen erst zur Laufzeit. TypeScript legt den Typ dagegen schon beim Schreiben fest und meldet Fehler im Editor.",
+      "choices": [
+        "Dynamisch: Der Typ ergibt sich erst beim Ausführen und kann sich jederzeit ändern.",
+        "Gar nicht: Alle Werte behandelt es intern als Zeichenketten, auch Zahlen.",
+        "Zufällig: Der Compiler wählt für jede Variable beim Start einen passenden Typ."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-ts-static-typing"
+      ],
+      "section": "basics"
+    },
+    {
+      "id": "ts-007",
+      "question": "Wie läuft die Arbeit mit TypeScript grundsätzlich ab?",
+      "answer": "Man schreibt .ts-Dateien, der Compiler prüft die Typen und erzeugt daraus .js-Dateien.",
+      "explanation": "Die erzeugten JavaScript-Dateien laufen im Browser oder in Node.js. In Projekten mit Angular oder Vite übernimmt das Build-Werkzeug das Übersetzen. Vite entfernt die Typen nur und prüft sie nicht, die Typprüfung läuft separat, zum Beispiel mit tsc --noEmit.",
+      "choices": [
+        "Man schreibt .js-Dateien, und der Browser ergänzt beim Laden die fehlenden Typen.",
+        "Man schreibt .ts-Dateien, und der Browser führt sie direkt in einer eigenen Umgebung aus.",
+        "Man schreibt .ts-Dateien und lädt sie auf den Server, der sie bei jeder Anfrage übersetzt."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-ts-compiler",
+        "term-ts-tsconfig"
+      ],
+      "section": "basics"
+    },
+    {
+      "id": "ts-008",
+      "question": "Wie heißt der Befehl des TypeScript-Compilers?",
+      "answer": "tsc",
+      "explanation": "tsc steht für TypeScript Compiler und kommt mit dem npm-Paket typescript. Aufruf zum Beispiel mit npx tsc.",
+      "choices": [
+        "tsrun",
+        "tsbuild",
+        "tscript"
+      ],
+      "typedAnswers": [
+        "tsc",
+        "npx tsc"
+      ],
+      "terms": [
+        "term-ts-compiler"
+      ],
+      "section": "basics"
+    },
+    {
+      "id": "ts-009",
+      "question": "Wie schreibt man eine Variable age, die nur Zahlen aufnehmen darf?",
+      "answer": "let age: number",
+      "explanation": "Der Typ steht hinter dem Namen, getrennt durch einen Doppelpunkt. Das nennt man Typannotation (Type Annotation).",
+      "choices": [
+        "let age = number",
+        "let number age",
+        "let age(number)"
+      ],
+      "typedAnswers": [
+        "let age: number",
+        "let age: number;",
+        "let age: number = 0",
+        "let age:number",
+        "let age : number",
+        "var age: number"
+      ],
+      "terms": [
+        "term-ts-annotation"
+      ],
+      "section": "basics"
+    },
+    {
+      "id": "ts-010",
+      "question": "Was ist Typinferenz?",
+      "answer": "TypeScript erkennt den Typ selbst aus dem Wert, den man zuweist.",
+      "explanation": "Bei let name = 'Anne' weiß TypeScript, dass name ein string ist. Üblich ist, Typen nur dort hinzuschreiben, wo sie sich nicht von selbst ergeben, zum Beispiel bei Funktionsparametern.",
+      "choices": [
+        "TypeScript ändert den Typ einer Variable automatisch, sobald man einen anderen Wert zuweist.",
+        "TypeScript lädt die Typen beim Start aus dem Internet und trägt sie im Code nach.",
+        "TypeScript fragt den Entwickler im Editor nach dem Typ, sobald eine Variable fehlt."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-ts-inference"
+      ],
+      "section": "basics"
+    },
+    {
+      "id": "ts-011",
+      "question": "Welche primitiven Typen gibt es in TypeScript?",
+      "answer": "string, number, boolean, null, undefined, symbol und bigint.",
+      "explanation": "Das sind dieselben primitiven Typen wie in JavaScript. Arrays und Objekte gehören nicht dazu, sie sind Referenztypen.",
+      "choices": [
+        "string, int, float, boolean, char und double.",
+        "string, number, array, object, function und date.",
+        "text, number, bool, void, any und tuple."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-ts-primitive"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "ts-012",
+      "question": "Wie schreibt man den Typ für ein Array aus Zahlen?",
+      "answer": "number[]",
+      "explanation": "Alternativ geht Array<number>. Beide Schreibweisen bedeuten dasselbe.",
+      "choices": [
+        "list<number>",
+        "number()",
+        "array of number"
+      ],
+      "typedAnswers": [
+        "number[]",
+        "Array<number>",
+        "Array <number>"
+      ],
+      "terms": [],
+      "section": "level1"
+    },
+    {
+      "id": "ts-013",
+      "question": "Was ist ein Interface?",
+      "answer": "Es beschreibt die Form eines Objekts: welche Eigenschaften es hat und welche Typen sie haben.",
+      "explanation": "Ein Interface erzeugt keinen Code. Es dient nur der Typprüfung und verschwindet beim Kompilieren.",
+      "choices": [
+        "Es legt fest, welche Methoden eine Klasse beim Start automatisch von der Oberklasse erbt.",
+        "Es ist die Oberfläche einer Anwendung, über die Nutzer Eingaben machen und Ergebnisse sehen.",
+        "Es speichert Werte im Programm und stellt sie über feste Schlüssel zur Verfügung."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-ts-interface"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "ts-014",
+      "question": "Mit welchem Zeichen macht man eine Eigenschaft in einem Interface optional?",
+      "answer": "Mit einem Fragezeichen hinter dem Namen, zum Beispiel nickname?: string.",
+      "explanation": "Eine optionale Eigenschaft darf fehlen. Fehlt sie, hat sie den Wert undefined.",
+      "choices": [
+        "Mit einem Ausrufezeichen hinter dem Namen, zum Beispiel nickname!: string.",
+        "Mit einem Sternchen hinter dem Namen, zum Beispiel nickname*: string.",
+        "Mit einer Tilde vor dem Namen, zum Beispiel ~nickname: string."
+      ],
+      "typedAnswers": [
+        "?",
+        "?:",
+        "Fragezeichen",
+        "Fragezeichen hinter dem Namen",
+        "?-Zeichen",
+        "question mark"
+      ],
+      "terms": [
+        "term-ts-interface"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "ts-015",
+      "question": "Was ist ein Union-Type?",
+      "answer": "Ein Typ, der einen von mehreren Typen erlaubt, zum Beispiel string | number.",
+      "explanation": "Ein Wert vom Typ string | number darf Text oder Zahl sein. Vor der Nutzung muss man meist prüfen, welcher der beiden vorliegt.",
+      "choices": [
+        "Ein Typ, der mehrere Typen zu einem verbindet, der alle Eigenschaften besitzt.",
+        "Ein Typ, der eine Liste von Werten mit festen Typen je Position beschreibt.",
+        "Ein Typ, der Werte beliebiger Art erlaubt und die Prüfung ganz abschaltet."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-ts-union"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "ts-016",
+      "question": "Mit welchem Zeichen schreibt man einen Union-Type?",
+      "answer": "|",
+      "explanation": "Der senkrechte Strich steht zwischen den erlaubten Typen, zum Beispiel string | number.",
+      "choices": [
+        "&",
+        "||",
+        "/"
+      ],
+      "typedAnswers": [
+        "|",
+        "senkrechter Strich",
+        "pipe",
+        "Pipe",
+        "Pipe-Zeichen"
+      ],
+      "terms": [
+        "term-ts-union"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "ts-017",
+      "question": "Was bedeutet der Typ any?",
+      "answer": "Für diesen Wert ist die Typprüfung ausgeschaltet, alles ist erlaubt.",
+      "explanation": "any hilft bei der Umstellung von altem JavaScript, nimmt aber den Schutz der Typen. Man sollte ihn so wenig wie möglich nutzen.",
+      "choices": [
+        "Der Wert darf jeden Typ haben, TypeScript prüft ihn aber vor jeder Nutzung.",
+        "Der Wert hat einen bestimmten Typ, den der Compiler beim Start ermittelt.",
+        "Der Wert darf nur einer von zwei Typen sein, die man zuvor festlegt."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-ts-any"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "ts-018",
+      "question": "Was ist ein Type Alias?",
+      "answer": "Ein eigener Name für einen Typ, zum Beispiel type Id = string | number.",
+      "explanation": "Mit einem Alias muss man einen längeren Typ nicht überall ausschreiben. Er legt keinen neuen Typ an, sondern benennt nur einen vorhandenen.",
+      "choices": [
+        "Ein zweiter Name für eine Variable, die auf denselben Wert im Speicher zeigt.",
+        "Eine Umwandlung, die einen Wert zur Laufzeit in einen anderen Typ überführt.",
+        "Eine Datei, in der der Compiler die Typen eines Projekts gesammelt ablegt."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-ts-type-alias"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "ts-019",
+      "question": "Mit welchem Schlüsselwort legt man einen Type Alias an?",
+      "answer": "type",
+      "explanation": "Beispiel: type Id = string | number. Für Objektformen gibt es alternativ das Schlüsselwort interface.",
+      "choices": [
+        "alias",
+        "typedef",
+        "define"
+      ],
+      "typedAnswers": [
+        "type",
+        "type alias",
+        "type Id",
+        "type-Schlüsselwort"
+      ],
+      "terms": [
+        "term-ts-type-alias"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "ts-020",
+      "question": "Was ist ein Literal-Typ?",
+      "answer": "Ein Typ, der nur einen bestimmten Wert erlaubt, zum Beispiel 'left' oder 42.",
+      "explanation": "Kombiniert mit Union-Types ergibt das eine feste Auswahl, etwa type Direction = 'left' | 'right'. Jeder andere Text führt zu einem Fehler.",
+      "choices": [
+        "Ein Typ, der jeden Text erlaubt, solange er in Anführungszeichen geschrieben steht.",
+        "Ein Typ, der den Wert zur Laufzeit festhält, damit er sich später nicht ändern kann.",
+        "Ein Typ, der aus den Eigenschaften eines Objekts automatisch eine Liste von Namen bildet."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-ts-literal-type",
+        "term-ts-union"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "ts-021",
+      "question": "Wo steht der Rückgabetyp einer Funktion?",
+      "answer": "Hinter der Parameterliste nach einem Doppelpunkt, zum Beispiel function add(a: number): number.",
+      "explanation": "Parameter bekommen ihre Typen direkt hinter dem Namen, der Rückgabetyp folgt nach der schließenden Klammer. Oft lässt er sich auch weglassen, weil TypeScript ihn selbst erkennt.",
+      "choices": [
+        "Vor dem Funktionsnamen, wie in vielen anderen Sprachen, zum Beispiel number function add.",
+        "Hinter dem Funktionsnamen in spitzen Klammern, zum Beispiel function add<number>().",
+        "Hinter der Parameterliste nach einem Pfeil, zum Beispiel function add(a, b) -> number."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-ts-annotation",
+        "term-ts-inference"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "ts-022",
+      "question": "Welcher Typ steht für Funktionen, die keinen Wert zurückgeben?",
+      "answer": "void",
+      "explanation": "Eine Funktion mit Rückgabetyp void liefert keinen Wert, den man verwenden soll. Typisch sind Event-Handler und Funktionen, die nur etwas ausgeben oder speichern. Von never unterscheidet sich void dadurch, dass die Funktion normal endet.",
+      "choices": [
+        "null",
+        "never",
+        "empty"
+      ],
+      "typedAnswers": [
+        "void",
+        ": void"
+      ],
+      "terms": [
+        "term-ts-void"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "ts-023",
+      "question": "Was ist ein Tupel?",
+      "answer": "Ein Array mit fester Länge, bei dem jede Position einen eigenen Typ hat, zum Beispiel [string, number].",
+      "explanation": "Tupel passen für kleine, feste Paare, etwa einen Namen mit Alter. Die Reihenfolge der Typen ist verbindlich.",
+      "choices": [
+        "Ein Array beliebiger Länge, in dem alle Werte denselben Typ haben, zum Beispiel string[].",
+        "Ein Objekt mit benannten Eigenschaften, die man über ihren Namen ansprechen kann.",
+        "Eine Menge eindeutiger Werte, in der jeder Wert höchstens einmal vorkommen darf."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-ts-tuple"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "ts-024",
+      "question": "Wozu dient die Datei tsconfig.json?",
+      "answer": "Sie konfiguriert den Compiler: wie streng er prüft, welche JavaScript-Version er erzeugt und welche Dateien dazugehören.",
+      "explanation": "Die Datei liegt im Projektordner. Angular und Vite legen sie beim Anlegen eines Projekts mit sinnvollen Einstellungen an.",
+      "choices": [
+        "Sie listet die Pakete auf, die das Projekt braucht, samt ihren Versionen.",
+        "Sie enthält die Typen aller Bibliotheken, damit der Editor sie anzeigen kann.",
+        "Sie speichert die Zugangsdaten für den Server, auf dem das Projekt später läuft."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-ts-tsconfig",
+        "term-ts-compiler"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "ts-025",
+      "question": "Was bewirkt das Schlüsselwort readonly bei einer Eigenschaft?",
+      "answer": "Sie lässt sich nach dem Anlegen nicht mehr überschreiben, geprüft wird nur beim Kompilieren.",
+      "explanation": "Anders als bei const, wo JavaScript selbst die Neuzuweisung verhindert, gibt es bei readonly zur Laufzeit keinen Schutz mehr.",
+      "choices": [
+        "Die Eigenschaft darf fehlen, und ihr Typ erweitert sich dann um undefined.",
+        "Die Eigenschaft ist nur innerhalb der Klasse sichtbar, in der sie angelegt wurde.",
+        "Die Eigenschaft wird beim Kompilieren aus dem erzeugten JavaScript-Code entfernt."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-ts-readonly"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "ts-026",
+      "question": "Was ist ein Enum?",
+      "answer": "Eine benannte Menge von Konstanten, zum Beispiel enum Role { Admin, User }.",
+      "explanation": "Normale Enums erzeugen JavaScript-Code, und Werkzeuge, die Typen nur entfernen, unterstützen sie nicht. Oft reicht eine Union aus Literal-Typen, zum Beispiel 'admin' | 'user', die ohne zusätzlichen Code auskommt.",
+      "choices": [
+        "Ein Typ, der eine feste Liste von Werten mit eigenen Typen je Position beschreibt.",
+        "Ein Typ, der alle Eigenschaften eines Objekts zu Pflichtfeldern macht.",
+        "Ein Typ, der mehrere Typen zu einem einzigen Typ mit allen Merkmalen verbindet."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-ts-enum",
+        "term-ts-literal-type",
+        "term-ts-union"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "ts-027",
+      "question": "Welche Rolle spielt TypeScript in Angular?",
+      "answer": "Angular ist in TypeScript geschrieben, und Angular-Projekte schreibt man in TypeScript.",
+      "explanation": "Komponenten, Services und Dependency Injection nutzen Typen und Decorators. Die Typen helfen dabei, Komponenten und Services sauber zu verbinden.",
+      "choices": [
+        "Angular ist in Java geschrieben, TypeScript dient nur für die Konfigurationsdateien.",
+        "Angular läuft mit reinem JavaScript, TypeScript kann man optional zum Testen hinzufügen.",
+        "Angular übersetzt TypeScript im Browser, ohne dass ein Build-Schritt nötig wäre."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-ts-typescript"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "ts-028",
+      "question": "Was macht der Operator ?. (Optional Chaining)?",
+      "answer": "Er greift nur auf eine Eigenschaft zu, wenn der Wert davor nicht null oder undefined ist. Sonst ergibt der Ausdruck undefined.",
+      "explanation": "Ohne ?. bräuchte man verschachtelte Prüfungen wie user && user.address && user.address.city. Mit user?.address?.city bricht der Ausdruck ab, sobald ein Teil null oder undefined ist, und die restliche Kette wird übersprungen. Das geht auch bei Methodenaufrufen (fn?.()) und beim Index-Zugriff (arr?.[0]).",
+      "choices": [
+        "Er prüft zur Laufzeit, ob die Eigenschaft einen bestimmten Typ hat, und wirft sonst einen Fehler.",
+        "Er macht eine Eigenschaft optional und erlaubt es, sie im Objekt wegzulassen.",
+        "Er liefert den rechten Wert, wenn der linke null oder undefined ist, als Ersatz."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-ts-optional-chaining"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "ts-029",
+      "question": "Welcher Operator liefert einen Ersatzwert, wenn der linke Wert null oder undefined ist, und nur dann (nicht bei 0, leerem Text oder false)?",
+      "answer": "??",
+      "explanation": "Anders als || greift ?? nicht bei 0, leerem Text oder false. Beispiel: const count = input ?? 0.",
+      "choices": [
+        "?.",
+        "||",
+        "!!"
+      ],
+      "typedAnswers": [
+        "??",
+        "Nullish Coalescing",
+        "nullish coalescing",
+        "Nullish-Coalescing-Operator",
+        "??-Operator"
+      ],
+      "terms": [
+        "term-ts-nullish-coalescing"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "ts-030",
+      "question": "Was ist der Unterschied zwischen interface und type?",
+      "answer": "Beide beschreiben Objektformen. Nur Interfaces lassen sich zusammenführen, type kann dafür Unions, Tupel und primitive Typen benennen.",
+      "explanation": "Erweitern lassen sich beide: Interfaces mit extends, Aliase mit &. Nur Interfaces lassen sich zusammenführen (Declaration Merging). Für Objekte nutzen viele ein Interface, für Unions type. Wichtiger als die Wahl ist, dass das Team einheitlich bleibt.",
+      "choices": [
+        "Interfaces gibt es nur für Klassen, type nur für einzelne Variablen und Funktionen.",
+        "Ein Interface lässt sich nicht erweitern, ein Alias dagegen mit dem Schlüsselwort extends.",
+        "Ein Interface erzeugt eigenen JavaScript-Code, ein Alias verschwindet beim Kompilieren."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-ts-interface",
+        "term-ts-type-alias",
+        "term-ts-union"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "ts-031",
+      "question": "Was ist der Unterschied zwischen any und unknown?",
+      "answer": "any schaltet die Typprüfung aus. unknown erlaubt jeden Wert, verlangt aber eine Prüfung, bevor man ihn verwendet.",
+      "explanation": "Bei unknown muss man den Typ zuerst eingrenzen, zum Beispiel mit typeof. Dadurch bleibt der Code typsicher, deshalb ist unknown für Daten von außen die bessere Wahl.",
+      "choices": [
+        "unknown schaltet die Typprüfung aus, any verlangt vor der Nutzung eine Prüfung des Typs.",
+        "any gilt nur für primitive Werte, unknown dagegen für Objekte, Arrays und Funktionen.",
+        "any wird beim Kompilieren entfernt, unknown bleibt im erzeugten JavaScript erhalten."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-ts-any",
+        "term-ts-unknown",
+        "term-ts-narrowing"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "ts-032",
+      "question": "Was sind Generics?",
+      "answer": "Platzhalter für Typen, damit Funktionen und Klassen mit verschiedenen Typen arbeiten und trotzdem typsicher bleiben.",
+      "explanation": "Ein bekanntes Beispiel ist Array<T>. Eine generische Funktion wie identity<T>(value: T): T gibt genau den Typ zurück, den man hineingibt.",
+      "choices": [
+        "Allgemeine Typen, die jeden Wert annehmen und deshalb keine Prüfung mehr durchführen.",
+        "Gemeinsame Oberklassen, von denen mehrere Klassen ihre Eigenschaften und Methoden erben.",
+        "Vorlagen für Dateien, aus denen der Compiler beim Kompilieren neue Module erzeugt."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-ts-generic"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "ts-033",
+      "question": "In welchen Klammern gibt man bei Generics den Typ an?",
+      "answer": "In spitzen Klammern, zum Beispiel Array<string>.",
+      "explanation": "Bei der Definition steht der Platzhalter in spitzen Klammern, zum Beispiel function identity<T>(...). Beim Aufruf gibt man dort den konkreten Typ an, oft erkennt TypeScript ihn auch selbst.",
+      "choices": [
+        "In runden Klammern, zum Beispiel Array(string).",
+        "In eckigen Klammern, zum Beispiel Array[string].",
+        "In geschweiften Klammern, zum Beispiel Array{string}."
+      ],
+      "typedAnswers": [
+        "<>",
+        "spitze Klammern",
+        "angle brackets",
+        "<T>",
+        "< >",
+        "Array<string>"
+      ],
+      "terms": [
+        "term-ts-generic"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "ts-034",
+      "question": "Was ist ein Type Guard?",
+      "answer": "Eine Prüfung im Code, nach der TypeScript den Typ im jeweiligen Zweig eingrenzt, zum Beispiel mit typeof, instanceof oder in.",
+      "explanation": "Bei einem Wert vom Typ string | number weiß TypeScript innerhalb von if (typeof value === 'string') sicher, dass es ein string ist. Das Ergebnis, die Eingrenzung des Typs, nennt man Narrowing. Eigene Prüffunktionen lassen sich mit einem Type Predicate wie value is string schreiben.",
+      "choices": [
+        "Eine Anweisung, die den Compiler anweist, einen Wert als anderen Typ zu behandeln.",
+        "Eine Einstellung, die das Überschreiben von Eigenschaften nach dem Anlegen verhindert.",
+        "Eine Regel, die einen Typ für die Dauer des Programmlaufs festschreibt und schützt."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-ts-type-guard",
+        "term-ts-narrowing"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "ts-035",
+      "question": "Mit welchem Operator fragt man zur Laufzeit den Typ eines primitiven Werts ab, zum Beispiel string oder number?",
+      "answer": "typeof",
+      "explanation": "typeof value === 'string' liefert true, wenn value ein Text ist. Für Objekte aus Klassen nutzt man stattdessen instanceof.",
+      "choices": [
+        "instanceof",
+        "keyof",
+        "is"
+      ],
+      "typedAnswers": [
+        "typeof",
+        "typeof value",
+        "typeof-Operator",
+        "typeof operator"
+      ],
+      "terms": [
+        "term-ts-type-guard"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "ts-036",
+      "question": "Was bewirkt der Operator & bei Typen (Intersection)?",
+      "answer": "Er verbindet mehrere Typen zu einem, der alle Eigenschaften der beteiligten Typen besitzt.",
+      "explanation": "Aus type A = { a: string } und type B = { b: number } ergibt A & B ein Objekt mit a und b. Der Gegenpart ist die Union, bei der nur einer der Typen gelten muss.",
+      "choices": [
+        "Er erlaubt einen von mehreren Typen, zum Beispiel string oder number.",
+        "Er macht alle Eigenschaften eines Typs optional, sodass sie fehlen dürfen.",
+        "Er liefert die Namen aller Eigenschaften eines Objekttyps als Auswahl."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-ts-intersection",
+        "term-ts-union"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "ts-037",
+      "question": "Was macht der Utility-Type Partial<T>?",
+      "answer": "Er macht alle Eigenschaften von T optional.",
+      "explanation": "Das ist praktisch für Änderungen, bei denen nur ein Teil der Felder mitgegeben wird. Weitere Utility-Types sind Required, Readonly, Pick, Omit und Record.",
+      "choices": [
+        "Er macht alle Eigenschaften von T zu Pflichtfeldern, auch bisher optionale.",
+        "Er sperrt alle Eigenschaften von T, sodass man sie nicht mehr ändern kann.",
+        "Er wählt aus T einige Eigenschaften aus und bildet daraus einen neuen Typ."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-ts-utility-type"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "ts-038",
+      "question": "Was macht eine Type Assertion mit as?",
+      "answer": "Sie legt dem Compiler einen Typ fest, ohne den Wert umzuwandeln oder zur Laufzeit zu prüfen.",
+      "explanation": "Mit value as string behandelt TypeScript den Wert wie einen Text. Stimmt das nicht, gibt es keinen Fehler beim Kompilieren, sondern erst später zur Laufzeit.",
+      "choices": [
+        "Sie wandelt den Wert beim Ausführen in den Typ um und wirft einen Fehler, wenn das nicht klappt.",
+        "Sie grenzt den Typ nur innerhalb einer if-Abfrage ein, danach gilt wieder der alte Typ.",
+        "Sie legt einen neuen Namen für einen Typ an, damit man ihn mehrfach verwenden kann."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-ts-type-assertion",
+        "term-ts-type-erasure"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "ts-039",
+      "question": "Was bewirkt der Strict-Modus in TypeScript?",
+      "answer": "Er schaltet mehrere strenge Prüfungen ein, zum Beispiel strictNullChecks und noImplicitAny.",
+      "explanation": "Man aktiviert ihn in der tsconfig.json mit strict: true. Mit strictNullChecks darf null oder undefined nur dort stehen, wo der Typ es erlaubt. Neue Projekte starten meist mit strict: true.",
+      "choices": [
+        "Er aktiviert nur noImplicitAny, alle anderen Prüfungen bleiben ausgeschaltet.",
+        "Er verbietet Generics und Union-Types im ganzen Projekt und erzwingt einfache Typen.",
+        "Er schreibt eine feste Code-Formatierung vor und bricht bei Abweichungen den Build ab."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-ts-strict",
+        "term-ts-tsconfig"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "ts-040",
+      "question": "Was bedeutet strukturelle Typisierung?",
+      "answer": "Zwei Typen sind kompatibel, wenn ihre Struktur zueinander passt. Der Name des Typs spielt keine Rolle.",
+      "explanation": "Hat ein Objekt alle Eigenschaften, die ein Interface verlangt, passt es dazu, auch wenn es das Interface nicht ausdrücklich nennt. Das ähnelt Duck Typing, wird aber schon beim Kompilieren geprüft.",
+      "choices": [
+        "Zwei Typen sind nur kompatibel, wenn sie denselben Namen tragen und in derselben Datei stehen.",
+        "Zwei Typen sind kompatibel, wenn sie von derselben Oberklasse erben und dieselben Methoden haben.",
+        "Zwei Typen sind kompatibel, wenn sie denselben Speicherplatz belegen und gleich groß sind."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-ts-structural-typing",
+        "term-ts-interface"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "ts-041",
+      "question": "Welche Zugriffsmodifikatoren gibt es in TypeScript-Klassen?",
+      "answer": "public, private und protected.",
+      "explanation": "public ist von überall zugänglich, protected in der Klasse und ihren Unterklassen, private nur in der Klasse selbst. Das Schlüsselwort private wird nur vom Compiler geprüft und verschwindet im JavaScript-Code, das Feld bleibt zur Laufzeit sichtbar. Echten Schutz bietet #name.",
+      "choices": [
+        "public, private und static.",
+        "public, private und readonly.",
+        "open, closed und hidden."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-ts-access-modifier"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "ts-042",
+      "question": "Welchen Typ hat name bei const name = 'Anne', und welchen bei let name = 'Anne'?",
+      "answer": "Bei const den Literal-Typ 'Anne', bei let den allgemeinen Typ string.",
+      "explanation": "Bei let kann sich der Wert später ändern, deshalb weitet TypeScript den Typ auf string. Bei const bleibt der Wert fest, deshalb bleibt der Typ genau. Das nennt man Widening. Bei Objekten wie const o = { a: 'x' } bleibt a vom Typ string, dafür gibt es as const.",
+      "choices": [
+        "Bei beiden den Typ string, weil TypeScript Literale nur bei Objekten genauer typisiert.",
+        "Bei const den Typ string, bei let den Literal-Typ 'Anne', weil der Wert zugewiesen wird.",
+        "Bei beiden den Literal-Typ 'Anne', weil der Wert bei der Zuweisung festgelegt wird."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-ts-widening",
+        "term-ts-inference",
+        "term-ts-literal-type"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "ts-043",
+      "question": "Was sind Excess Property Checks?",
+      "answer": "Beim direkten Zuweisen eines Objektliterals meldet TypeScript unbekannte Eigenschaften.",
+      "explanation": "Bei const user: { name: string } = { name: 'Anne', age: 40 } gibt es einen Fehler für age. Liegt das Objekt zuerst in einer Variable (const obj = { name: 'Anne', age: 40 }), gibt es bei const user: { name: string } = obj keinen Fehler, weil die Struktur passt.",
+      "choices": [
+        "Beim Zuweisen eines Objekts prüft TypeScript, ob alle Pflichtfelder des Zieltyps vorhanden sind.",
+        "Beim Kompilieren meldet TypeScript Eigenschaften, die im Code nie gelesen werden.",
+        "Beim Ausführen prüft TypeScript, ob ein Objekt mehr Eigenschaften hat als sein Typ."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-ts-excess-property-check",
+        "term-ts-structural-typing"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "ts-044",
+      "question": "Was machen die Utility-Types Pick<T, K> und Omit<T, K>?",
+      "answer": "Pick wählt die Eigenschaften K aus T aus, Omit entfernt sie aus T.",
+      "explanation": "Beide bilden aus einem vorhandenen Typ einen neuen. Mit Pick<User, 'name'> entsteht ein Typ nur mit name, mit Omit<User, 'name'> einer ohne name.",
+      "choices": [
+        "Pick macht die Eigenschaften K optional, Omit macht sie zu Pflichtfeldern.",
+        "Pick entfernt die Eigenschaften K aus T, Omit wählt sie aus T aus.",
+        "Pick sperrt die Eigenschaften K gegen Änderungen, Omit gibt sie wieder frei."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-ts-utility-type"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "ts-045",
+      "question": "Welchen Rückgabetyp hat eine async-Funktion, die eine Zahl liefert?",
+      "answer": "Promise<number>",
+      "explanation": "Eine async-Funktion gibt immer ein Promise zurück, auch wenn im Code nur eine Zahl steht. Das T in Promise<T> ist der Typ des Ergebnisses.",
+      "choices": [
+        "Observable<number>",
+        "number",
+        "Future<number>"
+      ],
+      "typedAnswers": [
+        "Promise<number>",
+        "Promise <number>"
+      ],
+      "terms": [
+        "term-ts-generic"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "ts-046",
+      "question": "Warum kann man Daten aus einer API nicht allein durch ein Interface absichern?",
+      "answer": "Typen werden beim Kompilieren entfernt, zur Laufzeit prüft TypeScript die Daten nicht.",
+      "explanation": "Gibt man für eine Antwort einen Typ an, glaubt TypeScript es einfach, response.json() liefert ohnehin any. Echte Sicherheit bringt eine Prüfung der Daten zur Laufzeit, zum Beispiel mit einer Validierungsbibliothek oder eigenen Type Guards.",
+      "choices": [
+        "Interfaces sind nur für Klassen gedacht und lassen sich auf reine Daten nicht anwenden.",
+        "Der Browser blockiert Daten, deren Form nicht zum Interface passt, schon beim Laden.",
+        "Das Interface prüft nur die Namen der Eigenschaften, ihre Typen vergleicht es nicht."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-ts-type-erasure",
+        "term-ts-type-guard"
+      ],
+      "section": "level3"
+    },
+    {
+      "id": "ts-047",
+      "question": "Wofür steht der Typ never?",
+      "answer": "Für Werte, die nie auftreten, zum Beispiel der Rückgabetyp einer Funktion, die nie normal endet.",
+      "explanation": "never hilft auch dabei, bei einer Fallunterscheidung sicherzustellen, dass kein Fall vergessen wurde. Bleibt nach allen Fällen noch ein Typ übrig, schlägt die Zuweisung an eine never-Variable fehl und der Compiler meldet einen Fehler.",
+      "choices": [
+        "Für Werte, die noch nicht gesetzt sind und später im Programm einen Wert erhalten.",
+        "Für Funktionen, die keinen Rückgabewert haben, zum Beispiel Event-Handler.",
+        "Für Werte, deren Typ beim Kompilieren noch nicht bekannt ist und später feststeht."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-ts-never",
+        "term-ts-void"
+      ],
+      "section": "level3"
+    },
+    {
+      "id": "ts-048",
+      "question": "Was sind Deklarationsdateien (.d.ts) und was bedeutet @types?",
+      "answer": "Sie beschreiben die Typen einer JavaScript-Bibliothek und lassen sich über @types-Pakete nachinstallieren.",
+      "explanation": "Eine .d.ts-Datei enthält nur Typen, keinen Code. Viele Bibliotheken bringen sie selbst mit, für andere gibt es @types-Pakete, zum Beispiel @types/node.",
+      "choices": [
+        "Deklarationsdateien enthalten den ausführbaren Code einer Bibliothek in einer kleineren, optimierten Form.",
+        "Deklarationsdateien speichern die Einstellungen des Compilers und werden beim Kompilieren erzeugt.",
+        "Deklarationsdateien legen fest, welche Dateien eines Projekts später im Browser ausgeliefert werden."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-ts-declaration-file"
+      ],
+      "section": "level3"
+    },
+    {
+      "id": "ts-049",
+      "question": "Was liefert keyof T?",
+      "answer": "Die Namen der Eigenschaften von T als Union von Literal-Typen.",
+      "explanation": "Für { name: string; age: number } ergibt keyof den Typ 'name' | 'age'. Damit lassen sich Funktionen schreiben, die nur gültige Eigenschaftsnamen annehmen.",
+      "choices": [
+        "Die Typen der Eigenschaften von T als Union, zum Beispiel string | number.",
+        "Die Anzahl der Eigenschaften von T als Zahl, zum Beispiel 2.",
+        "Eine Kopie von T, bei der alle Eigenschaften nur noch gelesen werden dürfen."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-ts-keyof",
+        "term-ts-literal-type",
+        "term-ts-union"
+      ],
+      "section": "level3"
+    },
+    {
+      "id": "ts-050",
+      "question": "Was ist eine Discriminated Union?",
+      "answer": "Eine Union von Objekttypen mit einer gemeinsamen Eigenschaft aus Literal-Typen, an der TypeScript erkennt, welcher Typ vorliegt.",
+      "explanation": "Zum Beispiel haben { kind: 'circle', radius: number } und { kind: 'square', size: number } beide ein Feld kind. In einem switch über kind kennt TypeScript in jedem Zweig die passenden Felder.",
+      "choices": [
+        "Eine Union aus Typen, die man nachträglich um weitere Eigenschaften erweitern kann.",
+        "Eine Union, bei der ein Wert alle beteiligten Typen gleichzeitig erfüllen muss.",
+        "Eine Union, die TypeScript beim Kompilieren in ein Enum mit festen Werten umwandelt."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-ts-discriminated-union",
+        "term-ts-union",
+        "term-ts-literal-type",
+        "term-ts-never"
+      ],
+      "section": "level3"
+    },
+    {
+      "id": "ts-051",
+      "question": "Was bewirkt as const?",
+      "answer": "Der Wert wird als schreibgeschützt (readonly) typisiert und bekommt möglichst genaue Literal-Typen.",
+      "explanation": "Aus const roles = ['admin', 'user'] as const wird ein readonly Tupel mit den Typen 'admin' und 'user', aus dem sich mit type Role = (typeof roles)[number] eine Union bilden lässt. Es ist eine Typangabe und ändert den Wert zur Laufzeit nicht.",
+      "choices": [
+        "Der Wert wird zur Laufzeit eingefroren, sodass er sich nicht mehr ändern lässt.",
+        "Der Wert wird als beliebiger Typ behandelt, und die Prüfung ist dafür abgeschaltet.",
+        "Der Wert wird als Konstante deklariert, ähnlich wie const, aber für Funktionsparameter."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-ts-as-const",
+        "term-ts-literal-type"
+      ],
+      "section": "level3"
+    },
+    {
+      "id": "ts-052",
+      "question": "Was bewirkt <T extends X> bei Generics?",
+      "answer": "Es schränkt T auf Typen ein, die zu X passen, sodass man auf deren Eigenschaften zugreifen kann.",
+      "explanation": "Bei function logId<T extends { id: number }>(item: T) darf man item.id lesen, denn jedes T hat dann ein Feld id. Übergibt man ein Objekt ohne id, meldet der Compiler einen Fehler. extends bedeutet hier „passt zu“ und hat nichts mit Klassenvererbung zu tun.",
+      "choices": [
+        "Es lässt T von der Klasse X erben und übernimmt alle Methoden der Oberklasse.",
+        "Es legt für T den Typ X als Standardwert fest, falls kein Typ angegeben wird.",
+        "Es erweitert den Typ X um die Eigenschaften von T und liefert einen neuen Typ."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-ts-generic",
+        "term-ts-constraint"
+      ],
+      "section": "level3"
+    },
+    {
+      "id": "ts-053",
+      "question": "Was ist ein Type Predicate?",
+      "answer": "Ein Rückgabetyp der Form value is string, mit dem eine eigene Prüffunktion den Typ eingrenzt.",
+      "explanation": "Liefert function isString(value: unknown): value is string true, gilt value im Zweig als string. So lassen sich auch eigene Prüfungen für Objekte als Type Guard schreiben. Seit TypeScript 5.5 leitet der Compiler einfache Predicates selbst her, zum Beispiel bei filter(x => x !== undefined). Mit asserts value is string gibt es außerdem Funktionen, die bei falschem Typ einen Fehler werfen.",
+      "choices": [
+        "Eine Bedingung im if, die zur Laufzeit prüft, ob ein Wert definiert ist.",
+        "Eine Eigenschaft in der tsconfig.json, die alle Prüfungen des Compilers aktiviert.",
+        "Ein Schlüsselwort, das einen Typ aus dem Typ eines vorhandenen Werts herleitet."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-ts-type-predicate",
+        "term-ts-type-guard"
+      ],
+      "section": "level3"
+    }
+  ],
+  "terms": [
+    {
+      "id": "term-ts-typescript",
+      "term": "TypeScript",
+      "definition": "Obermenge von JavaScript mit statischen Typen. Der Compiler übersetzt den Code in normales JavaScript.",
+      "section": "basics"
+    },
+    {
+      "id": "term-ts-static-typing",
+      "term": "Statische Typisierung",
+      "definition": "Typen werden schon vor der Ausführung geprüft, nicht erst zur Laufzeit.",
+      "section": "basics"
+    },
+    {
+      "id": "term-ts-compiler",
+      "term": "Compiler (tsc)",
+      "definition": "Programm, das TypeScript prüft und in JavaScript übersetzt. Es heißt tsc und kommt mit dem Paket typescript.",
+      "section": "basics"
+    },
+    {
+      "id": "term-ts-annotation",
+      "term": "Typannotation (Type Annotation)",
+      "definition": "Angabe des Typs hinter einem Namen, zum Beispiel let age: number. Kurz auch Typangabe.",
+      "section": "basics"
+    },
+    {
+      "id": "term-ts-inference",
+      "term": "Typinferenz",
+      "definition": "TypeScript erkennt den Typ selbst aus dem zugewiesenen Wert, sodass man ihn nicht hinschreiben muss.",
+      "section": "basics"
+    },
+    {
+      "id": "term-ts-type-erasure",
+      "term": "Type Erasure",
+      "definition": "Beim Kompilieren werden alle Typangaben entfernt. Im erzeugten JavaScript gibt es sie nicht mehr.",
+      "section": "basics"
+    },
+    {
+      "id": "term-ts-tsconfig",
+      "term": "tsconfig.json",
+      "definition": "Konfigurationsdatei des Compilers: Strenge, Ziel-Version von JavaScript und zugehörige Dateien.",
+      "section": "basics"
+    },
+    {
+      "id": "term-ts-primitive",
+      "term": "Primitiver Typ",
+      "definition": "Einfacher Typ ohne Eigenschaften, zum Beispiel string, number, boolean, null, undefined, symbol und bigint.",
+      "section": "level1"
+    },
+    {
+      "id": "term-ts-interface",
+      "term": "Interface",
+      "definition": "Beschreibt die Form eines Objekts mit Eigenschaften und Typen. Es erzeugt keinen JavaScript-Code.",
+      "section": "level1"
+    },
+    {
+      "id": "term-ts-type-alias",
+      "term": "Type Alias",
+      "definition": "Eigener Name für einen Typ, angelegt mit dem Schlüsselwort type.",
+      "section": "level1"
+    },
+    {
+      "id": "term-ts-union",
+      "term": "Union-Type",
+      "definition": "Typ, der einen von mehreren Typen erlaubt, geschrieben mit |, zum Beispiel string | number.",
+      "section": "level1"
+    },
+    {
+      "id": "term-ts-literal-type",
+      "term": "Literal-Typ",
+      "definition": "Typ, der nur einen bestimmten Wert erlaubt, zum Beispiel 'left' oder 42.",
+      "section": "level1"
+    },
+    {
+      "id": "term-ts-tuple",
+      "term": "Tupel",
+      "definition": "Array mit fester Länge und festem Typ je Position, zum Beispiel [string, number].",
+      "section": "level1"
+    },
+    {
+      "id": "term-ts-void",
+      "term": "void",
+      "definition": "Rückgabetyp von Funktionen, die keinen Wert liefern. Im Gegensatz zu never endet die Funktion normal.",
+      "section": "level1"
+    },
+    {
+      "id": "term-ts-readonly",
+      "term": "readonly",
+      "definition": "Modifier, der eine Eigenschaft nach dem Anlegen vor dem Überschreiben schützt. Die Prüfung gilt nur beim Kompilieren.",
+      "section": "level1"
+    },
+    {
+      "id": "term-ts-optional-chaining",
+      "term": "Optional Chaining (?.)",
+      "definition": "Greift nur auf eine Eigenschaft zu, wenn der Wert davor nicht null oder undefined ist. Sonst ist das Ergebnis undefined.",
+      "section": "level1"
+    },
+    {
+      "id": "term-ts-nullish-coalescing",
+      "term": "Nullish Coalescing (??)",
+      "definition": "Liefert den rechten Wert, wenn der linke null oder undefined ist, im Gegensatz zu || nicht bei 0 oder leerem Text.",
+      "section": "level1"
+    },
+    {
+      "id": "term-ts-access-modifier",
+      "term": "Zugriffsmodifikator",
+      "definition": "Schlüsselwort wie public, private oder protected, das festlegt, wo ein Klassenmitglied sichtbar ist.",
+      "section": "level2"
+    },
+    {
+      "id": "term-ts-widening",
+      "term": "Widening",
+      "definition": "Das Aufweiten eines Literal-Typs zum allgemeineren Typ. Bei let wird aus 'Anne' der Typ string, bei const bleibt der Literal-Typ.",
+      "section": "level2"
+    },
+    {
+      "id": "term-ts-excess-property-check",
+      "term": "Excess Property Check",
+      "definition": "Prüfung, die beim direkten Zuweisen eines Objektliterals Eigenschaften meldet, die der Zieltyp nicht kennt.",
+      "section": "level2"
+    },
+    {
+      "id": "term-ts-as-const",
+      "term": "as const",
+      "definition": "Typisiert einen Wert als schreibgeschützt (readonly) und mit möglichst genauen Literal-Typen.",
+      "section": "level3"
+    },
+    {
+      "id": "term-ts-constraint",
+      "term": "Generic Constraint",
+      "definition": "Einschränkung eines Typ-Platzhalters mit extends, zum Beispiel <T extends { id: number }>. So darf man im Code auf dessen Eigenschaften zugreifen.",
+      "section": "level3"
+    },
+    {
+      "id": "term-ts-type-predicate",
+      "term": "Type Predicate",
+      "definition": "Rückgabetyp der Form value is string, mit dem eine eigene Prüffunktion den Typ eingrenzt. Verwandt mit dem Type Guard.",
+      "section": "level3"
+    },
+    {
+      "id": "term-ts-any",
+      "term": "any",
+      "definition": "Typ, der die Typprüfung für einen Wert ausschaltet. Möglichst vermeiden.",
+      "section": "level1"
+    },
+    {
+      "id": "term-ts-generic",
+      "term": "Generics",
+      "definition": "Platzhalter für Typen, damit Funktionen und Klassen mit verschiedenen Typen typsicher arbeiten, zum Beispiel Array<T>.",
+      "section": "level2"
+    },
+    {
+      "id": "term-ts-unknown",
+      "term": "unknown",
+      "definition": "Typ für Werte mit unbekanntem Typ. Man muss ihn vor der Nutzung eingrenzen, deshalb ist er sicherer als any.",
+      "section": "level2"
+    },
+    {
+      "id": "term-ts-type-guard",
+      "term": "Type Guard",
+      "definition": "Prüfung im Code, etwa mit typeof oder instanceof, nach der TypeScript den Typ eingrenzt.",
+      "section": "level2"
+    },
+    {
+      "id": "term-ts-narrowing",
+      "term": "Narrowing",
+      "definition": "Eingrenzen eines breiteren Typs auf einen genaueren, zum Beispiel von string | number auf string.",
+      "section": "level2"
+    },
+    {
+      "id": "term-ts-intersection",
+      "term": "Intersection-Type",
+      "definition": "Typ, der mehrere Typen verbindet und alle ihre Eigenschaften besitzt, geschrieben mit &.",
+      "section": "level2"
+    },
+    {
+      "id": "term-ts-utility-type",
+      "term": "Utility-Type",
+      "definition": "Fertiger Typ, der aus einem anderen einen neuen bildet, zum Beispiel Partial, Readonly, Pick oder Omit.",
+      "section": "level2"
+    },
+    {
+      "id": "term-ts-type-assertion",
+      "term": "Type Assertion",
+      "definition": "Anweisung mit as, die dem Compiler einen Typ vorgibt. Es findet keine Umwandlung und keine Prüfung zur Laufzeit statt.",
+      "section": "level2"
+    },
+    {
+      "id": "term-ts-strict",
+      "term": "Strict-Modus",
+      "definition": "Einstellung in der tsconfig.json, die mehrere strenge Prüfungen aktiviert, zum Beispiel strictNullChecks.",
+      "section": "level2"
+    },
+    {
+      "id": "term-ts-enum",
+      "term": "Enum",
+      "definition": "Benannte Menge von Konstanten. Erzeugt JavaScript-Code, oft ersetzbar durch eine Union aus Literal-Typen.",
+      "section": "level2"
+    },
+    {
+      "id": "term-ts-structural-typing",
+      "term": "Strukturelle Typisierung",
+      "definition": "Typen sind kompatibel, wenn ihre Struktur passt. Der Name des Typs zählt nicht.",
+      "section": "level2"
+    },
+    {
+      "id": "term-ts-never",
+      "term": "never",
+      "definition": "Typ für Werte, die nie auftreten, zum Beispiel der Rückgabetyp einer Funktion, die immer einen Fehler wirft.",
+      "section": "level3"
+    },
+    {
+      "id": "term-ts-declaration-file",
+      "term": "Deklarationsdatei (.d.ts)",
+      "definition": "Datei mit reinen Typen für eine JavaScript-Bibliothek. Nachinstallierbar über Pakete wie @types/node.",
+      "section": "level3"
+    },
+    {
+      "id": "term-ts-keyof",
+      "term": "keyof",
+      "definition": "Operator, der die Eigenschaftsnamen eines Typs als Union von Literal-Typen liefert.",
+      "section": "level3"
+    },
+    {
+      "id": "term-ts-discriminated-union",
+      "term": "Discriminated Union",
+      "definition": "Union von Objekttypen mit einer gemeinsamen Literal-Eigenschaft, an der TypeScript den Typ unterscheidet.",
+      "section": "level3"
+    }
+  ]
+}

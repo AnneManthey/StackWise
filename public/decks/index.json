@@ -18,6 +18,12 @@
       "title": "JavaScript",
       "description": "Grundlagen der Sprache: Datentypen, Scope, Events, Array-Methoden, Promises und async/await.",
       "file": "javascript.json"
+    },
+    {
+      "id": "typescript",
+      "title": "TypeScript",
+      "description": "Typen, Interfaces, Union-Types, Generics und Type Guards: was TypeScript zu JavaScript ergänzt.",
+      "file": "typescript.json"
     }
   ]
 }
