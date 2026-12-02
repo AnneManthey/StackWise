@@ -4,7 +4,7 @@
   "title": "Git & GitHub",
   "description": "Grundlagen der Versionsverwaltung mit Git und der Zusammenarbeit über GitHub.",
   "language": "de",
-  "reviewedAt": "2026-12-01",
+  "reviewedAt": "2026-12-02",
   "cards": [
     {
       "id": "git-001",
@@ -18,21 +18,21 @@
       ],
       "typedAnswers": [],
       "terms": ["term-git-repository", "term-git-remote"],
-      "section": "level1"
+      "section": "basics"
     },
     {
       "id": "git-002",
       "question": "Was ist ein Repository?",
-      "answer": "Ein Projektordner, dessen Dateien und komplette Änderungsgeschichte von Git verwaltet werden.",
-      "explanation": "Die Geschichte liegt im versteckten Ordner .git. Ein Repository kann lokal und zusätzlich als Remote, zum Beispiel auf GitHub, existieren.",
+      "answer": "Der Speicher, in dem Git die komplette Änderungsgeschichte eines Projekts ablegt, im versteckten Ordner .git. Umgangssprachlich nennt man auch das ganze Projekt samt Dateien Repository.",
+      "explanation": "Ein Repository kann lokal und zusätzlich als Remote, zum Beispiel auf GitHub, existieren. Die Dateien, an denen du arbeitest, liegen im Arbeitsverzeichnis daneben.",
       "choices": [
         "Ein Server, auf dem Git installiert ist.",
         "Eine Liste aller Branches eines Projekts.",
-        "Eine Sicherungskopie, die GitHub automatisch anlegt."
+        "Eine Sicherungskopie, die man nur auf GitHub anlegen kann."
       ],
       "typedAnswers": [],
       "terms": ["term-git-repository"],
-      "section": "level1"
+      "section": "basics"
     },
     {
       "id": "git-003",
@@ -160,8 +160,8 @@
         "Ein Ordner, in dem Tests abgelegt werden."
       ],
       "typedAnswers": [],
-      "terms": ["term-git-branch", "term-git-merge"],
-      "section": "level1"
+      "terms": ["term-git-branch", "term-git-merge", "term-git-commit"],
+      "section": "basics"
     },
     {
       "id": "git-012",
@@ -355,44 +355,190 @@
       ],
       "terms": ["term-git-remote", "term-git-branch"],
       "section": "level2"
+    },
+    {
+      "id": "git-025",
+      "question": "Wofür wird Git verwendet?",
+      "answer": "Git ist ein Versionsverwaltungssystem. Es speichert jeden committeten Stand eines Projekts, sodass man Änderungen nachvollziehen, frühere Stände wiederherstellen und mit mehreren Personen parallel am selben Code arbeiten kann.",
+      "explanation": "Git wird vor allem für Quellcode genutzt und funktioniert besonders gut mit Textdateien. Es ist keine Cloud-Ablage, sondern hält fest, was sich wann geändert hat und, über die Commit-Nachricht, warum.",
+      "choices": [
+        "Git ist ein Editor, in dem man Code schreibt und direkt ausführt.",
+        "Git ist ein Hosting-Dienst, der Webseiten veröffentlicht.",
+        "Git ist ein Werkzeug, das Programmierfehler im Code findet und selbst behebt."
+      ],
+      "typedAnswers": [],
+      "terms": ["term-git-version-control"],
+      "section": "basics"
+    },
+    {
+      "id": "git-026",
+      "question": "Welche Vorteile hat Git?",
+      "answer": "Nachvollziehbare Geschichte, Rückkehr zu jedem früheren Commit, paralleles Arbeiten mit Branches und schnelles Arbeiten, auch offline.",
+      "explanation": "Zurückgehen kann man nur zu Ständen, die committet wurden. Weitere Vorteile: Git ist kostenlos und Open Source, wird fast überall in der Softwareentwicklung genutzt und passt zu Plattformen wie GitHub, auf denen man zusammenarbeitet.",
+      "choices": [
+        "Git sichert alle Änderungen laufend in der Cloud, sodass man nie etwas selbst speichern muss.",
+        "Git verhindert Merge Conflicts, weil immer nur eine Person gleichzeitig am Projekt arbeiten darf.",
+        "Git übersetzt den Code automatisch in lauffähige Programme und veröffentlicht sie."
+      ],
+      "typedAnswers": [],
+      "terms": ["term-git-version-control", "term-git-branch"],
+      "section": "basics"
+    },
+    {
+      "id": "git-027",
+      "question": "Welche Nachteile und Grenzen hat Git?",
+      "answer": "Git hat eine steile Lernkurve, vor allem durch Konzepte wie Staging Area, Rebase und Merge Conflicts. Das Repository wächst mit der Geschichte. Für sehr große Binärdateien wie Videos ist Git nicht gedacht.",
+      "explanation": "Git kann Bilder und andere Binärdateien speichern, liefert dafür aber keine brauchbaren Zeilenvergleiche, und das Repository wächst schnell. Für große Dateien gibt es die Erweiterung Git LFS. Außerdem bleibt alles, was einmal committet wurde, in der Geschichte, auch ein später gelöschtes Passwort. Ein Commit liegt zudem nur lokal, bis man ihn pusht, und ist deshalb kein Backup.",
+      "choices": [
+        "Git funktioniert nur mit einer Internetverbindung, weil jeder Commit auf einem Server gespeichert wird.",
+        "Git kann ausschließlich Textdateien speichern, alle anderen Dateien werden abgelehnt.",
+        "Git ist kostenpflichtig und braucht für jede Person, die damit arbeitet, eine eigene Lizenz."
+      ],
+      "typedAnswers": [],
+      "terms": ["term-git-commit"],
+      "section": "basics"
+    },
+    {
+      "id": "git-028",
+      "question": "Was bedeutet es, dass Git ein verteiltes Versionsverwaltungssystem ist?",
+      "answer": "Jeder, der ein Repository kopiert, hat die komplette Geschichte auf dem eigenen Rechner. Es gibt keinen Server, ohne den man nicht arbeiten kann.",
+      "explanation": "Deshalb kann man offline committen, Branches wechseln und in der Geschichte nachsehen. Ein Remote wie GitHub ist praktisch für den Austausch, technisch aber nur eine weitere Kopie. In der Praxis nutzen Teams trotzdem ein gemeinsames Remote als Treffpunkt, das ist Konvention, keine Pflicht. Das Gegenstück sind zentrale Systeme wie Subversion, bei denen die Geschichte auf einem Server liegt.",
+      "choices": [
+        "Das Projekt wird automatisch auf mehrere Server in verschiedenen Ländern verteilt.",
+        "Jede Person bekommt nur die Dateien, an denen sie gerade arbeitet.",
+        "Änderungen werden nur auf dem Server gespeichert, lokal liegt nur der aktuelle Stand."
+      ],
+      "typedAnswers": [],
+      "terms": ["term-git-repository", "term-git-remote"],
+      "section": "basics"
+    },
+    {
+      "id": "git-029",
+      "question": "Aus welchen drei Bereichen besteht ein lokales Git-Projekt?",
+      "answer": "Arbeitsverzeichnis (Dateien bearbeiten), Staging Area (Änderungen vormerken) und Repository (Commits speichern).",
+      "explanation": "Eine Änderung wandert meist durch alle drei Bereiche: bearbeiten, mit git add in die Staging Area legen, mit git commit im Repository speichern. Ein Remote kommt als weiterer Ort dazu, sobald du pushst.",
+      "choices": [
+        "Aus Frontend, Backend und Datenbank, die Git getrennt verwaltet.",
+        "Aus den Branches main, develop und feature, die jedes Projekt braucht.",
+        "Aus Fork, Clone und Pull Request, die nacheinander durchlaufen werden."
+      ],
+      "typedAnswers": [],
+      "terms": ["term-git-working-directory", "term-git-staging-area", "term-git-repository"],
+      "section": "basics"
+    },
+    {
+      "id": "git-030",
+      "question": "Was ist ein Commit?",
+      "answer": "Ein gespeicherter Stand des gesamten Projekts mit Nachricht, Autor, Zeitpunkt und eindeutigem Hash. Ein Commit verweist in der Regel auf seinen Vorgänger, daraus entsteht die Geschichte.",
+      "explanation": "Ein Commit ist ein Schnappschuss des Projekts, keine Liste einzelner Änderungen. Git berechnet Änderungen aus dem Vergleich mit dem Vorgänger. Der Hash identifiziert den Commit eindeutig und ändert sich, wenn sich Inhalt oder Vorgänger ändern.",
+      "choices": [
+        "Eine einzelne geänderte Zeile in einer Datei.",
+        "Eine Kopie des Repositorys auf einem Server.",
+        "Ein Zweig der Entwicklung, in dem man neue Features baut."
+      ],
+      "typedAnswers": [],
+      "terms": ["term-git-commit", "term-git-hash"],
+      "section": "basics"
+    },
+    {
+      "id": "git-031",
+      "question": "Warum nutzt man in einem Team ein Remote-Repository?",
+      "answer": "Es ist die gemeinsame Austauschstelle: Jeder lädt seine Commits dorthin hoch und holt die der anderen.",
+      "explanation": "Technisch ist ein Remote ein Repository wie jedes andere. Es wird zum Treffpunkt, weil alle dasselbe Remote eintragen. Plattformen wie GitHub ergänzen Pull Requests und Code Reviews. Nebenbei liegt dort eine zusätzliche Kopie der Geschichte.",
+      "choices": [
+        "Git funktioniert ohne Remote nicht, auch nicht für ein einzelnes Projekt auf einem Rechner.",
+        "Nur über ein Remote kann Git Commits mit einer Nachricht und einem Autor versehen.",
+        "Ein Remote ersetzt das lokale Repository, damit niemand lokal arbeiten muss."
+      ],
+      "typedAnswers": [],
+      "terms": ["term-git-remote"],
+      "section": "basics"
+    },
+    {
+      "id": "git-032",
+      "question": "Warum nutzt man Git statt Ordnern mit Kopien wie final_v2 oder einer Cloud-Ablage wie Dropbox?",
+      "answer": "Git hält jede Änderung mit Nachricht, Autor und Zeitpunkt fest und zeigt genau, was sich geändert hat. Man kann zu jedem Commit zurück, parallel an Varianten arbeiten und Änderungen mehrerer Personen zusammenführen.",
+      "explanation": "Kopierte Ordner und Cloud-Ablagen speichern Dateien, aber keine Geschichte mit Nachrichten, die erklärt, warum etwas geändert wurde. Bei gleichzeitiger Arbeit überschreiben sie sich oder erzeugen Konfliktkopien, Git führt Änderungen dagegen zeilenweise zusammen.",
+      "choices": [
+        "Git ist schneller als Dropbox, weil es Dateien stärker komprimiert.",
+        "Git speichert Dateien sicherer, weil es sie verschlüsselt auf einem Server ablegt.",
+        "Git braucht weniger Speicherplatz, weil es nur den neuesten Stand eines Projekts behält."
+      ],
+      "typedAnswers": [],
+      "terms": ["term-git-version-control", "term-git-commit"],
+      "section": "basics"
+    },
+    {
+      "id": "git-033",
+      "question": "Wie sieht ein typischer Git-Workflow im Team aus?",
+      "answer": "Repository klonen, für die Aufgabe einen Branch anlegen, Änderungen committen, den Branch pushen und einen Pull Request öffnen. Nach dem Code Review wird er in den Hauptbranch gemerged, danach holt man mit pull den neuen Stand.",
+      "explanation": "Das ist der übliche Feature-Branch-Workflow. Die Details unterscheiden sich je nach Team: Manche rebasen, manche arbeiten mit Forks, manche haben feste Regeln für den Hauptbranch.",
+      "choices": [
+        "Jede Person arbeitet nur lokal und committet erst, wenn das ganze Projekt fertig ist.",
+        "Eine Person schreibt den Code, die anderen kopieren die Dateien auf ihren Rechner und schicken sie per Mail zurück.",
+        "Jede Person legt ein eigenes Repository an, und am Ende werden alle Dateien von Hand zusammengefügt."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-git-branch",
+        "term-git-pull-request",
+        "term-git-code-review",
+        "term-git-merge",
+        "term-git-remote"
+      ],
+      "section": "basics"
+    },
+    {
+      "id": "git-034",
+      "question": "Was ist HEAD in Git?",
+      "answer": "Ein Zeiger auf den aktuellen Stand, an dem du arbeitest. Normalerweise zeigt HEAD auf den ausgecheckten Branch und damit auf dessen neuesten Commit.",
+      "explanation": "git switch verschiebt HEAD auf einen anderen Branch. Zeigt HEAD direkt auf einen Commit statt auf einen Branch, spricht man von Detached HEAD. Neue Commits gehören dann zu keinem Branch und gehen leicht verloren. Schreibweisen wie HEAD~1 meinen den Vorgänger.",
+      "choices": [
+        "Der erste Commit eines Repositorys.",
+        "Der Name des Hauptbranches, früher master, heute main.",
+        "Der Ordner .git, in dem die Geschichte liegt."
+      ],
+      "typedAnswers": [],
+      "terms": ["term-git-head", "term-git-branch", "term-git-commit"],
+      "section": "level1"
     }
   ],
   "terms": [
     {
       "id": "term-git-repository",
       "term": "Repository",
-      "definition": "Ein Projekt samt seiner kompletten Änderungsgeschichte, verwaltet von Git.",
-      "section": "level1"
+      "definition": "Der Speicher, in dem Git die komplette Änderungsgeschichte eines Projekts ablegt (Ordner .git). Umgangssprachlich auch das ganze Projekt samt Dateien.",
+      "section": "basics"
     },
     {
       "id": "term-git-commit",
       "term": "Commit",
       "definition": "Ein gespeicherter Stand des Projekts mit Nachricht, Autor, Zeitpunkt und eindeutigem Hash.",
-      "section": "level1"
+      "section": "basics"
     },
     {
       "id": "term-git-staging-area",
       "term": "Staging Area",
       "definition": "Zwischenbereich, in dem man die Änderungen sammelt, die in den nächsten Commit kommen sollen. Auch Index genannt.",
-      "section": "level1"
+      "section": "basics"
     },
     {
       "id": "term-git-branch",
       "term": "Branch",
       "definition": "Ein eigener Entwicklungszweig. Technisch ein beweglicher Zeiger auf einen Commit, der mit neuen Commits weiterwandert.",
-      "section": "level1"
+      "section": "basics"
     },
     {
       "id": "term-git-merge",
       "term": "Merge",
       "definition": "Das Zusammenführen der Änderungen aus einem Branch in einen anderen.",
-      "section": "level1"
+      "section": "basics"
     },
     {
       "id": "term-git-remote",
       "term": "Remote",
       "definition": "Ein benannter Verweis auf ein anderes, meist entferntes Repository, zum Beispiel auf GitHub, mit dem man Commits austauscht.",
-      "section": "level1"
+      "section": "basics"
     },
     {
       "id": "term-git-pull-request",
@@ -417,6 +563,30 @@
       "term": "Fast-Forward",
       "definition": "Merge ohne Merge-Commit: Der Zielbranch wird einfach auf den neuesten Commit vorgeschoben, weil er sich nicht verzweigt hat.",
       "section": "level3"
+    },
+    {
+      "id": "term-git-version-control",
+      "term": "Versionsverwaltung",
+      "definition": "Ein System, das jede Änderung an Dateien mit Zeitpunkt und Autor festhält, sodass man frühere Stände wiederherstellen und Änderungen nachvollziehen kann.",
+      "section": "basics"
+    },
+    {
+      "id": "term-git-working-directory",
+      "term": "Arbeitsverzeichnis",
+      "definition": "Der Ordner, in dem du die Dateien eines Projekts bearbeitest. Änderungen dort sind erst gesichert, wenn du sie committest. git add merkt sie nur für den nächsten Commit vor.",
+      "section": "basics"
+    },
+    {
+      "id": "term-git-hash",
+      "term": "Hash",
+      "definition": "Die eindeutige Kennung eines Commits, eine hexadezimale Zeichenfolge, die Git aus dem Inhalt und dem Vorgänger berechnet. Zum Ansprechen reichen meist die ersten Zeichen.",
+      "section": "basics"
+    },
+    {
+      "id": "term-git-head",
+      "term": "HEAD",
+      "definition": "Zeiger auf den aktuell ausgecheckten Branch oder Commit. Er legt fest, worauf sich Befehle wie git commit beziehen.",
+      "section": "level1"
     }
   ]
 }
