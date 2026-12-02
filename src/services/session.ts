@@ -1,89 +1,160 @@
-import { PROGRESS_FORMAT_VERSION, type LearnMode, type SessionProgress } from '@/types/progress'
+import { SECTIONS, type Card, type Deck } from '@/types/deck'
+import {
+  PROGRESS_FORMAT_VERSION,
+  type LearnMode,
+  type ProgressData,
+  type UnitKey,
+  type UnitProgress,
+} from '@/types/progress'
 
 /** Profile used until real profiles exist. */
 export const DEFAULT_PROFILE_ID = 'default'
 
+/** A unit of a run together with the cards it contains. */
+export interface PlannedUnit {
+  key: UnitKey
+  cards: Card[]
+}
+
+/** Key under which the progress of a unit is stored. */
+export function unitKey(key: UnitKey): string {
+  return `${key.deckId}/${key.section}/${key.mode}`
+}
+
+/** Progress without any units, for a first start. */
+export function emptyProgress(profileId = DEFAULT_PROFILE_ID): ProgressData {
+  return { version: PROGRESS_FORMAT_VERSION, profileId, units: {} }
+}
+
+/** Typed mode only works for cards with accepted inputs. */
+export function fitsMode(card: Card, mode: LearnMode): boolean {
+  return mode !== 'typed' || card.typedAnswers.length > 0
+}
+
 /**
- * Creates a new session with all items in the open pile.
- * @param itemIds Card or term ids to learn.
+ * Splits the decks into units, one per deck and section, in learning order.
+ * Cards that do not fit the mode are left out, and so are empty units.
  */
-export function createSession(
-  deckIds: string[],
-  itemIds: string[],
-  mode: LearnMode,
-): SessionProgress {
+export function planUnits(decks: Deck[], mode: LearnMode): PlannedUnit[] {
+  return decks.flatMap((deck) =>
+    SECTIONS.map((section) => ({
+      key: { deckId: deck.id, section, mode },
+      cards: deck.cards.filter((c) => c.section === section && fitsMode(c, mode)),
+    })).filter((unit) => unit.cards.length > 0),
+  )
+}
+
+/** Starts a new run with all items open. Earlier completions are kept. */
+export function newRun(key: UnitKey, itemIds: string[], completions: string[] = []): UnitProgress {
   const now = new Date().toISOString()
+  const { deckId, section, mode } = key
   return {
-    version: PROGRESS_FORMAT_VERSION,
-    profileId: DEFAULT_PROFILE_ID,
-    deckIds,
+    deckId,
+    section,
     mode,
     open: [...itemIds],
     known: [],
     startedAt: now,
     updatedAt: now,
+    completions,
   }
 }
 
-/**
- * Records an answer. Correct items move to `known`,
- * wrong ones stay in `open`. Returns a new session object.
- */
-export function recordAnswer(
-  session: SessionProgress,
-  itemId: string,
-  correct: boolean,
-): SessionProgress {
-  const updated = { ...session, updatedAt: new Date().toISOString() }
-  if (!correct) return updated
-  return {
-    ...updated,
-    open: session.open.filter((id) => id !== itemId),
-    known: [...session.known, itemId],
-  }
+/** A unit is finished when nothing is left in the open pile. */
+export function isUnitFinished(unit: UnitProgress): boolean {
+  return unit.open.length === 0
 }
 
 /**
- * Picks a random open item. Avoids repeating the previous item
- * right away, unless it is the only one left.
+ * Aligns a saved unit with the current deck content:
+ * removed items are dropped, new items are added to the open pile.
  */
-export function pickNext(session: SessionProgress, previousId?: string): string | undefined {
-  const candidates = session.open.filter((id) => id !== previousId)
-  const pool = candidates.length ? candidates : session.open
+export function syncWithItems(unit: UnitProgress, itemIds: string[]): UnitProgress {
+  const current = new Set(itemIds)
+  const known = unit.known.filter((id) => current.has(id))
+  const knownSet = new Set(known)
+  return { ...unit, known, open: itemIds.filter((id) => !knownSet.has(id)) }
+}
+
+/**
+ * Continues an unfinished run, or begins the next run when the unit is new
+ * or its last run is finished.
+ */
+export function startUnit(
+  saved: UnitProgress | undefined,
+  key: UnitKey,
+  itemIds: string[],
+): UnitProgress {
+  if (!saved || isUnitFinished(saved)) return newRun(key, itemIds, saved?.completions)
+  return syncWithItems(saved, itemIds)
+}
+
+/**
+ * Records an answer. A correct item moves to `known`, a wrong one stays open.
+ * The answer that empties the open pile completes the run and stores the date.
+ * Returns a new unit object.
+ */
+export function recordAnswer(unit: UnitProgress, itemId: string, correct: boolean): UnitProgress {
+  const now = new Date().toISOString()
+  if (!unit.open.includes(itemId)) return unit
+  if (!correct) return { ...unit, updatedAt: now }
+  const open = unit.open.filter((id) => id !== itemId)
+  const completions = open.length === 0 ? [...unit.completions, now] : unit.completions
+  return { ...unit, open, known: [...unit.known, itemId], completions, updatedAt: now }
+}
+
+/**
+ * Picks a random open item from all given units. Avoids repeating the
+ * previous item right away, unless it is the only one left.
+ */
+export function pickNext(units: UnitProgress[], previousId?: string): string | undefined {
+  const open = units.flatMap((unit) => unit.open)
+  const candidates = open.filter((id) => id !== previousId)
+  const pool = candidates.length ? candidates : open
   return pool[Math.floor(Math.random() * pool.length)]
 }
 
-/** A session is finished when nothing is left in the open pile. */
-export function isFinished(session: SessionProgress): boolean {
-  return session.open.length === 0
+/** Starts or continues every unit of the plan and returns the updated data. */
+export function startRun(data: ProgressData, plan: PlannedUnit[]): ProgressData {
+  const units = { ...data.units }
+  for (const { key, cards } of plan) {
+    const id = unitKey(key)
+    units[id] = startUnit(
+      units[id],
+      key,
+      cards.map((c) => c.id),
+    )
+  }
+  return { ...data, units }
 }
 
-/**
- * Checks whether a saved session can be continued: same format version,
- * same decks, same mode and not finished yet.
- */
-export function canResume(
-  saved: SessionProgress | null,
-  deckIds: string[],
-  mode: LearnMode,
-): saved is SessionProgress {
-  if (!saved || saved.version !== PROGRESS_FORMAT_VERSION) return false
-  const sameDecks = [...saved.deckIds].sort().join() === [...deckIds].sort().join()
-  return sameDecks && saved.mode === mode && !isFinished(saved)
+/** Begins the next run for every unit of the plan, keeping the completions. */
+export function restartRun(data: ProgressData, plan: PlannedUnit[]): ProgressData {
+  const units = { ...data.units }
+  for (const { key, cards } of plan) {
+    const id = unitKey(key)
+    units[id] = newRun(
+      key,
+      cards.map((c) => c.id),
+      units[id]?.completions,
+    )
+  }
+  return { ...data, units }
 }
 
-/**
- * Aligns a saved session with the current deck content:
- * removed items are dropped, new items are added to the open pile.
- */
-export function syncWithItems(session: SessionProgress, itemIds: string[]): SessionProgress {
-  const current = new Set(itemIds)
-  const known = session.known.filter((id) => current.has(id))
-  const knownSet = new Set(known)
-  return { ...session, known, open: itemIds.filter((id) => !knownSet.has(id)) }
+/** Records an answer in the unit with the given key. */
+export function applyAnswer(
+  data: ProgressData,
+  id: string,
+  itemId: string,
+  correct: boolean,
+): ProgressData {
+  const unit = data.units[id]
+  if (!unit) return data
+  return { ...data, units: { ...data.units, [id]: recordAnswer(unit, itemId, correct) } }
 }
 
-/** Moves all items back to the open pile, keeping decks and mode. */
-export function restartSession(session: SessionProgress): SessionProgress {
-  return createSession(session.deckIds, [...session.known, ...session.open], session.mode)
+/** Checks that saved data has the current format version. */
+export function isCurrentProgress(saved: ProgressData | null): saved is ProgressData {
+  return saved !== null && saved.version === PROGRESS_FORMAT_VERSION
 }

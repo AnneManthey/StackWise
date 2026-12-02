@@ -1,81 +1,166 @@
 import { describe, expect, it } from 'vitest'
+import type { Card, Deck, Section } from '@/types/deck'
+import type { UnitKey } from '@/types/progress'
 import {
-  canResume,
-  createSession,
-  isFinished,
+  applyAnswer,
+  emptyProgress,
+  isUnitFinished,
+  newRun,
   pickNext,
+  planUnits,
   recordAnswer,
-  restartSession,
+  restartRun,
+  startRun,
+  startUnit,
   syncWithItems,
+  unitKey,
 } from '../session'
 
-describe('canResume', () => {
-  it('accepts an unfinished session with the same decks and mode', () => {
-    const saved = createSession(['git', 'css'], ['a'], 'typed')
-    expect(canResume(saved, ['css', 'git'], 'typed')).toBe(true)
+/** Builds a card with the given id, section and typed answers. */
+function card(id: string, section: Section = 'level1', typedAnswers: string[] = []): Card {
+  return {
+    id,
+    question: id,
+    answer: id,
+    explanation: '',
+    choices: [],
+    typedAnswers,
+    terms: [],
+    section,
+  }
+}
+
+/** Builds a deck with the given cards. */
+function deck(id: string, cards: Card[]): Deck {
+  return { version: 2, id, title: id, description: '', language: 'en', cards, terms: [] }
+}
+
+const key: UnitKey = { deckId: 'git', section: 'basics', mode: 'flashcard' }
+
+/** Unit with three open items. */
+function newUnit() {
+  return newRun(key, ['a', 'b', 'c'])
+}
+
+describe('planUnits', () => {
+  it('makes one unit per deck and section in learning order', () => {
+    const git = deck('git', [card('a', 'level1'), card('b', 'basics'), card('c', 'basics')])
+    const plan = planUnits([git], 'flashcard')
+    expect(plan.map((u) => u.key.section)).toEqual(['basics', 'level1'])
+    expect(plan[0]?.cards.map((c) => c.id)).toEqual(['b', 'c'])
   })
 
-  it('rejects a different mode, other decks or a finished session', () => {
-    const saved = createSession(['git'], ['a'], 'typed')
-    expect(canResume(saved, ['git'], 'flashcard')).toBe(false)
-    expect(canResume(saved, ['css'], 'typed')).toBe(false)
-    expect(canResume(recordAnswer(saved, 'a', true), ['git'], 'typed')).toBe(false)
+  it('leaves out cards that do not fit the mode, and empty units', () => {
+    const git = deck('git', [card('a', 'basics'), card('b', 'level1', ['git init'])])
+    const plan = planUnits([git], 'typed')
+    expect(plan.map((u) => unitKey(u.key))).toEqual(['git/level1/typed'])
+  })
+})
+
+describe('startUnit', () => {
+  it('begins a new run for an unknown unit', () => {
+    const unit = startUnit(undefined, key, ['a', 'b'])
+    expect(unit.open).toEqual(['a', 'b'])
+    expect(unit.completions).toEqual([])
+  })
+
+  it('continues an unfinished run and syncs it with the items', () => {
+    const saved = recordAnswer(newUnit(), 'a', true)
+    const unit = startUnit(saved, key, ['a', 'c', 'd'])
+    expect(unit.known).toEqual(['a'])
+    expect(unit.open).toEqual(['c', 'd'])
+  })
+
+  it('begins the next run after a finished one and keeps the completions', () => {
+    let saved = newRun(key, ['a'])
+    saved = recordAnswer(saved, 'a', true)
+    const unit = startUnit(saved, key, ['a', 'b'])
+    expect(unit.open).toEqual(['a', 'b'])
+    expect(unit.known).toEqual([])
+    expect(unit.completions).toHaveLength(1)
   })
 })
 
 describe('syncWithItems', () => {
   it('drops removed items and adds new ones to open', () => {
-    const saved = recordAnswer(createSession(['git'], ['a', 'b'], 'flashcard'), 'a', true)
+    const saved = recordAnswer(newRun(key, ['a', 'b']), 'a', true)
     const synced = syncWithItems(saved, ['a', 'c'])
     expect(synced.known).toEqual(['a'])
     expect(synced.open).toEqual(['c'])
   })
 })
 
-/** Session with three open items. */
-function newSession() {
-  return createSession(['git'], ['a', 'b', 'c'], 'flashcard')
-}
-
-describe('session', () => {
-  it('starts with all items open', () => {
-    const session = newSession()
-    expect(session.open).toEqual(['a', 'b', 'c'])
-    expect(session.known).toEqual([])
-  })
-
+describe('recordAnswer', () => {
   it('moves a correct answer to known', () => {
-    const session = recordAnswer(newSession(), 'b', true)
-    expect(session.open).toEqual(['a', 'c'])
-    expect(session.known).toEqual(['b'])
+    const unit = recordAnswer(newUnit(), 'b', true)
+    expect(unit.open).toEqual(['a', 'c'])
+    expect(unit.known).toEqual(['b'])
   })
 
   it('keeps a wrong answer open', () => {
-    const session = recordAnswer(newSession(), 'b', false)
-    expect(session.open).toEqual(['a', 'b', 'c'])
+    expect(recordAnswer(newUnit(), 'b', false).open).toEqual(['a', 'b', 'c'])
   })
 
+  it('stores a completion when the last item is known', () => {
+    let unit = newUnit()
+    for (const id of ['a', 'b']) unit = recordAnswer(unit, id, true)
+    expect(unit.completions).toEqual([])
+    unit = recordAnswer(unit, 'c', true)
+    expect(isUnitFinished(unit)).toBe(true)
+    expect(unit.completions).toHaveLength(1)
+  })
+
+  it('ignores an item that is not open, so nothing is counted twice', () => {
+    let unit = newRun(key, ['a'])
+    unit = recordAnswer(unit, 'a', true)
+    expect(recordAnswer(unit, 'a', true).completions).toHaveLength(1)
+  })
+})
+
+describe('pickNext', () => {
   it('does not repeat the previous item if others are open', () => {
-    const session = recordAnswer(newSession(), 'c', true)
-    for (let i = 0; i < 20; i++) expect(pickNext(session, 'a')).toBe('b')
+    const unit = recordAnswer(newUnit(), 'c', true)
+    for (let i = 0; i < 20; i++) expect(pickNext([unit], 'a')).toBe('b')
   })
 
   it('repeats the previous item if it is the only one left', () => {
-    let session = recordAnswer(newSession(), 'a', true)
-    session = recordAnswer(session, 'b', true)
-    expect(pickNext(session, 'c')).toBe('c')
+    let unit = recordAnswer(newUnit(), 'a', true)
+    unit = recordAnswer(unit, 'b', true)
+    expect(pickNext([unit], 'c')).toBe('c')
   })
 
-  it('is finished when the open pile is empty', () => {
-    let session = newSession()
-    for (const id of ['a', 'b', 'c']) session = recordAnswer(session, id, true)
-    expect(isFinished(session)).toBe(true)
-    expect(pickNext(session)).toBeUndefined()
+  it('picks from the open piles of all units', () => {
+    const other = newRun({ ...key, section: 'level1' }, ['x'])
+    const done = recordAnswer(newRun(key, ['a']), 'a', true)
+    expect(pickNext([done, other])).toBe('x')
   })
 
-  it('restarts with all items open', () => {
-    const session = restartSession(recordAnswer(newSession(), 'a', true))
-    expect(session.open.sort()).toEqual(['a', 'b', 'c'])
-    expect(session.known).toEqual([])
+  it('returns nothing when all units are finished', () => {
+    expect(pickNext([recordAnswer(newRun(key, ['a']), 'a', true)])).toBeUndefined()
+  })
+})
+
+describe('runs over several units', () => {
+  const plan = planUnits([deck('git', [card('a', 'basics'), card('b', 'level1')])], 'flashcard')
+
+  it('records an answer only in the unit with the given key', () => {
+    const data = applyAnswer(startRun(emptyProgress(), plan), 'git/basics/flashcard', 'a', true)
+    expect(data.units['git/basics/flashcard']?.known).toEqual(['a'])
+    expect(data.units['git/level1/flashcard']?.known).toEqual([])
+  })
+
+  it('keeps the progress of a unit in another mode', () => {
+    const typed = planUnits([deck('git', [card('a', 'basics', ['x'])])], 'typed')
+    const first = applyAnswer(startRun(emptyProgress(), plan), 'git/basics/flashcard', 'a', true)
+    const second = startRun(first, typed)
+    expect(second.units['git/basics/flashcard']?.known).toEqual(['a'])
+    expect(second.units['git/basics/typed']?.open).toEqual(['a'])
+  })
+
+  it('restarts every unit and keeps the completions', () => {
+    let data = applyAnswer(startRun(emptyProgress(), plan), 'git/basics/flashcard', 'a', true)
+    data = restartRun(data, plan)
+    expect(data.units['git/basics/flashcard']?.open).toEqual(['a'])
+    expect(data.units['git/basics/flashcard']?.completions).toHaveLength(1)
   })
 })

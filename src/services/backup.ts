@@ -1,14 +1,14 @@
-import { PROGRESS_FORMAT_VERSION, type SessionProgress } from '@/types/progress'
+import { PROGRESS_FORMAT_VERSION, type ProgressData } from '@/types/progress'
 
 /** Marks a file as a StackWise backup. */
 const BACKUP_APP = 'stackwise'
 
-/** Content of a backup file. A list, so more sessions fit in later. */
+/** Content of a backup file. A list, so more profiles fit in later. */
 interface Backup {
   app: string
   version: number
   exportedAt: string
-  sessions: SessionProgress[]
+  profiles: ProgressData[]
 }
 
 /** Thrown when a file is not a valid backup. */
@@ -19,22 +19,28 @@ export class BackupError extends Error {
   }
 }
 
-/** Turns saved sessions into the text of a backup file. */
-export function createBackup(sessions: SessionProgress[]): string {
+/** Turns saved progress into the text of a backup file. */
+export function createBackup(profiles: ProgressData[]): string {
   const backup: Backup = {
     app: BACKUP_APP,
     version: PROGRESS_FORMAT_VERSION,
     exportedAt: new Date().toISOString(),
-    sessions,
+    profiles,
   }
   return JSON.stringify(backup, null, 2)
+}
+
+/** Checks that an entry of a backup looks like saved progress. */
+function isProgressData(entry: unknown): entry is ProgressData {
+  const units = (entry as Partial<ProgressData> | null)?.units
+  return typeof units === 'object' && units !== null && !Array.isArray(units)
 }
 
 /**
  * Reads the text of a backup file.
  * @throws BackupError if the file is no StackWise backup or has another version.
  */
-export function parseBackup(text: string): SessionProgress[] {
+export function parseBackup(text: string): ProgressData[] {
   let data: Partial<Backup>
   try {
     data = JSON.parse(text)
@@ -45,8 +51,10 @@ export function parseBackup(text: string): SessionProgress[] {
   if (data.version !== PROGRESS_FORMAT_VERSION) {
     throw new BackupError(`Backup version ${String(data.version)} is not supported.`)
   }
-  if (!Array.isArray(data.sessions)) throw new BackupError('The backup contains no sessions.')
-  return data.sessions
+  if (!Array.isArray(data.profiles) || !data.profiles.every(isProgressData)) {
+    throw new BackupError('The backup contains no valid progress.')
+  }
+  return data.profiles
 }
 
 /** File name with today's date, e.g. stackwise-backup-2026-12-01.json. */

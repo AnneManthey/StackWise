@@ -1,23 +1,31 @@
 import { describe, expect, it } from 'vitest'
 import { backupFileName, BackupError, createBackup, parseBackup } from '../backup'
-import { createSession } from '../session'
+import { emptyProgress, startUnit } from '../session'
 
 describe('backup', () => {
-  it('restores the sessions it exported', () => {
-    const session = createSession(['git'], ['a', 'b'], 'typed')
-    expect(parseBackup(createBackup([session]))).toEqual([session])
+  it('restores the progress it exported', () => {
+    const key = { deckId: 'git', section: 'basics', mode: 'typed' } as const
+    const data = emptyProgress()
+    data.units['git/basics/typed'] = startUnit(undefined, key, ['a', 'b'])
+    expect(parseBackup(createBackup([data]))).toEqual([data])
   })
 
   it('rejects files from other apps', () => {
-    expect(() => parseBackup('{"app":"other","version":1,"sessions":[]}')).toThrow(BackupError)
+    expect(() => parseBackup('{"app":"other","version":2,"profiles":[]}')).toThrow(BackupError)
   })
 
   it('rejects invalid JSON', () => {
     expect(() => parseBackup('not json')).toThrow('not valid JSON')
   })
 
-  it('rejects an unsupported version', () => {
-    expect(() => parseBackup('{"app":"stackwise","version":9,"sessions":[]}')).toThrow('version 9')
+  it('rejects an unsupported version, such as the old session backups', () => {
+    expect(() => parseBackup('{"app":"stackwise","version":1,"sessions":[]}')).toThrow('version 1')
+  })
+
+  it('rejects entries without units', () => {
+    expect(() => parseBackup('{"app":"stackwise","version":2,"profiles":[{}]}')).toThrow(
+      'no valid progress',
+    )
   })
 
   it('puts the date into the file name', () => {

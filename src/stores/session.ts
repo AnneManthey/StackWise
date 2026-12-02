@@ -5,73 +5,77 @@ import { loadDeck } from '@/services/deckService'
 import { IndexedDbProgressStore } from '@/services/indexedDbProgressStore'
 import { MemoryProgressStore, type ProgressStore } from '@/services/progressStore'
 import {
-  canResume,
-  createSession,
+  applyAnswer,
   DEFAULT_PROFILE_ID,
-  isFinished,
+  emptyProgress,
+  isCurrentProgress,
+  isUnitFinished,
   pickNext,
-  recordAnswer,
-  restartSession,
-  syncWithItems,
+  planUnits,
+  restartRun,
+  startRun,
+  unitKey,
+  type PlannedUnit,
 } from '@/services/session'
 import type { Card } from '@/types/deck'
-import type { LearnMode, SessionProgress } from '@/types/progress'
+import type { LearnMode, ProgressData, UnitProgress } from '@/types/progress'
 
 // Falls back to memory where IndexedDB is missing, e.g. in tests.
 const progressStore: ProgressStore =
   typeof indexedDB === 'undefined' ? new MemoryProgressStore() : new IndexedDbProgressStore()
 
 /**
- * Holds the running learning session: loaded cards, piles and the current card.
- * Every change is saved, so a session can be continued after a reload.
+ * Holds the running learning run: the units being learned, their saved
+ * progress and the current card. Every change is saved, so a run can be
+ * continued after a reload.
  */
 export const useSessionStore = defineStore('session', () => {
-  const session = ref<SessionProgress | null>(null)
-  const cards = ref<Map<string, Card>>(new Map())
+  const data = ref<ProgressData>(emptyProgress())
+  const plan = ref<PlannedUnit[]>([])
   const currentId = ref<string | undefined>()
   const saveError = ref('')
 
+  const cards = computed(() => new Map<string, Card>(plan.value.flatMap(unitCards)))
+  const unitOfCard = computed(() => new Map<string, string>(plan.value.flatMap(unitCardKeys)))
+  const units = computed(() =>
+    plan.value.map((p) => data.value.units[unitKey(p.key)]).filter(isDefined),
+  )
   const current = computed(() => (currentId.value ? cards.value.get(currentId.value) : undefined))
-  const finished = computed(() => (session.value ? isFinished(session.value) : false))
+  const finished = computed(() => units.value.length > 0 && units.value.every(isUnitFinished))
   const total = computed(() => cards.value.size)
-  const knownCount = computed(() => session.value?.known.length ?? 0)
+  const knownCount = computed(() => units.value.reduce((sum, u) => sum + u.known.length, 0))
 
-  /** Loads the decks, then continues a saved session or starts a new one. */
+  /** Loads the decks, then continues the saved runs or begins new ones. */
   async function start(deckFiles: string[], mode: LearnMode): Promise<void> {
     const decks = await Promise.all(deckFiles.map(loadDeck))
-    const usable = decks.flatMap((d) => d.cards).filter((c) => fitsMode(c, mode))
-    cards.value = new Map(usable.map((c) => [c.id, c]))
-    const deckIds = decks.map((d) => d.id)
-    const itemIds = [...cards.value.keys()]
+    plan.value = planUnits(decks, mode)
     const saved = await progressStore.load(DEFAULT_PROFILE_ID)
-    session.value = canResume(saved, deckIds, mode)
-      ? syncWithItems(saved, itemIds)
-      : createSession(deckIds, itemIds, mode)
-    currentId.value = pickNext(session.value)
+    data.value = startRun(isCurrentProgress(saved) ? saved : emptyProgress(), plan.value)
+    currentId.value = pickNext(units.value)
     await persist()
   }
 
   /** Records the answer for the current card and moves on. */
   async function grade(correct: boolean): Promise<void> {
-    if (!session.value || !currentId.value) return
-    session.value = recordAnswer(session.value, currentId.value, correct)
-    currentId.value = pickNext(session.value, currentId.value)
+    const id = currentId.value
+    const unit = id ? unitOfCard.value.get(id) : undefined
+    if (!id || !unit) return
+    data.value = applyAnswer(data.value, unit, id, correct)
+    currentId.value = pickNext(units.value, id)
     await persist()
   }
 
-  /** Puts all cards back into the open pile. */
+  /** Begins the next run: all cards go back into the open pile. */
   async function restart(): Promise<void> {
-    if (!session.value) return
-    session.value = restartSession(session.value)
-    currentId.value = pickNext(session.value)
+    data.value = restartRun(data.value, plan.value)
+    currentId.value = pickNext(units.value)
     await persist()
   }
 
-  /** Saves the session. A failure is shown, but learning goes on. */
+  /** Saves the progress. A failure is shown, but learning goes on. */
   async function persist(): Promise<void> {
-    if (!session.value) return
     try {
-      await progressStore.save(session.value)
+      await progressStore.save(data.value)
       saveError.value = ''
     } catch {
       saveError.value = 'Progress could not be saved.'
@@ -81,7 +85,7 @@ export const useSessionStore = defineStore('session', () => {
   /** Returns the saved progress as backup text, or null if nothing is saved. */
   async function exportBackup(): Promise<string | null> {
     const saved = await progressStore.load(DEFAULT_PROFILE_ID)
-    return saved ? createBackup([saved]) : null
+    return isCurrentProgress(saved) ? createBackup([saved]) : null
   }
 
   /**
@@ -90,13 +94,13 @@ export const useSessionStore = defineStore('session', () => {
    */
   async function importBackup(text: string): Promise<void> {
     const [imported] = parseBackup(text)
-    if (!imported) throw new BackupError('The backup contains no sessions.')
+    if (!imported) throw new BackupError('The backup contains no progress.')
     await progressStore.save({ ...imported, profileId: DEFAULT_PROFILE_ID })
-    session.value = null
+    plan.value = []
+    currentId.value = undefined
   }
 
   return {
-    session,
     current,
     finished,
     total,
@@ -110,7 +114,17 @@ export const useSessionStore = defineStore('session', () => {
   }
 })
 
-/** Typed mode only works for cards with accepted inputs. */
-function fitsMode(card: Card, mode: LearnMode): boolean {
-  return mode !== 'typed' || card.typedAnswers.length > 0
+/** Narrows out undefined, e.g. for units that have no saved progress yet. */
+function isDefined(unit: UnitProgress | undefined): unit is UnitProgress {
+  return unit !== undefined
+}
+
+/** The cards of a planned unit as id and card pairs. */
+function unitCards(unit: PlannedUnit): [string, Card][] {
+  return unit.cards.map((c) => [c.id, c])
+}
+
+/** The cards of a planned unit as card id and unit key pairs. */
+function unitCardKeys(unit: PlannedUnit): [string, string][] {
+  return unit.cards.map((c) => [c.id, unitKey(unit.key)])
 }
