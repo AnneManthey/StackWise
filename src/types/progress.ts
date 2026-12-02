@@ -3,8 +3,11 @@ import type { Section } from '@/types/deck'
 /** Current version of the stored progress format. */
 export const PROGRESS_FORMAT_VERSION = 2
 
+/** All learn modes, in the order they are offered. */
+export const LEARN_MODES = ['flashcard', 'multipleChoice', 'typed'] as const
+
 /** How an item is asked during a run. */
-export type LearnMode = 'flashcard' | 'multipleChoice' | 'typed'
+export type LearnMode = (typeof LEARN_MODES)[number]
 
 /** Identifies one unit of progress: a section of a deck in one learn mode. */
 export interface UnitKey {
