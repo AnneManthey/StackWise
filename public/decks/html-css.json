@@ -1,0 +1,778 @@
+{
+  "version": 2,
+  "id": "html-css",
+  "title": "HTML & CSS",
+  "description": "Aufbau und Gestaltung von Webseiten: Elemente, Box-Modell, Layout und responsives Design.",
+  "language": "de",
+  "reviewedAt": "2026-12-02",
+  "cards": [
+    {
+      "id": "hc-001",
+      "question": "Wofür werden HTML, CSS und JavaScript jeweils verwendet?",
+      "answer": "HTML legt die Struktur und den Inhalt einer Seite fest, CSS ihr Aussehen und JavaScript ihr Verhalten.",
+      "explanation": "Als Bild: HTML ist das Gerüst, CSS die Gestaltung und JavaScript die Interaktion. Jede der drei Techniken lässt sich für sich nutzen, zusammen ergeben sie eine Webseite.",
+      "choices": [
+        "HTML speichert Daten auf dem Server, CSS verschickt sie, JavaScript zeigt sie an.",
+        "HTML gestaltet die Seite, CSS legt ihre Struktur fest, JavaScript lädt Bilder nach.",
+        "HTML beschreibt das Verhalten der Seite, CSS ihren Inhalt, JavaScript ihr Aussehen."
+      ],
+      "typedAnswers": [],
+      "terms": ["term-hc-html", "term-hc-css"],
+      "section": "basics"
+    },
+    {
+      "id": "hc-002",
+      "question": "Was sind Element, Tag und Attribut in HTML?",
+      "answer": "Ein Element besteht aus Start-Tag, Inhalt und End-Tag, zum Beispiel <p>Text</p>. Ein Attribut gibt dem Element zusätzliche Angaben, zum Beispiel href bei einem Link.",
+      "explanation": "Manche Elemente haben weder Inhalt noch End-Tag, etwa img und br. Sie heißen leere Elemente.",
+      "choices": [
+        "Ein Tag ist der sichtbare Text einer Seite, ein Element ihre Farbe und ein Attribut ihre Schrift.",
+        "Ein Element ist eine Datei, ein Tag ein Ordner und ein Attribut ein Dateiname.",
+        "Ein Attribut ist ein Befehl, den der Browser ausführt, ein Tag ein ganzes Programm."
+      ],
+      "typedAnswers": [],
+      "terms": ["term-hc-html", "term-hc-attribute"],
+      "section": "basics"
+    },
+    {
+      "id": "hc-003",
+      "question": "Welche Vorteile hat die Trennung von HTML und CSS?",
+      "answer": "Struktur und Gestaltung lassen sich getrennt ändern, und ein Stylesheet gilt für viele Seiten.",
+      "explanation": "Ändert man eine Farbe an einer Stelle im Stylesheet, ändert sie sich auf allen Seiten. Das hält die Seiten übersichtlich und leicht zu pflegen.",
+      "choices": [
+        "Die Seite lädt dadurch schneller, weil HTML-Dateien dann komprimiert werden.",
+        "Man braucht dadurch kein JavaScript mehr.",
+        "Der Browser prüft das CSS dann automatisch auf Fehler und korrigiert sie."
+      ],
+      "typedAnswers": [],
+      "terms": ["term-hc-css"],
+      "section": "basics"
+    },
+    {
+      "id": "hc-004",
+      "question": "Welche Grenzen haben HTML und CSS?",
+      "answer": "Sie haben keine Programmlogik, für Berechnungen und Reaktionen braucht man JavaScript. Neue CSS-Funktionen unterstützen nicht alle Browser gleichzeitig.",
+      "explanation": "Ob eine Funktion in den gängigen Browsern funktioniert, sieht man zum Beispiel auf caniuse.com. Deshalb testet man in mehreren Browsern.",
+      "choices": [
+        "HTML und CSS können keine Animationen darstellen.",
+        "HTML und CSS laufen nur in einem einzigen Browser.",
+        "Eine Seite aus HTML und CSS darf höchstens zehn Elemente enthalten."
+      ],
+      "typedAnswers": [],
+      "terms": [],
+      "section": "basics"
+    },
+    {
+      "id": "hc-005",
+      "question": "Wie ist ein HTML-Dokument grundlegend aufgebaut?",
+      "answer": "Es beginnt mit <!doctype html>. Das html-Element enthält einen head für Metadaten wie Titel und Zeichensatz und einen body für den sichtbaren Inhalt.",
+      "explanation": "Der head wird nicht angezeigt, der body schon. Die Elemente sind ineinander verschachtelt und bilden einen Baum.",
+      "choices": [
+        "Es besteht aus genau einem header, einem main und einem footer, mehr Elemente sind nicht erlaubt.",
+        "Es ist eine Liste von Befehlen, die der Browser von oben nach unten ausführt.",
+        "Es besteht aus einem Kopf mit dem CSS und einem Körper mit dem JavaScript."
+      ],
+      "typedAnswers": [],
+      "terms": ["term-hc-html"],
+      "section": "basics"
+    },
+    {
+      "id": "hc-006",
+      "question": "Was ist semantisches HTML und warum ist es wichtig?",
+      "answer": "Man verwendet Elemente, die ihre Bedeutung beschreiben, etwa header, nav, main und button, statt überall div.",
+      "explanation": "Das hilft Screenreadern, Suchmaschinen und anderen Entwicklern. Ein button lässt sich per Tastatur bedienen und wird von Hilfstechnik als Schaltfläche erkannt, ein div mit Klick-Handler nicht.",
+      "choices": [
+        "Man schreibt alle Elemente groß, damit der Browser sie versteht.",
+        "Man gibt jedem Element eine Farbe, die zu seiner Bedeutung passt.",
+        "Man ersetzt Elemente durch CSS-Klassen, damit der Browser keine Elemente mehr braucht."
+      ],
+      "typedAnswers": [],
+      "terms": ["term-hc-semantic"],
+      "section": "basics"
+    },
+    {
+      "id": "hc-007",
+      "question": "Was bedeutet Barrierefreiheit und welche Rolle spielt HTML dabei?",
+      "answer": "Eine Seite soll für alle nutzbar sein, auch mit Screenreader, Tastatur oder wenig Sehkraft. HTML trägt dazu bei, wenn man semantische Elemente, Beschriftungen und alt-Texte verwendet.",
+      "explanation": "Weitere Grundlagen sind ausreichender Kontrast, Bedienbarkeit per Tastatur und echte Überschriften. Die Richtlinien dazu heißen WCAG.",
+      "choices": [
+        "Eine Seite ist barrierefrei, wenn sie in möglichst vielen Sprachen vorliegt.",
+        "Eine Seite ist barrierefrei, wenn sie ohne Anmeldung erreichbar ist.",
+        "Barrierefreiheit betrifft nur CSS, HTML spielt dabei keine Rolle."
+      ],
+      "typedAnswers": [],
+      "terms": ["term-hc-semantic", "term-hc-accessibility"],
+      "section": "basics"
+    },
+    {
+      "id": "hc-008",
+      "question": "Was ist das CSS-Box-Modell?",
+      "answer": "Jedes Element ist eine rechteckige Box aus Inhalt, Innenabstand (padding), Rahmen (border) und Außenabstand (margin).",
+      "explanation": "Von innen nach außen: Content, Padding, Border, Margin. Das Box-Modell bestimmt, wie viel Platz ein Element belegt.",
+      "choices": [
+        "Jedes Element besteht aus Inhalt, Rahmen, Hintergrund und Schatten.",
+        "Jedes Element ist eine Box, deren Größe immer genau 100 Pixel beträgt.",
+        "Es ist ein Layoutmodus, der alle Elemente in einer Zeile anordnet."
+      ],
+      "typedAnswers": [],
+      "terms": ["term-hc-box-model"],
+      "section": "basics"
+    },
+    {
+      "id": "hc-009",
+      "question": "Wie verbindet man CSS mit einer HTML-Seite?",
+      "answer": "Meist über eine externe Datei mit <link rel=\"stylesheet\" href=\"...\"> im head. Möglich sind auch ein style-Element und Inline-Styles.",
+      "explanation": "Externe Dateien sind üblich, weil mehrere Seiten sie nutzen und der Browser sie zwischenspeichert. Inline-Styles lassen sich schwer überschreiben und bleiben besser die Ausnahme.",
+      "choices": [
+        "Mit einem script-Element, das eine Datei mit der Endung .css lädt.",
+        "Gar nicht, der Browser findet CSS-Dateien im Ordner von selbst.",
+        "Mit einem meta-Element im body."
+      ],
+      "typedAnswers": [],
+      "terms": ["term-hc-css"],
+      "section": "basics"
+    },
+    {
+      "id": "hc-010",
+      "question": "Woraus besteht eine CSS-Regel?",
+      "answer": "Aus einem Selektor, der sagt, welche Elemente gemeint sind, und einem Block in geschweiften Klammern mit Deklarationen aus Eigenschaft und Wert, zum Beispiel color: teal;.",
+      "explanation": "Beispiel: h1 { color: teal; } färbt alle h1-Elemente. Mehrere Deklarationen stehen untereinander, jede wird mit einem Semikolon abgeschlossen. Beim letzten ist es optional, aber üblich.",
+      "choices": [
+        "Aus einem Element-Namen und einem Dateipfad zu einem Bild.",
+        "Aus einem Befehl, der beim Laden der Seite ausgeführt wird, und einer Farbe.",
+        "Aus einer Überschrift und einem Absatz, die der Browser verbindet."
+      ],
+      "typedAnswers": [],
+      "terms": ["term-hc-selector"],
+      "section": "basics"
+    },
+    {
+      "id": "hc-011",
+      "question": "Was ist der DOM?",
+      "answer": "Der Browser baut aus dem HTML einen Baum aus Objekten, das Document Object Model. CSS und JavaScript arbeiten mit diesem Baum.",
+      "explanation": "Ändert JavaScript den DOM, aktualisiert der Browser die Anzeige. Der DOM ist nicht der Quelltext selbst, sondern das, was der Browser daraus aufbaut. Man sagt auch „das DOM“.",
+      "choices": [
+        "Eine Datenbank, in der der Server alle Seiten einer Website speichert.",
+        "Ein Programm, das HTML-Dateien in Bilder umwandelt.",
+        "Eine Liste aller CSS-Regeln einer Website."
+      ],
+      "typedAnswers": [],
+      "terms": ["term-hc-dom", "term-hc-html"],
+      "section": "basics"
+    },
+    {
+      "id": "hc-012",
+      "question": "Was bedeutet responsive Design?",
+      "answer": "Eine Seite passt sich an die Bildschirmgröße an, vom Handy bis zum Desktop. Man erreicht das mit flexiblen Einheiten, Layouts mit Flexbox und Grid und Media Queries.",
+      "explanation": "Statt für jedes Gerät eine eigene Seite zu bauen, gibt es ein Layout, das sich verändert. Dazu gehört das viewport-Meta-Tag im head. Neben Media Queries gibt es Container Queries, die auf die Größe eines Elternelements reagieren.",
+      "choices": [
+        "Die Seite reagiert auf Sprachbefehle des Nutzers.",
+        "Die Seite lädt sich automatisch neu, wenn sich Inhalte ändern.",
+        "Für jedes Gerät gibt es eine eigene Seite mit eigener Adresse."
+      ],
+      "typedAnswers": [],
+      "terms": ["term-hc-responsive"],
+      "section": "basics"
+    },
+    {
+      "id": "hc-013",
+      "question": "Was ist der Unterschied zwischen margin und padding?",
+      "answer": "Padding ist der Abstand zwischen Inhalt und Rahmen, margin ist der Abstand zwischen dem Rahmen und anderen Elementen.",
+      "explanation": "Der Hintergrund eines Elements füllt das Padding, aber nie den Margin.",
+      "choices": [
+        "Margin liegt innerhalb des Rahmens, padding außerhalb.",
+        "Padding gilt nur horizontal, margin nur vertikal.",
+        "Margin färbt sich mit dem Hintergrund des Elements, padding bleibt immer durchsichtig."
+      ],
+      "typedAnswers": [],
+      "terms": ["term-hc-box-model"],
+      "section": "level1"
+    },
+    {
+      "id": "hc-014",
+      "question": "Was ist der Unterschied zwischen px, em, rem und Prozent?",
+      "answer": "px ist fest. em richtet sich nach der Schriftgröße, rem nach der des Wurzelelements. Prozent bezieht sich meist auf das umgebende Element.",
+      "explanation": "Bei font-size bezieht sich Prozent auf die Schriftgröße des Elternelements, und em verhält sich dort genauso. rem eignet sich für Schriftgrößen und Abstände, weil sie mit der Einstellung des Nutzers mitwachsen.",
+      "choices": [
+        "px wächst mit der Schriftgröße, em entspricht immer genau einem Pixel.",
+        "rem richtet sich nach der Breite des Bildschirms, Prozent nach der Schriftgröße.",
+        "em und rem sind feste Größen in Millimetern, px ist relativ zum Bildschirm."
+      ],
+      "typedAnswers": [],
+      "terms": ["term-hc-rem", "term-hc-em"],
+      "section": "level1"
+    },
+    {
+      "id": "hc-015",
+      "question": "Was ist der Unterschied zwischen block, inline und inline-block?",
+      "answer": "Block-Elemente beginnen in einer neuen Zeile und füllen die Breite. Inline-Elemente fließen im Text und lassen keine Breite und Höhe zu, außer bei Bildern. Inline-block fließt wie inline, erlaubt aber Breite und Höhe.",
+      "explanation": "div und p sind standardmäßig block, span und a inline. Bei inline wirken auch vertikale Außenabstände nicht.",
+      "choices": [
+        "Block-Elemente fließen im Text, inline-Elemente beginnen in einer neuen Zeile.",
+        "Block gilt nur für Bilder, inline nur für Links und inline-block nur für Listen.",
+        "Block und inline unterscheiden sich nur durch die Farbe des Hintergrunds."
+      ],
+      "typedAnswers": [],
+      "terms": [],
+      "section": "level1"
+    },
+    {
+      "id": "hc-016",
+      "question": "Wofür ist das viewport-Meta-Tag?",
+      "answer": "Es sagt mobilen Browsern, die Seite in der Breite des Geräts darzustellen, statt auf einer verkleinerten Desktop-Breite.",
+      "explanation": "Ohne das Tag skaliert ein Handy die Seite herunter, und Media Queries greifen nicht wie erwartet. Das Tag steht im head.",
+      "choices": [
+        "Es legt den Zeichensatz der Seite fest.",
+        "Es verhindert, dass die Seite in Suchmaschinen erscheint.",
+        "Es verschlüsselt die Verbindung zwischen Handy und Server."
+      ],
+      "typedAnswers": [],
+      "terms": ["term-hc-viewport", "term-hc-responsive"],
+      "section": "level1"
+    },
+    {
+      "id": "hc-017",
+      "question": "Was ist der Unterschied zwischen Flexbox und Grid?",
+      "answer": "Flexbox ordnet Elemente in einer Richtung an, als Zeile oder als Spalte. Grid legt Elemente in Zeilen und Spalten gleichzeitig an.",
+      "explanation": "Flexbox passt zu Leisten und Reihen, deren Inhalt die Größe bestimmt. Grid passt zu ganzen Seitenlayouts. Beide lassen sich kombinieren.",
+      "choices": [
+        "Flexbox ordnet in Zeilen und Spalten gleichzeitig an, Grid nur in einer Richtung.",
+        "Flexbox ist nur für Texte gedacht, Grid nur für Bilder.",
+        "Flexbox gilt nur für Handys, Grid nur für Desktop-Bildschirme."
+      ],
+      "typedAnswers": [],
+      "terms": ["term-hc-flexbox", "term-hc-grid"],
+      "section": "level1"
+    },
+    {
+      "id": "hc-018",
+      "question": "Mit welchem display-Wert macht man ein Element zu einem Flex-Container?",
+      "answer": "display: flex",
+      "explanation": "Die direkten Kinder werden dann zu Flex-Items. Mit justify-content und align-items richtet man sie aus. Mit inline-flex bleibt der Container selbst ein Inline-Element.",
+      "choices": ["flex: container", "layout: flex", "position: flex"],
+      "typedAnswers": [
+        "display: flex",
+        "display:flex",
+        "display: flex;",
+        "display:flex;",
+        "display: inline-flex",
+        "display:inline-flex",
+        "display: inline-flex;",
+        "display:inline-flex;"
+      ],
+      "terms": ["term-hc-flexbox"],
+      "section": "level1"
+    },
+    {
+      "id": "hc-019",
+      "question": "Mit welchem display-Wert macht man ein Element zu einem Grid-Container?",
+      "answer": "display: grid",
+      "explanation": "Mit grid-template-columns legt man danach die Spalten fest. Mit inline-grid bleibt der Container selbst ein Inline-Element.",
+      "choices": ["grid: container", "layout: grid", "display: table-grid"],
+      "typedAnswers": [
+        "display: grid",
+        "display:grid",
+        "display: grid;",
+        "display:grid;",
+        "display: inline-grid",
+        "display:inline-grid",
+        "display: inline-grid;",
+        "display:inline-grid;"
+      ],
+      "terms": ["term-hc-grid"],
+      "section": "level1"
+    },
+    {
+      "id": "hc-020",
+      "question": "Mit welcher CSS-Deklaration rechnen Breite und Höhe Padding und Rahmen mit ein?",
+      "answer": "box-sizing: border-box",
+      "explanation": "Ohne die Angabe beziehen sich width und height nur auf den Inhalt. Viele Projekte setzen border-box für alle Elemente, weil sich Größen dann leichter berechnen lassen.",
+      "choices": ["box-model: border", "sizing: border-box", "border: box-sizing"],
+      "typedAnswers": [
+        "box-sizing: border-box",
+        "box-sizing:border-box",
+        "box-sizing: border-box;",
+        "box-sizing:border-box;"
+      ],
+      "terms": ["term-hc-box-model"],
+      "section": "level1"
+    },
+    {
+      "id": "hc-021",
+      "question": "Welches HTML-Element steht für die wichtigste Überschrift im sichtbaren Inhalt einer Seite?",
+      "answer": "<h1>",
+      "explanation": "Eine Seite hat in der Regel eine h1. Die Ebenen h2 bis h6 gliedern darunter weiter. Das title-Element steht im head und erscheint nur im Tab.",
+      "choices": ["<head>", "<header>", "<title>"],
+      "typedAnswers": ["<h1>", "h1", "<h1></h1>", "h1-element"],
+      "terms": [],
+      "section": "level1"
+    },
+    {
+      "id": "hc-022",
+      "question": "Welches semantische HTML-Element kennzeichnet einen Navigationsbereich?",
+      "answer": "<nav>",
+      "explanation": "Das nav-Element umschließt die wichtige Navigation. Hilfstechnik kann direkt dorthin springen.",
+      "choices": ["<menu>", "<links>", "<navigate>"],
+      "typedAnswers": ["<nav>", "nav", "<nav></nav>", "nav-element"],
+      "terms": ["term-hc-semantic"],
+      "section": "level1"
+    },
+    {
+      "id": "hc-023",
+      "question": "Welche Deklaration zentriert ein Block-Element mit fester Breite horizontal in seinem Elternelement?",
+      "answer": "margin: 0 auto",
+      "explanation": "Der automatische Außenabstand links und rechts teilt den freien Platz gleichmäßig auf. text-align: center zentriert nur den Inhalt innerhalb des Elements, nicht das Element selbst.",
+      "choices": ["align: center", "text-align: center", "position: center"],
+      "typedAnswers": [
+        "margin: 0 auto",
+        "margin:0 auto",
+        "margin: 0 auto;",
+        "margin:0 auto;",
+        "margin: auto",
+        "margin:auto",
+        "margin: auto;",
+        "margin:auto;",
+        "margin: 0px auto",
+        "margin:0px auto",
+        "margin: 0px auto;",
+        "margin:0px auto;",
+        "margin: 0 auto 0 auto",
+        "margin:0 auto 0 auto",
+        "margin: 0 auto 0 auto;",
+        "margin:0 auto 0 auto;",
+        "margin-inline: auto",
+        "margin-inline:auto",
+        "margin-inline: auto;",
+        "margin-inline:auto;",
+        "margin-left: auto; margin-right: auto",
+        "margin-left: auto; margin-right: auto;",
+        "margin-left:auto;margin-right:auto;",
+        "margin-right: auto; margin-left: auto;"
+      ],
+      "terms": [],
+      "section": "level1"
+    },
+    {
+      "id": "hc-024",
+      "question": "Welche Arten von Selektoren gibt es in CSS?",
+      "answer": "Es gibt Element-Selektoren (h1), Klassen-Selektoren (.karte) und ID-Selektoren (#kopf). Mit Kombinatoren und Pseudo-Klassen kann man sie verfeinern.",
+      "explanation": "Selektoren lassen sich kombinieren, zum Beispiel nav a für alle Links in einer Navigation.",
+      "choices": [
+        "Selektoren gibt es nur für Elemente, Klassen und IDs sind JavaScript-Begriffe.",
+        "Selektoren wählen Dateien aus, nicht Elemente.",
+        "Es gibt nur einen Selektor, nämlich den Stern."
+      ],
+      "typedAnswers": [],
+      "terms": ["term-hc-selector"],
+      "section": "level1"
+    },
+    {
+      "id": "hc-025",
+      "question": "Was ist der Unterschied zwischen einer Klasse und einer ID?",
+      "answer": "Eine Klasse (.karte) darf auf vielen Elementen stehen, eine ID (#kopf) nur auf einem Element pro Seite.",
+      "explanation": "In CSS nutzt man meist Klassen, weil sie sich leichter überschreiben lassen. IDs eignen sich eher als Sprungziel für Links.",
+      "choices": [
+        "Eine Klasse darf nur einmal pro Seite stehen, eine ID auf vielen Elementen.",
+        "Klassen gibt es nur für Bilder, IDs nur für Links.",
+        "Eine ID färbt das Element automatisch, eine Klasse nicht."
+      ],
+      "typedAnswers": [],
+      "terms": ["term-hc-selector"],
+      "section": "level1"
+    },
+    {
+      "id": "hc-026",
+      "question": "Wofür ist das alt-Attribut bei Bildern?",
+      "answer": "Es beschreibt das Bild als Text für Screenreader und wird angezeigt, wenn das Bild nicht lädt.",
+      "explanation": "Rein dekorative Bilder bekommen ein leeres alt, damit Screenreader sie überspringen.",
+      "choices": [
+        "Es legt fest, wie das Bild ausgerichtet wird.",
+        "Es verkleinert das Bild automatisch auf die Bildschirmbreite.",
+        "Es verknüpft das Bild mit einer Internetadresse."
+      ],
+      "typedAnswers": [],
+      "terms": ["term-hc-accessibility", "term-hc-attribute"],
+      "section": "level1"
+    },
+    {
+      "id": "hc-027",
+      "question": "Was bedeutet „Cascading“ in CSS, und was ist Vererbung?",
+      "answer": "Cascading heißt, dass bei mehreren passenden Regeln nach Herkunft, Spezifität und Reihenfolge entschieden wird, welche gilt. Vererbung heißt, dass manche Eigenschaften wie color und font-family vom Elternelement auf die Kinder übergehen.",
+      "explanation": "Nicht alles wird vererbt: margin, padding und border zum Beispiel nicht. Mit inherit lässt sich die Vererbung erzwingen.",
+      "choices": [
+        "Cascading heißt, dass CSS-Dateien nacheinander von einem Server geladen werden.",
+        "Vererbung heißt, dass ein Element alle Eigenschaften seiner Geschwister kopiert.",
+        "Cascading und Vererbung sind Funktionen von JavaScript, nicht von CSS."
+      ],
+      "typedAnswers": [],
+      "terms": ["term-hc-cascade", "term-hc-inheritance"],
+      "section": "level1"
+    },
+    {
+      "id": "hc-028",
+      "question": "Was ist CSS-Spezifität?",
+      "answer": "Sie bestimmt, welche Regel gewinnt, wenn mehrere auf dasselbe Element passen. Ein ID-Selektor wiegt mehr als eine Klasse, eine Klasse mehr als ein Element-Selektor. Bei gleichem Gewicht gewinnt die spätere Regel.",
+      "explanation": "Inline-Styles schlagen alle Selektoren, !important schlägt fast alles und sollte die Ausnahme bleiben. Flache Selektoren mit Klassen lassen sich leichter überschreiben.",
+      "choices": [
+        "Die Regel, die zuerst geschrieben wurde, gewinnt immer.",
+        "Die Regel mit dem kürzesten Selektor gewinnt.",
+        "Der Browser wählt eine der passenden Regeln zufällig aus."
+      ],
+      "typedAnswers": [],
+      "terms": ["term-hc-specificity", "term-hc-selector"],
+      "section": "level2"
+    },
+    {
+      "id": "hc-029",
+      "question": "Was ist der Unterschied zwischen Pseudo-Klassen und Pseudo-Elementen?",
+      "answer": "Eine Pseudo-Klasse wählt ein Element in einem bestimmten Zustand, zum Beispiel :hover oder :focus. Ein Pseudo-Element wählt einen Teil eines Elements oder erzeugt einen, zum Beispiel ::before oder ::first-line.",
+      "explanation": "Pseudo-Klassen schreibt man mit einem Doppelpunkt, Pseudo-Elemente mit zwei. ::before und ::after brauchen die Eigenschaft content, sonst erscheint nichts.",
+      "choices": [
+        "Pseudo-Klassen gelten nur für Bilder, Pseudo-Elemente nur für Text.",
+        "Eine Pseudo-Klasse löscht ein Element, ein Pseudo-Element zeigt es an.",
+        "Pseudo-Klassen schreibt man mit zwei Doppelpunkten, Pseudo-Elemente mit einem, beide wählen ganze Elemente."
+      ],
+      "typedAnswers": [],
+      "terms": ["term-hc-pseudo-class", "term-hc-pseudo-element", "term-hc-selector"],
+      "section": "level2"
+    },
+    {
+      "id": "hc-030",
+      "question": "Was ist der Unterschied zwischen position: static, relative und absolute?",
+      "answer": "Static ist der Normalfluss. Relative verschiebt ein Element von seiner Normalposition, der Platz bleibt frei. Absolute nimmt es aus dem Fluss und positioniert es am nächsten positionierten Vorfahren.",
+      "explanation": "Ein absolute-Element braucht oft einen Vorfahren mit position: relative als Bezugspunkt.",
+      "choices": [
+        "Static fixiert das Element am Fenster, absolute lässt es im Normalfluss.",
+        "Relative nimmt das Element aus dem Fluss, absolute lässt den Platz frei.",
+        "Alle drei Werte verschieben das Element um denselben Betrag."
+      ],
+      "typedAnswers": [],
+      "terms": [],
+      "section": "level2"
+    },
+    {
+      "id": "hc-031",
+      "question": "Was ist der Unterschied zwischen position: fixed und position: sticky?",
+      "answer": "Fixed haftet dauerhaft am Browserfenster und nimmt das Element aus dem Fluss. Sticky verhält sich zunächst normal und bleibt beim Scrollen an einer Kante haften, solange sein Elternelement sichtbar ist.",
+      "explanation": "Sticky braucht einen Wert wie top. Es eignet sich zum Beispiel für Kopfzeilen und Inhaltsverzeichnisse.",
+      "choices": [
+        "Fixed bleibt im Fluss und rückt beim Scrollen nach, sticky haftet am Fenster.",
+        "Fixed und sticky sind zwei Namen für denselben Wert.",
+        "Sticky funktioniert nur für Bilder, fixed nur für Text."
+      ],
+      "typedAnswers": [],
+      "terms": [],
+      "section": "level2"
+    },
+    {
+      "id": "hc-032",
+      "question": "Welchen content-Wert verwendet das viewport-Meta-Tag für responsive Seiten?",
+      "answer": "width=device-width, initial-scale=1",
+      "explanation": "Das vollständige Tag lautet <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"> und steht im head. Mit initial-scale=1 beginnt die Seite ohne Zoom.",
+      "choices": ["width=100%, zoom=1", "device=mobile, scale=auto", "responsive=true"],
+      "typedAnswers": [
+        "width=device-width, initial-scale=1",
+        "width=device-width,initial-scale=1",
+        "width=device-width, initial-scale=1.0",
+        "width=device-width,initial-scale=1.0",
+        "width=device-width"
+      ],
+      "terms": ["term-hc-viewport"],
+      "section": "level2"
+    },
+    {
+      "id": "hc-033",
+      "question": "Wie schreibt man eine Media Query für Bildschirme mit höchstens 600 Pixeln Breite?",
+      "answer": "@media (max-width: 600px)",
+      "explanation": "Die Regeln im Block gelten nur, wenn die Bedingung stimmt. Mit min-width fragt man umgekehrt nach Bildschirmen ab einer Breite.",
+      "choices": ["@screen (width < 600)", "@media max-width = 600", "@responsive (max: 600px)"],
+      "typedAnswers": [
+        "@media (max-width: 600px)",
+        "@media (max-width:600px)",
+        "@media (max-width: 600px) {",
+        "@media screen and (max-width: 600px)",
+        "@media screen and (max-width:600px)",
+        "@media only screen and (max-width: 600px)",
+        "@media only screen and (max-width:600px)",
+        "@media (width <= 600px)",
+        "@media (width<=600px)"
+      ],
+      "terms": ["term-hc-media-query", "term-hc-responsive"],
+      "section": "level2"
+    },
+    {
+      "id": "hc-034",
+      "question": "Welche Deklaration haftet ein Element dauerhaft am Browserfenster, unabhängig von der Scrollposition?",
+      "answer": "position: fixed",
+      "explanation": "Das Element wird aus dem Fluss genommen und bezieht sich auf das Fenster. Mit top, right, bottom und left legt man die Stelle fest.",
+      "choices": ["position: sticky-window", "display: fixed", "float: fixed"],
+      "typedAnswers": ["position: fixed", "position:fixed", "position: fixed;", "position:fixed;"],
+      "terms": [],
+      "section": "level2"
+    },
+    {
+      "id": "hc-035",
+      "question": "Was bedeutet Mobile First bei der Arbeit mit Media Queries?",
+      "answer": "Man schreibt zuerst die Regeln für kleine Bildschirme und ergänzt sie mit min-width-Media-Queries für breitere. So bleibt das Basis-CSS einfach.",
+      "explanation": "Das Gegenstück ist Desktop First mit max-width-Abfragen. Mobile First ist üblich, weil das Layout so schrittweise erweitert wird, wenn mehr Platz da ist.",
+      "choices": [
+        "Man baut zuerst die Handy-App und danach die Webseite.",
+        "Man schreibt zuerst das CSS für große Bildschirme und überschreibt es mit max-width-Media-Queries für kleine.",
+        "Man lädt zuerst die Bilder für Handys und später den Text."
+      ],
+      "typedAnswers": [],
+      "terms": ["term-hc-mobile-first", "term-hc-media-query", "term-hc-responsive"],
+      "section": "level2"
+    },
+    {
+      "id": "hc-036",
+      "question": "Was ist Margin Collapsing?",
+      "answer": "Vertikale Außenabstände direkt benachbarter Blöcke fallen zusammen. Es gilt der größere der beiden Werte, nicht die Summe.",
+      "explanation": "In Flex- und Grid-Containern passiert das nicht. Ein Elternelement mit Padding oder Rahmen verhindert es zwischen sich und dem ersten Kind.",
+      "choices": [
+        "Der Browser entfernt alle Außenabstände einer Seite.",
+        "Zwei Elemente werden zu einem Element zusammengeführt.",
+        "Der Margin wird beim Drucken halbiert."
+      ],
+      "typedAnswers": [],
+      "terms": ["term-hc-margin-collapsing", "term-hc-box-model"],
+      "section": "level2"
+    },
+    {
+      "id": "hc-037",
+      "question": "Wie funktionieren CSS-Variablen?",
+      "answer": "Mit --name: wert; legt man sie an und liest sie mit var(--name). Sie vererben sich im DOM und lassen sich zur Laufzeit ändern, zum Beispiel für ein Farbschema.",
+      "explanation": "Anders als Variablen in Sass gibt es sie im Browser selbst. Damit lässt sich ein Dark Mode umschalten, indem man ein Attribut oder eine Klasse am html-Element ändert.",
+      "choices": [
+        "Sie werden mit $name angelegt und beim Bauen der Seite durch feste Werte ersetzt.",
+        "Sie funktionieren nur in Verbindung mit JavaScript.",
+        "Sie dürfen nur Zahlen enthalten, keine Farben."
+      ],
+      "typedAnswers": [],
+      "terms": ["term-hc-custom-property"],
+      "section": "level2"
+    },
+    {
+      "id": "hc-038",
+      "question": "Wie zentriert man ein Element waagerecht und senkrecht in seinem Elternelement?",
+      "answer": "Am einfachsten mit Flexbox am Elternelement: display: flex; justify-content: center; align-items: center;. Alternativ mit Grid: display: grid; place-items: center;.",
+      "explanation": "Das Elternelement braucht eine Höhe, sonst gibt es nichts, in dem das Element senkrecht zentriert werden kann.",
+      "choices": [
+        "Mit text-align: center und vertical-align: center am Element selbst.",
+        "Mit margin: center am Element.",
+        "Mit position: center am Elternelement."
+      ],
+      "typedAnswers": [],
+      "terms": ["term-hc-flexbox", "term-hc-grid"],
+      "section": "level2"
+    },
+    {
+      "id": "hc-039",
+      "question": "Was ist der Unterschied zwischen display: none, visibility: hidden und opacity: 0?",
+      "answer": "display: none nimmt das Element aus dem Layout, es braucht keinen Platz. visibility: hidden blendet es aus, der Platz bleibt. opacity: 0 macht es durchsichtig, der Platz bleibt und es bleibt anklickbar.",
+      "explanation": "Für Screenreader sind Elemente mit display: none und visibility: hidden verborgen, bei opacity: 0 bleiben sie bestehen.",
+      "choices": [
+        "Alle drei verhalten sich gleich, nur die Schreibweise ist verschieden.",
+        "display: none lässt den Platz frei, visibility: hidden nimmt ihn weg.",
+        "opacity: 0 löscht das Element dauerhaft aus dem DOM."
+      ],
+      "typedAnswers": [],
+      "terms": [],
+      "section": "level3"
+    },
+    {
+      "id": "hc-040",
+      "question": "Was ist ein Stacking Context und was macht z-index?",
+      "answer": "z-index sortiert Elemente nur innerhalb ihres Stacking Context. Einen neuen Kontext bilden zum Beispiel position mit z-index, opacity unter 1 oder transform.",
+      "explanation": "Ein Element in einem Kontext kann nie vor ein Element in einem Kontext kommen, der insgesamt weiter vorn liegt, egal wie hoch sein z-index ist. Das erklärt viele rätselhafte Überlagerungen.",
+      "choices": [
+        "z-index bestimmt die Reihenfolge im HTML-Quelltext.",
+        "Ein Stacking Context ist ein Ordner, in dem CSS-Dateien übereinanderliegen.",
+        "z-index funktioniert nur bei Bildern."
+      ],
+      "typedAnswers": [],
+      "terms": ["term-hc-stacking-context"],
+      "section": "level3"
+    },
+    {
+      "id": "hc-041",
+      "question": "Was sind Container Queries?",
+      "answer": "Ein Element reagiert auf die Größe seines Containers statt auf die des Browserfensters. Man legt mit container-type einen Container fest und fragt ihn mit @container ab.",
+      "explanation": "Das macht Komponenten wiederverwendbar, weil sie sich an den verfügbaren Platz anpassen, egal wo sie stehen. Container Queries sind in allen aktuellen Browsern verfügbar.",
+      "choices": [
+        "Sie fragen die Breite des Browserfensters ab, wie Media Queries, nur mit anderer Schreibweise.",
+        "Sie legen fest, wie viele Elemente in einen Container passen.",
+        "Sie schützen Elemente davor, dass andere Regeln sie überschreiben."
+      ],
+      "typedAnswers": [],
+      "terms": ["term-hc-container-query", "term-hc-media-query"],
+      "section": "level3"
+    },
+    {
+      "id": "hc-042",
+      "question": "Was macht die CSS-Funktion clamp()?",
+      "answer": "clamp(min, wunsch, max) liefert einen Wert, der zwischen einem Minimum und einem Maximum bleibt, zum Beispiel für Schriftgrößen, die mit der Fensterbreite wachsen.",
+      "explanation": "Beispiel: font-size: clamp(1rem, 2.5vw, 2rem). Der Wert wächst mit dem Fenster, bleibt aber immer zwischen 1rem und 2rem.",
+      "choices": [
+        "clamp() schneidet Bilder auf eine feste Größe zu.",
+        "clamp() klemmt ein Element an den Rand des Fensters.",
+        "clamp() verhindert, dass ein Wert später verändert wird."
+      ],
+      "typedAnswers": [],
+      "terms": [],
+      "section": "level3"
+    }
+  ],
+  "terms": [
+    {
+      "id": "term-hc-html",
+      "term": "HTML",
+      "definition": "Auszeichnungssprache, die Struktur und Inhalt von Webseiten festlegt.",
+      "section": "basics"
+    },
+    {
+      "id": "term-hc-css",
+      "term": "CSS",
+      "definition": "Sprache, mit der man das Aussehen von HTML-Elementen gestaltet.",
+      "section": "basics"
+    },
+    {
+      "id": "term-hc-attribute",
+      "term": "Attribut",
+      "definition": "Ein Zusatz im Start-Tag, der ein Element genauer beschreibt, zum Beispiel href oder alt.",
+      "section": "basics"
+    },
+    {
+      "id": "term-hc-semantic",
+      "term": "Semantisches HTML",
+      "definition": "HTML-Elemente, deren Name ihre Bedeutung beschreibt, zum Beispiel nav, main und button.",
+      "section": "basics"
+    },
+    {
+      "id": "term-hc-accessibility",
+      "term": "Barrierefreiheit",
+      "definition": "Eine Seite lässt sich auch mit Hilfstechnik, per Tastatur und bei eingeschränktem Sehen nutzen.",
+      "section": "basics"
+    },
+    {
+      "id": "term-hc-dom",
+      "term": "DOM",
+      "definition": "Der Baum aus Objekten, den der Browser aus dem HTML aufbaut und mit dem CSS und JavaScript arbeiten.",
+      "section": "basics"
+    },
+    {
+      "id": "term-hc-box-model",
+      "term": "Box-Modell",
+      "definition": "Jedes Element ist eine Box aus Inhalt, Padding, Rahmen und Margin.",
+      "section": "basics"
+    },
+    {
+      "id": "term-hc-selector",
+      "term": "Selektor",
+      "definition": "Der Teil einer CSS-Regel, der sagt, auf welche Elemente sie wirkt.",
+      "section": "basics"
+    },
+    {
+      "id": "term-hc-responsive",
+      "term": "Responsive Design",
+      "definition": "Eine Seite passt ihr Layout an die Größe des Bildschirms an.",
+      "section": "basics"
+    },
+    {
+      "id": "term-hc-flexbox",
+      "term": "Flexbox",
+      "definition": "Layoutmodus, der Elemente in einer Zeile oder Spalte anordnet und freien Platz verteilt.",
+      "section": "level1"
+    },
+    {
+      "id": "term-hc-grid",
+      "term": "Grid",
+      "definition": "Layoutmodus, der Elemente in Zeilen und Spalten gleichzeitig anordnet.",
+      "section": "level1"
+    },
+    {
+      "id": "term-hc-viewport",
+      "term": "Viewport",
+      "definition": "Der Bereich im Browserfenster, in dem die Seite dargestellt wird. Auf Handys steuert das viewport-Meta-Tag seine Breite.",
+      "section": "level1"
+    },
+    {
+      "id": "term-hc-rem",
+      "term": "rem",
+      "definition": "CSS-Einheit, die sich nach der Schriftgröße des Wurzelelements richtet.",
+      "section": "level1"
+    },
+    {
+      "id": "term-hc-em",
+      "term": "em",
+      "definition": "CSS-Einheit, die sich nach der Schriftgröße richtet. Bei font-size gilt die des Elternelements.",
+      "section": "level1"
+    },
+    {
+      "id": "term-hc-cascade",
+      "term": "Kaskade",
+      "definition": "Das Verfahren, mit dem CSS bei mehreren passenden Regeln entscheidet, welche gilt.",
+      "section": "level1"
+    },
+    {
+      "id": "term-hc-inheritance",
+      "term": "Vererbung",
+      "definition": "Manche CSS-Eigenschaften gehen vom Elternelement auf die Kinder über, zum Beispiel color.",
+      "section": "level1"
+    },
+    {
+      "id": "term-hc-specificity",
+      "term": "Spezifität",
+      "definition": "Das Gewicht eines Selektors. Es entscheidet, welche von mehreren passenden Regeln gilt.",
+      "section": "level2"
+    },
+    {
+      "id": "term-hc-pseudo-class",
+      "term": "Pseudo-Klasse",
+      "definition": "Ein Zusatz am Selektor, der einen Zustand wählt, zum Beispiel :hover oder :focus.",
+      "section": "level2"
+    },
+    {
+      "id": "term-hc-pseudo-element",
+      "term": "Pseudo-Element",
+      "definition": "Ein Zusatz am Selektor, der einen Teil eines Elements wählt oder erzeugt, zum Beispiel ::before.",
+      "section": "level2"
+    },
+    {
+      "id": "term-hc-media-query",
+      "term": "Media Query",
+      "definition": "CSS-Bedingung, zum Beispiel für die Bildschirmbreite, unter der ein Block von Regeln gilt.",
+      "section": "level2"
+    },
+    {
+      "id": "term-hc-mobile-first",
+      "term": "Mobile First",
+      "definition": "Ansatz, bei dem man zuerst für kleine Bildschirme gestaltet und für größere erweitert.",
+      "section": "level2"
+    },
+    {
+      "id": "term-hc-margin-collapsing",
+      "term": "Margin Collapsing",
+      "definition": "Vertikale Außenabstände benachbarter Blöcke fallen zusammen, es gilt der größere Wert.",
+      "section": "level2"
+    },
+    {
+      "id": "term-hc-custom-property",
+      "term": "CSS-Variable",
+      "definition": "Ein Wert, der mit --name angelegt und mit var(--name) gelesen wird.",
+      "section": "level2"
+    },
+    {
+      "id": "term-hc-stacking-context",
+      "term": "Stacking Context",
+      "definition": "Ein Bereich, in dem die z-index-Werte der Elemente nur untereinander verglichen werden.",
+      "section": "level3"
+    },
+    {
+      "id": "term-hc-container-query",
+      "term": "Container Query",
+      "definition": "CSS-Bedingung, die auf die Größe eines Containers reagiert statt auf die des Fensters.",
+      "section": "level3"
+    }
+  ]
+}

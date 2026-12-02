@@ -6,6 +6,12 @@
       "title": "Git & GitHub",
       "description": "Grundlagen der Versionsverwaltung mit Git und der Zusammenarbeit über GitHub.",
       "file": "git.json"
+    },
+    {
+      "id": "html-css",
+      "title": "HTML & CSS",
+      "description": "Aufbau und Gestaltung von Webseiten: Elemente, Box-Modell, Layout und responsives Design.",
+      "file": "html-css.json"
     }
   ]
 }
