@@ -17,7 +17,7 @@ Colour (light / dark):
 
 The master palette gives `#EA580C` as accent. It only reaches 3.6:1 on white, so text uses the darker `#C2410C`. The master background `#F0FDFA` is replaced by a quieter off-white, mint stays in tints only.
 
-Type: Plus Jakarta Sans for everything, with a system font fallback (the font file is not bundled yet, see summary). Scale 14 / 16 / 18 / 22 / 28 px, weights 400, 600, 700. Question text on the study card is the largest text on any page. Body text stays under 65 characters per line. Answers to terminal questions use the system monospace font.
+Type: Plus Jakarta Sans for everything, served from the project itself (variable font, `src/assets/fonts`), with a system font fallback. Scale 14 / 16 / 18 / 22 / 28 px, weights 400, 600, 700. Question text on the study card is the largest text on any page. Body text stays under 65 characters per line. Answers to terminal questions use the system monospace font.
 
 Layout: one calm column, left-aligned text. The start page is two columns on desktop (choose on the left, progress on the right) and one column on mobile. The learn page and result page are a single narrow column of 40 rem.
 
