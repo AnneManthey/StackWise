@@ -1,4 +1,4 @@
-import { SECTIONS, type Card, type Deck } from '@/types/deck'
+import { SECTIONS, type Card, type Deck, type Term } from '@/types/deck'
 import {
   PROGRESS_FORMAT_VERSION,
   type LearnMode,
@@ -10,7 +10,7 @@ import {
 /** Profile used until real profiles exist. */
 export const DEFAULT_PROFILE_ID = 'default'
 
-/** A unit of a run together with the cards it contains. */
+/** A unit of a run together with its cards. In flashcard mode glossary terms are cards too. */
 export interface PlannedUnit {
   key: UnitKey
   cards: Card[]
@@ -31,15 +31,40 @@ export function fitsMode(card: Card, mode: LearnMode): boolean {
   return mode !== 'typed' || card.typedAnswers.length > 0
 }
 
+/** Shows a glossary term as a flashcard: the term on the front, the definition on the back. */
+export function termToCard(term: Term): Card {
+  return {
+    id: term.id,
+    question: term.term,
+    answer: term.definition,
+    explanation: '',
+    choices: [],
+    typedAnswers: [],
+    terms: [],
+    section: term.section,
+  }
+}
+
+/**
+ * The items of one section in one mode: the fitting cards and, for flashcards
+ * only, the terms. Terms have no choices and no typed answers, so they cannot
+ * be asked in the other modes.
+ */
+function itemsOfSection(deck: Deck, section: Card['section'], mode: LearnMode): Card[] {
+  const cards = deck.cards.filter((c) => c.section === section && fitsMode(c, mode))
+  if (mode !== 'flashcard') return cards
+  return [...cards, ...deck.terms.filter((t) => t.section === section).map(termToCard)]
+}
+
 /**
  * Splits the decks into units, one per deck and section, in learning order.
- * Cards that do not fit the mode are left out, and so are empty units.
+ * Items that do not fit the mode are left out, and so are empty units.
  */
 export function planUnits(decks: Deck[], mode: LearnMode): PlannedUnit[] {
   return decks.flatMap((deck) =>
     SECTIONS.map((section) => ({
       key: { deckId: deck.id, section, mode },
-      cards: deck.cards.filter((c) => c.section === section && fitsMode(c, mode)),
+      cards: itemsOfSection(deck, section, mode),
     })).filter((unit) => unit.cards.length > 0),
   )
 }

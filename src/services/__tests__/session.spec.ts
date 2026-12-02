@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { Card, Deck, Section } from '@/types/deck'
+import type { Card, Deck, Section, Term } from '@/types/deck'
 import type { UnitKey } from '@/types/progress'
 import {
   applyAnswer,
@@ -31,8 +31,8 @@ function card(id: string, section: Section = 'level1', typedAnswers: string[] = 
 }
 
 /** Builds a deck with the given cards. */
-function deck(id: string, cards: Card[]): Deck {
-  return { version: 2, id, title: id, description: '', language: 'en', cards, terms: [] }
+function deck(id: string, cards: Card[], terms: Term[] = []): Deck {
+  return { version: 2, id, title: id, description: '', language: 'en', cards, terms }
 }
 
 const key: UnitKey = { deckId: 'git', section: 'basics', mode: 'flashcard' }
@@ -54,6 +54,35 @@ describe('planUnits', () => {
     const git = deck('git', [card('a', 'basics'), card('b', 'level1', ['git init'])])
     const plan = planUnits([git], 'typed')
     expect(plan.map((u) => unitKey(u.key))).toEqual(['git/level1/typed'])
+  })
+})
+
+describe('planUnits with terms', () => {
+  const term: Term = {
+    id: 'term-a',
+    term: 'Branch',
+    definition: 'A line of work.',
+    section: 'basics',
+  }
+  const git = deck('git', [card('a', 'basics', ['x'])], [term])
+
+  it('adds the terms of a section to the flashcard unit as cards', () => {
+    const [unit] = planUnits([git], 'flashcard')
+    expect(unit?.cards.map((c) => c.id)).toEqual(['a', 'term-a'])
+    const shown = unit?.cards[1]
+    expect(shown?.question).toBe('Branch')
+    expect(shown?.answer).toBe('A line of work.')
+  })
+
+  it('does not ask terms in multiple choice or typed mode', () => {
+    expect(planUnits([git], 'multipleChoice')[0]?.cards.map((c) => c.id)).toEqual(['a'])
+    expect(planUnits([git], 'typed')[0]?.cards.map((c) => c.id)).toEqual(['a'])
+  })
+
+  it('makes a flashcard unit for a section that only has terms', () => {
+    const onlyTerms = deck('css', [], [{ ...term, section: 'level2' }])
+    expect(planUnits([onlyTerms], 'flashcard').map((u) => u.key.section)).toEqual(['level2'])
+    expect(planUnits([onlyTerms], 'typed')).toEqual([])
   })
 })
 
