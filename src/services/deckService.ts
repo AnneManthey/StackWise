@@ -1,4 +1,10 @@
-import { DECK_FORMAT_VERSION, type Deck, type DeckIndex } from '@/types/deck'
+import {
+  DECK_FORMAT_VERSION,
+  INDEX_FORMAT_VERSION,
+  SECTIONS,
+  type Deck,
+  type DeckIndex,
+} from '@/types/deck'
 
 /** Base URL of the deck files. Swap it for an API URL later. */
 const DECKS_URL = `${import.meta.env.BASE_URL}decks/`
@@ -31,15 +37,19 @@ async function fetchJson(url: string): Promise<unknown> {
 }
 
 /**
- * Checks that data is an object with a supported format version.
+ * Checks that data is an object with the expected format version.
  * @throws DeckError if the version is missing or not supported.
  */
-function assertVersion(data: unknown, name: string): asserts data is Record<string, unknown> {
+function assertVersion(
+  data: unknown,
+  expected: number,
+  name: string,
+): asserts data is Record<string, unknown> {
   if (typeof data !== 'object' || data === null) {
     throw new DeckError(`${name} is not an object`)
   }
   const version = (data as Record<string, unknown>).version
-  if (version !== DECK_FORMAT_VERSION) {
+  if (version !== expected) {
     throw new DeckError(`${name} has unsupported version ${String(version)}`)
   }
 }
@@ -56,10 +66,23 @@ function assertArrays(data: Record<string, unknown>, fields: string[], name: str
   }
 }
 
+/**
+ * Checks that every entry of a list has a known section.
+ * @throws DeckError naming the first entry with a missing or unknown section.
+ */
+function assertSections(entries: unknown[], list: string, name: string): void {
+  for (const entry of entries) {
+    const { id, section } = entry as { id?: unknown; section?: unknown }
+    if (!SECTIONS.includes(section as (typeof SECTIONS)[number])) {
+      throw new DeckError(`${name}: "${String(id)}" in "${list}" has no valid section`)
+    }
+  }
+}
+
 /** Loads the list of all available decks. */
 export async function loadDeckIndex(): Promise<DeckIndex> {
   const data = await fetchJson(`${DECKS_URL}index.json`)
-  assertVersion(data, 'Deck index')
+  assertVersion(data, INDEX_FORMAT_VERSION, 'Deck index')
   assertArrays(data, ['decks'], 'Deck index')
   return data as unknown as DeckIndex
 }
@@ -70,7 +93,10 @@ export async function loadDeckIndex(): Promise<DeckIndex> {
  */
 export async function loadDeck(file: string): Promise<Deck> {
   const data = await fetchJson(`${DECKS_URL}${file}`)
-  assertVersion(data, `Deck ${file}`)
-  assertArrays(data, ['cards', 'terms'], `Deck ${file}`)
+  const name = `Deck ${file}`
+  assertVersion(data, DECK_FORMAT_VERSION, name)
+  assertArrays(data, ['cards', 'terms'], name)
+  assertSections(data.cards as unknown[], 'cards', name)
+  assertSections(data.terms as unknown[], 'terms', name)
   return data as unknown as Deck
 }

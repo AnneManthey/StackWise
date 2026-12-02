@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "id": "git",
   "title": "Git & GitHub",
   "description": "Grundlagen der Versionsverwaltung mit Git und der Zusammenarbeit über GitHub.",
@@ -18,7 +18,7 @@
       ],
       "typedAnswers": [],
       "terms": ["term-git-repository", "term-git-remote"],
-      "level": 1
+      "section": "level1"
     },
     {
       "id": "git-002",
@@ -32,7 +32,7 @@
       ],
       "typedAnswers": [],
       "terms": ["term-git-repository"],
-      "level": 1
+      "section": "level1"
     },
     {
       "id": "git-003",
@@ -42,7 +42,7 @@
       "choices": ["git start", "git new", "git create"],
       "typedAnswers": ["git init", "git init ."],
       "terms": ["term-git-repository"],
-      "level": 1
+      "section": "level1"
     },
     {
       "id": "git-004",
@@ -56,7 +56,7 @@
       ],
       "typedAnswers": [],
       "terms": ["term-git-staging-area", "term-git-commit", "term-git-remote"],
-      "level": 1
+      "section": "level1"
     },
     {
       "id": "git-005",
@@ -74,7 +74,7 @@
         "git stage ."
       ],
       "terms": ["term-git-staging-area"],
-      "level": 1
+      "section": "level1"
     },
     {
       "id": "git-006",
@@ -94,7 +94,7 @@
         "git commit --message=\"fix typo\""
       ],
       "terms": ["term-git-commit"],
-      "level": 1
+      "section": "level1"
     },
     {
       "id": "git-007",
@@ -104,7 +104,7 @@
       "choices": ["git log", "git diff", "git show"],
       "typedAnswers": ["git status", "git status -s", "git status --short"],
       "terms": ["term-git-staging-area"],
-      "level": 1
+      "section": "level1"
     },
     {
       "id": "git-008",
@@ -119,7 +119,7 @@
         "git log --oneline --graph"
       ],
       "terms": ["term-git-commit"],
-      "level": 1
+      "section": "level1"
     },
     {
       "id": "git-009",
@@ -133,7 +133,7 @@
       ],
       "typedAnswers": [],
       "terms": ["term-git-staging-area"],
-      "level": 1
+      "section": "level1"
     },
     {
       "id": "git-010",
@@ -147,7 +147,7 @@
       ],
       "typedAnswers": [],
       "terms": [],
-      "level": 1
+      "section": "level1"
     },
     {
       "id": "git-011",
@@ -161,7 +161,7 @@
       ],
       "typedAnswers": [],
       "terms": ["term-git-branch", "term-git-merge"],
-      "level": 1
+      "section": "level1"
     },
     {
       "id": "git-012",
@@ -179,7 +179,7 @@
         "git switch --create feature-login"
       ],
       "terms": ["term-git-branch"],
-      "level": 1
+      "section": "level1"
     },
     {
       "id": "git-013",
@@ -189,7 +189,7 @@
       "choices": ["git go main", "git branch main", "git pull main"],
       "typedAnswers": ["git switch main", "git checkout main"],
       "terms": ["term-git-branch"],
-      "level": 1
+      "section": "level1"
     },
     {
       "id": "git-014",
@@ -203,7 +203,7 @@
       ],
       "typedAnswers": [],
       "terms": ["term-git-remote", "term-git-merge", "term-git-rebase"],
-      "level": 2
+      "section": "level2"
     },
     {
       "id": "git-015",
@@ -217,7 +217,7 @@
       ],
       "typedAnswers": [],
       "terms": ["term-git-pull-request", "term-git-code-review"],
-      "level": 1
+      "section": "level1"
     },
     {
       "id": "git-016",
@@ -231,7 +231,7 @@
       ],
       "typedAnswers": [],
       "terms": ["term-git-merge"],
-      "level": 2
+      "section": "level2"
     },
     {
       "id": "git-017",
@@ -245,7 +245,7 @@
       ],
       "typedAnswers": [],
       "terms": ["term-git-merge", "term-git-rebase", "term-git-fast-forward"],
-      "level": 3
+      "section": "level3"
     },
     {
       "id": "git-018",
@@ -259,7 +259,7 @@
       ],
       "typedAnswers": [],
       "terms": ["term-git-commit"],
-      "level": 2
+      "section": "level2"
     },
     {
       "id": "git-019",
@@ -273,7 +273,7 @@
       ],
       "typedAnswers": [],
       "terms": ["term-git-remote", "term-git-pull-request"],
-      "level": 1
+      "section": "level1"
     },
     {
       "id": "git-020",
@@ -290,7 +290,7 @@
         "git clone https://github.com/octocat/Hello-World"
       ],
       "terms": ["term-git-remote"],
-      "level": 1
+      "section": "level1"
     },
     {
       "id": "git-021",
@@ -304,7 +304,7 @@
       ],
       "typedAnswers": [],
       "terms": [],
-      "level": 2
+      "section": "level2"
     },
     {
       "id": "git-022",
@@ -318,7 +318,7 @@
       ],
       "typedAnswers": [],
       "terms": ["term-git-remote"],
-      "level": 1
+      "section": "level1"
     },
     {
       "id": "git-023",
@@ -332,7 +332,7 @@
       ],
       "typedAnswers": [],
       "terms": ["term-git-commit"],
-      "level": 1
+      "section": "level1"
     },
     {
       "id": "git-024",
@@ -354,59 +354,69 @@
         "git push --set-upstream origin HEAD"
       ],
       "terms": ["term-git-remote", "term-git-branch"],
-      "level": 2
+      "section": "level2"
     }
   ],
   "terms": [
     {
       "id": "term-git-repository",
       "term": "Repository",
-      "definition": "Ein Projekt samt seiner kompletten Änderungsgeschichte, verwaltet von Git."
+      "definition": "Ein Projekt samt seiner kompletten Änderungsgeschichte, verwaltet von Git.",
+      "section": "level1"
     },
     {
       "id": "term-git-commit",
       "term": "Commit",
-      "definition": "Ein gespeicherter Stand des Projekts mit Nachricht, Autor, Zeitpunkt und eindeutigem Hash."
+      "definition": "Ein gespeicherter Stand des Projekts mit Nachricht, Autor, Zeitpunkt und eindeutigem Hash.",
+      "section": "level1"
     },
     {
       "id": "term-git-staging-area",
       "term": "Staging Area",
-      "definition": "Zwischenbereich, in dem man die Änderungen sammelt, die in den nächsten Commit kommen sollen. Auch Index genannt."
+      "definition": "Zwischenbereich, in dem man die Änderungen sammelt, die in den nächsten Commit kommen sollen. Auch Index genannt.",
+      "section": "level1"
     },
     {
       "id": "term-git-branch",
       "term": "Branch",
-      "definition": "Ein eigener Entwicklungszweig. Technisch ein beweglicher Zeiger auf einen Commit, der mit neuen Commits weiterwandert."
+      "definition": "Ein eigener Entwicklungszweig. Technisch ein beweglicher Zeiger auf einen Commit, der mit neuen Commits weiterwandert.",
+      "section": "level1"
     },
     {
       "id": "term-git-merge",
       "term": "Merge",
-      "definition": "Das Zusammenführen der Änderungen aus einem Branch in einen anderen."
+      "definition": "Das Zusammenführen der Änderungen aus einem Branch in einen anderen.",
+      "section": "level1"
     },
     {
       "id": "term-git-remote",
       "term": "Remote",
-      "definition": "Ein benannter Verweis auf ein anderes, meist entferntes Repository, zum Beispiel auf GitHub, mit dem man Commits austauscht."
+      "definition": "Ein benannter Verweis auf ein anderes, meist entferntes Repository, zum Beispiel auf GitHub, mit dem man Commits austauscht.",
+      "section": "level1"
     },
     {
       "id": "term-git-pull-request",
       "term": "Pull Request",
-      "definition": "Anfrage auf GitHub, Änderungen aus einem Branch in einen anderen zu übernehmen, meist verbunden mit einem Code Review."
+      "definition": "Anfrage auf GitHub, Änderungen aus einem Branch in einen anderen zu übernehmen, meist verbunden mit einem Code Review.",
+      "section": "level1"
     },
     {
       "id": "term-git-code-review",
       "term": "Code Review",
-      "definition": "Prüfung von Code durch andere Entwickler, bevor er übernommen wird."
+      "definition": "Prüfung von Code durch andere Entwickler, bevor er übernommen wird.",
+      "section": "level1"
     },
     {
       "id": "term-git-rebase",
       "term": "Rebase",
-      "definition": "Die eigenen Commits werden neu auf die Spitze eines anderen Branches aufgespielt. Ergibt eine lineare Geschichte, erzeugt aber neue Commits."
+      "definition": "Die eigenen Commits werden neu auf die Spitze eines anderen Branches aufgespielt. Ergibt eine lineare Geschichte, erzeugt aber neue Commits.",
+      "section": "level2"
     },
     {
       "id": "term-git-fast-forward",
       "term": "Fast-Forward",
-      "definition": "Merge ohne Merge-Commit: Der Zielbranch wird einfach auf den neuesten Commit vorgeschoben, weil er sich nicht verzweigt hat."
+      "definition": "Merge ohne Merge-Commit: Der Zielbranch wird einfach auf den neuesten Commit vorgeschoben, weil er sich nicht verzweigt hat.",
+      "section": "level3"
     }
   ]
 }

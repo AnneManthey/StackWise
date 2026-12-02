@@ -1,8 +1,17 @@
 /** Current version of the deck file format. Bump it on breaking changes. */
-export const DECK_FORMAT_VERSION = 1
+export const DECK_FORMAT_VERSION = 2
 
-/** Difficulty from 1 (basic) to 3 (advanced). */
-export type Level = 1 | 2 | 3
+/** Current version of the deck index format (decks/index.json). */
+export const INDEX_FORMAT_VERSION = 1
+
+/** Sections of a deck, ordered from the first to learn to the last. */
+export const SECTIONS = ['basics', 'level1', 'level2', 'level3'] as const
+
+/**
+ * Part of a deck. Basics give an overview, levels 1 to 3 build on each other.
+ * A deck only contains the sections it needs.
+ */
+export type Section = (typeof SECTIONS)[number]
 
 /**
  * A question that can be shown as flashcard, multiple choice
@@ -22,7 +31,7 @@ export interface Card {
   typedAnswers: string[]
   /** Ids of related terms in the same deck. */
   terms: string[]
-  level?: Level
+  section: Section
 }
 
 /** A glossary entry, shown as flashcard: term on the front, definition on the back. */
@@ -30,6 +39,7 @@ export interface Term {
   id: string
   term: string
   definition: string
+  section: Section
 }
 
 /** A topic with its cards and terms, loaded from one JSON file. */
