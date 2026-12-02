@@ -1,0 +1,1384 @@
+{
+  "version": 2,
+  "id": "angular",
+  "title": "Angular",
+  "description": "Komponenten, Bindings, Services, Routing, Formulare, Observables und Signals: die Grundlagen von Angular.",
+  "language": "de",
+  "reviewedAt": "2026-12-02",
+  "cards": [
+    {
+      "id": "ng-001",
+      "question": "Wofür wird Angular verwendet?",
+      "answer": "Um Webanwendungen zu bauen, die sich wie eine App verhalten (Single-Page-Anwendungen).",
+      "explanation": "Angular ist ein Framework von Google und setzt auf TypeScript. Typische Einsatzfälle sind Dashboards, Verwaltungsoberflächen und größere Unternehmensanwendungen.",
+      "choices": [
+        "Um Server und Datenbanken aufzusetzen und Anfragen von Nutzern zu verarbeiten.",
+        "Um Webseiten zu gestalten, indem man Farben, Abstände und Layouts festlegt.",
+        "Um Daten in Tabellen zu speichern und mit Abfragen für die Anwendung auszulesen."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-ng-angular",
+        "term-ng-spa"
+      ],
+      "section": "basics"
+    },
+    {
+      "id": "ng-002",
+      "question": "Ist Angular ein Framework oder eine Bibliothek, und was bedeutet das?",
+      "answer": "Ein Framework: Es bringt Routing, Formulare, HTTP und Dependency Injection mit und gibt die Struktur der Anwendung vor.",
+      "explanation": "Eine Bibliothek wie React deckt vor allem die Oberfläche ab, alles andere wählt man selbst dazu. Bei einem Framework ruft das Framework den eigenen Code auf, nicht umgekehrt.",
+      "choices": [
+        "Eine Bibliothek: Man holt sich einzelne Funktionen und entscheidet selbst, wie die Anwendung aufgebaut ist.",
+        "Eine Programmiersprache: Der Code wird direkt vom Browser ausgeführt, ohne vorher übersetzt zu werden.",
+        "Ein Werkzeug für Gestaltung: Es liefert fertige Farben und Layouts für die Oberfläche einer Anwendung."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-ng-framework"
+      ],
+      "section": "basics"
+    },
+    {
+      "id": "ng-003",
+      "question": "Was ist eine Single-Page-Anwendung (SPA)?",
+      "answer": "Eine Anwendung, die einmal geladen wird und Inhalte danach per JavaScript austauscht.",
+      "explanation": "Der Wechsel zwischen Ansichten fühlt sich dadurch schnell an, ähnlich wie bei einer App. Nachteile sind der größere erste Ladevorgang und mehr Aufwand für Suchmaschinen.",
+      "choices": [
+        "Eine Webseite aus nur einer HTML-Datei, die Skripte und Styles direkt im Dokument enthält.",
+        "Eine Anwendung, die für jede Ansicht eine eigene HTML-Datei vom Server lädt und neu aufbaut.",
+        "Eine Anwendung, die nur auf einer einzigen Seite des Browsers läuft und keine Links enthält."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-ng-spa"
+      ],
+      "section": "basics"
+    },
+    {
+      "id": "ng-004",
+      "question": "Welche Vorteile hat Angular?",
+      "answer": "Es ist ein Komplettpaket mit klarer Struktur, nutzt TypeScript und bringt eine CLI mit. Das hilft bei großen Projekten und im Team.",
+      "explanation": "Alle im Team arbeiten nach denselben Mustern, und Angular liefert Routing, Formulare und Tests gleich mit. Die CLI erzeugt Projekte und Bausteine nach festen Vorlagen.",
+      "choices": [
+        "Es ist sofort einsatzbereit, weil die CLI den Code der Anwendung vollständig aus Vorlagen erzeugt.",
+        "Es ist besonders klein, weil nur der Code der Komponenten und kein Framework ausgeliefert wird.",
+        "Es braucht keine zusätzlichen Werkzeuge, weil der Browser TypeScript ohne Build-Schritt ausführt."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-ng-angular",
+        "term-ng-cli"
+      ],
+      "section": "basics"
+    },
+    {
+      "id": "ng-005",
+      "question": "Welche Nachteile und Grenzen hat Angular?",
+      "answer": "Die Lernkurve ist steil, es gibt viele Konzepte und Dateien, und regelmäßige Updates erfordern Pflege.",
+      "explanation": "Für kleine Seiten ist Angular oft mehr Aufwand als nötig. Etwa alle sechs Monate erscheint eine neue Hauptversion, ältere Projekte sollte man dafür nach und nach aktualisieren.",
+      "choices": [
+        "Es unterstützt keine Typen, und fremde JavaScript-Bibliotheken lassen sich damit nicht einbinden.",
+        "Es bringt keine Testwerkzeuge mit, deshalb muss man vor dem Start ein Testframework einrichten.",
+        "Es lässt sich nur mit einem Backend von Google verwenden, deshalb ist man an einen Anbieter gebunden."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-ng-framework"
+      ],
+      "section": "basics"
+    },
+    {
+      "id": "ng-006",
+      "question": "Wie ist eine Angular-Anwendung grundsätzlich aufgebaut?",
+      "answer": "Sie besteht aus Komponenten, die einen Baum bilden, aus Services für Logik und Daten und aus einem Router für die Ansichten.",
+      "explanation": "Jede Komponente ist ein Baustein der Oberfläche. Services liefern gemeinsam genutzte Logik und werden per Dependency Injection bereitgestellt. Der Router verbindet Adressen mit Komponenten.",
+      "choices": [
+        "Sie besteht aus einer einzigen großen Datei, in der Aussehen, Daten und Logik gemeinsam stehen.",
+        "Sie besteht aus Tabellen und Abfragen, die der Browser beim Laden aus einer Datenbank liest.",
+        "Sie besteht aus mehreren HTML-Seiten, die der Server bei jedem Klick neu erzeugt und ausliefert."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-ng-component",
+        "term-ng-service",
+        "term-ng-router"
+      ],
+      "section": "basics"
+    },
+    {
+      "id": "ng-007",
+      "question": "Was ist eine Komponente in Angular?",
+      "answer": "Ein Baustein der Oberfläche aus einer TypeScript-Klasse, einem HTML-Template und optionalen Styles.",
+      "explanation": "Eine Komponente markiert man mit dem Decorator @Component. Dort steht auch der Selektor, also das HTML-Element, über das man sie im Template einsetzt.",
+      "choices": [
+        "Eine Funktion, die Daten vom Server holt und sie im Hintergrund für die Anwendung speichert.",
+        "Eine Datei mit Einstellungen, die festlegt, wie das Projekt gebaut und ausgeliefert wird.",
+        "Ein Paket aus dem Netz, das man installiert, um fertige Farben und Layouts zu verwenden."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-ng-component",
+        "term-ng-template",
+        "term-ng-decorator"
+      ],
+      "section": "basics"
+    },
+    {
+      "id": "ng-008",
+      "question": "Wie heißt der Befehl der Angular CLI?",
+      "answer": "ng",
+      "explanation": "Die CLI (Command Line Interface) kommt mit dem Paket @angular/cli. Mit ng legt man Projekte an und erzeugt Komponenten, Services und mehr.",
+      "choices": [
+        "ang",
+        "ngcli",
+        "angc"
+      ],
+      "typedAnswers": [
+        "ng",
+        "npx ng"
+      ],
+      "terms": [
+        "term-ng-cli"
+      ],
+      "section": "basics"
+    },
+    {
+      "id": "ng-009",
+      "question": "Mit welchem Befehl legt man ein neues Angular-Projekt an?",
+      "answer": "ng new",
+      "explanation": "Der Befehl fragt nach dem Namen und einigen Optionen und erzeugt dann ein fertiges Projekt. Mit ng generate component erzeugt man danach neue Bausteine.",
+      "choices": [
+        "ng create",
+        "ng init",
+        "ng start"
+      ],
+      "typedAnswers": [
+        "ng new",
+        "ng new my-app",
+        "ng new app",
+        "ng n",
+        "npx @angular/cli new",
+        "npx @angular/cli@latest new"
+      ],
+      "terms": [
+        "term-ng-cli"
+      ],
+      "section": "basics"
+    },
+    {
+      "id": "ng-010",
+      "question": "Mit welchem Befehl startet man den Entwicklungsserver?",
+      "answer": "ng serve",
+      "explanation": "Der Server baut die Anwendung und lädt die Seite im Browser neu, sobald man eine Datei ändert. Standardmäßig erreicht man ihn unter http://localhost:4200.",
+      "choices": [
+        "ng start",
+        "ng dev",
+        "ng launch"
+      ],
+      "typedAnswers": [
+        "ng serve",
+        "ng s",
+        "ng serve --open",
+        "ng serve -o",
+        "npx ng serve"
+      ],
+      "terms": [
+        "term-ng-cli"
+      ],
+      "section": "basics"
+    },
+    {
+      "id": "ng-011",
+      "question": "Was ist ein Template in Angular?",
+      "answer": "Das HTML einer Komponente, ergänzt um Angular-Syntax wie Bindings, Direktiven und Kontrollfluss.",
+      "explanation": "Das Template legt fest, was auf dem Bildschirm erscheint. Es steht entweder in einer eigenen .html-Datei oder direkt im Decorator der Komponente.",
+      "choices": [
+        "Eine Vorlage für neue Projekte, aus der die CLI beim Anlegen alle Dateien kopiert.",
+        "Die TypeScript-Klasse, die Daten und Methoden einer Komponente enthält und verwaltet.",
+        "Eine Datei mit Styles, die das Aussehen aller Komponenten einer Anwendung festlegt."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-ng-template"
+      ],
+      "section": "basics"
+    },
+    {
+      "id": "ng-012",
+      "question": "Wie gibt man den Wert einer Eigenschaft im Template als Text aus (Interpolation)?",
+      "answer": "Mit doppelten geschweiften Klammern, zum Beispiel {{ name }}.",
+      "explanation": "Angular ersetzt den Ausdruck durch den aktuellen Wert und aktualisiert den Text, sobald sich der Wert ändert. In den Klammern darf einfacher Code stehen, etwa {{ price * 2 }}.",
+      "choices": [
+        "Mit einem Dollarzeichen und geschweiften Klammern, zum Beispiel ${ name }.",
+        "Mit doppelten eckigen Klammern, zum Beispiel [[ name ]].",
+        "Mit einfachen geschweiften Klammern, zum Beispiel { name }."
+      ],
+      "typedAnswers": [
+        "{{ }}",
+        "{{ name }}",
+        "doppelte geschweifte Klammern",
+        "zwei geschweifte Klammern",
+        "Mustache",
+        "double curly braces"
+      ],
+      "terms": [
+        "term-ng-interpolation"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "ng-013",
+      "question": "Was ist der Unterschied zwischen Property Binding, Event Binding und Two-Way-Binding?",
+      "answer": "Property Binding reicht Daten ins Template, Event Binding meldet Ereignisse an die Klasse, Two-Way-Binding macht beides.",
+      "explanation": "Property Binding schreibt man [disabled]=\"isBusy\", Event Binding (click)=\"save()\" und Two-Way-Binding [(ngModel)]=\"name\". Letzteres kombiniert die beiden anderen.",
+      "choices": [
+        "Property Binding sendet Daten vom Template an die Klasse, Event Binding liest Daten aus der Klasse.",
+        "Property Binding gilt nur für Texte, Event Binding nur für Zahlen und Two-Way-Binding für Listen.",
+        "Property Binding lädt Daten vom Server, Event Binding speichert sie dort und Two-Way-Binding löscht sie."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-ng-property-binding",
+        "term-ng-event-binding",
+        "term-ng-two-way-binding"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "ng-014",
+      "question": "Mit welcher Schreibweise bindet man ein Ereignis wie einen Klick im Template?",
+      "answer": "(click)",
+      "explanation": "Das Ereignis steht in runden Klammern, dahinter der Methodenaufruf: (click)=\"save()\". Das nennt man Event Binding.",
+      "choices": [
+        "[click]",
+        "{click}",
+        "on:click"
+      ],
+      "typedAnswers": [
+        "(click)",
+        "(click)=\"save()\"",
+        "(click)=\"handler()\"",
+        "(click)=\"...\"",
+        "runde Klammern",
+        "(click)='save()'"
+      ],
+      "terms": [
+        "term-ng-event-binding"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "ng-015",
+      "question": "Mit welchen Klammern schreibt man ein Property Binding?",
+      "answer": "Mit eckigen Klammern, zum Beispiel [disabled]=\"isBusy\".",
+      "explanation": "In den Klammern steht die Eigenschaft des Elements, rechts davon ein Ausdruck aus der Klasse. Ändert sich der Wert, aktualisiert Angular die Eigenschaft.",
+      "choices": [
+        "Mit runden Klammern, zum Beispiel (disabled)=\"isBusy\".",
+        "Mit geschweiften Klammern, zum Beispiel {disabled}=\"isBusy\".",
+        "Mit spitzen Klammern, zum Beispiel <disabled>=\"isBusy\"."
+      ],
+      "typedAnswers": [
+        "[]",
+        "[ ]",
+        "eckige Klammern",
+        "[disabled]",
+        "square brackets"
+      ],
+      "terms": [
+        "term-ng-property-binding"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "ng-016",
+      "question": "Was sind Direktiven, und welche zwei klassischen Arten gibt es?",
+      "answer": "Anweisungen im Template. Strukturelle ändern den Aufbau des DOM, attributive Aussehen oder Verhalten.",
+      "explanation": "Ein Beispiel für eine strukturelle Direktive ist *ngIf (heute meist durch @if ersetzt), das ein Element einfügt oder entfernt. Ein Beispiel für eine attributive ist ngClass, das CSS-Klassen setzt. Auch Komponenten sind im Kern Direktiven mit Template.",
+      "choices": [
+        "Direktiven sind Funktionen, die Daten vom Server laden, und gliedern sich in Lese- und Schreibzugriffe.",
+        "Direktiven sind Regeln im Router, die URLs zuordnen, und gliedern sich in öffentliche und private Routen.",
+        "Direktiven sind Klassen für Formulare, die Eingaben prüfen, und gliedern sich in Pflicht- und Wahlfelder."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-ng-directive"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "ng-017",
+      "question": "Was ist der Unterschied zwischen ngIf und ngFor?",
+      "answer": "ngIf zeigt ein Element nur an, wenn eine Bedingung wahr ist. ngFor wiederholt ein Element für jeden Eintrag einer Liste.",
+      "explanation": "Neue Templates nutzen dafür den Kontrollfluss @if und @for. *ngIf und *ngFor gelten als veraltet. Empfohlen sind @if und @for, ältere Projekte stellen sie nach und nach um.",
+      "choices": [
+        "ngIf wiederholt ein Element für jeden Eintrag einer Liste, ngFor zeigt es nur bei wahrer Bedingung.",
+        "ngIf prüft die Eingaben eines Formulars, ngFor sendet die Daten gesammelt an den Server.",
+        "ngIf wechselt zwischen Ansichten über die Adresse, ngFor lädt für jede Ansicht eine Komponente."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-ng-directive",
+        "term-ng-control-flow"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "ng-018",
+      "question": "Mit welchem Block zeigt man in neuen Angular-Templates ein Element nur bei wahrer Bedingung an?",
+      "answer": "@if",
+      "explanation": "@if gehört zum eingebauten Kontrollfluss. Dazu gibt es @else und @for. Der Kontrollfluss ersetzt *ngIf, *ngFor und *ngSwitch.",
+      "choices": [
+        "@show",
+        "@when",
+        "@check"
+      ],
+      "typedAnswers": [
+        "@if",
+        "@if (condition)",
+        "@if (condition) {}"
+      ],
+      "terms": [
+        "term-ng-control-flow"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "ng-019",
+      "question": "Was ist ein Service in Angular?",
+      "answer": "Eine Klasse für Logik oder Daten, die mehrere Komponenten gemeinsam nutzen, zum Beispiel für HTTP-Anfragen.",
+      "explanation": "Ein Service hat keine Oberfläche. Man markiert ihn mit @Injectable und lässt ihn per Dependency Injection bereitstellen. So bleiben Komponenten schlank.",
+      "choices": [
+        "Eine Komponente, die im Hintergrund läuft und Texte auf der Seite automatisch übersetzt.",
+        "Ein Server, der die Anwendung ausliefert und Anfragen an Datenbanken weiterleitet.",
+        "Ein Template, das für mehrere Seiten gemeinsame Teile wie Kopfzeile und Fußzeile bündelt."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-ng-service",
+        "term-ng-decorator"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "ng-020",
+      "question": "Was ist Dependency Injection?",
+      "answer": "Angular erzeugt Objekte wie Services und reicht sie an Klassen weiter, die sie brauchen. Die Klassen erzeugen sie nicht selbst.",
+      "explanation": "Eine Komponente fragt nach einem Service, Angular liefert ihn. Das macht den Code besser testbar, weil man im Test einen Ersatz einsetzen kann.",
+      "choices": [
+        "Angular lädt Pakete aus dem Netz nach und trägt sie selbstständig in die Projektdatei ein.",
+        "Angular fügt Code beim Bauen direkt in andere Klassen ein, ohne dass man ihn sieht.",
+        "Angular übersetzt TypeScript in JavaScript und liefert das Ergebnis an den Browser."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-ng-dependency-injection",
+        "term-ng-service"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "ng-021",
+      "question": "Was ist Routing in Angular?",
+      "answer": "Die Zuordnung von Adressen zu Komponenten. Die Anwendung wechselt die Ansicht, ohne die Seite neu zu laden.",
+      "explanation": "Man legt die Routen in einer Liste fest, zum Beispiel { path: 'about', component: AboutPage }. Eine Komponente wird an der Stelle des <router-outlet> angezeigt.",
+      "choices": [
+        "Die Zuordnung von Daten zu Tabellen. Die Anwendung speichert dadurch Änderungen im Browser.",
+        "Die Weiterleitung von Anfragen an einen Server. Die Anwendung holt dort Seiten fertig gerendert.",
+        "Die Verbindung zwischen Template und Klasse. Die Anwendung aktualisiert dadurch die Anzeige."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-ng-router"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "ng-022",
+      "question": "Welches Element zeigt im Template die zur Adresse passende Komponente an?",
+      "answer": "<router-outlet>",
+      "explanation": "Es markiert die Stelle, an der der Router die Komponente der aktuellen Route einsetzt. Meist steht es im Template der Hauptkomponente.",
+      "choices": [
+        "<router-view>",
+        "<route-outlet>",
+        "<ng-outlet>"
+      ],
+      "typedAnswers": [
+        "<router-outlet>",
+        "router-outlet",
+        "<router-outlet></router-outlet>",
+        "<router-outlet />",
+        "<router-outlet/>",
+        "RouterOutlet"
+      ],
+      "terms": [
+        "term-ng-router"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "ng-023",
+      "question": "Was ist ein Lifecycle-Hook?",
+      "answer": "Eine Methode, die Angular zu einem bestimmten Zeitpunkt im Leben einer Komponente aufruft, zum Beispiel ngOnInit oder ngOnDestroy.",
+      "explanation": "Damit lässt sich Code zum richtigen Zeitpunkt ausführen, etwa Daten laden nach dem Erzeugen oder aufräumen vor dem Entfernen.",
+      "choices": [
+        "Eine Methode, die bei jedem Klick auf einen Button aufgerufen wird und die Anzeige zurücksetzt.",
+        "Eine Methode, die der Router vor jedem Seitenwechsel ausführt und die Navigation freigibt.",
+        "Eine Methode, die der Server aufruft, sobald eine neue Anfrage vom Browser eintrifft."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-ng-lifecycle-hook"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "ng-024",
+      "question": "Welcher Lifecycle-Hook ist der übliche Ort, um eine Komponente nach dem Erzeugen zu initialisieren?",
+      "answer": "ngOnInit",
+      "explanation": "Angular ruft ngOnInit auf, nachdem die Eingaben der Komponente gesetzt sind. Hier lädt man typischerweise Daten.",
+      "choices": [
+        "ngOnCreate",
+        "ngOnLoad",
+        "ngInit"
+      ],
+      "typedAnswers": [
+        "ngOnInit",
+        "ngOnInit()",
+        "OnInit"
+      ],
+      "terms": [
+        "term-ng-lifecycle-hook"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "ng-025",
+      "question": "Wofür verwendet man input() und output() (früher @Input() und @Output())?",
+      "answer": "input() reicht Daten von der Eltern- an die Kindkomponente, output() meldet Ereignisse vom Kind an die Elternkomponente.",
+      "explanation": "Die Elternkomponente hört auf ein Output mit Event Binding zu. Die älteren Schreibweisen @Input() und @Output() (mit EventEmitter) erfüllen denselben Zweck und stehen in vielen bestehenden Projekten.",
+      "choices": [
+        "input() liest Eingaben eines Formulars, output() sendet die Daten gesammelt an den Server.",
+        "input() lädt Daten über HTTP, output() speichert sie im Browser für den nächsten Besuch.",
+        "input() legt eine Route fest, output() zeigt die zugehörige Komponente im Router an."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-ng-input-output",
+        "term-ng-event-binding"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "ng-026",
+      "question": "Was sind Pipes in Angular?",
+      "answer": "Funktionen im Template, die einen Wert für die Anzeige umwandeln, zum Beispiel date oder uppercase.",
+      "explanation": "Man schreibt sie mit einem senkrechten Strich: {{ birthday | date }}. Die Pipe verändert nur die Anzeige, nicht den Wert in der Klasse. Eigene Pipes lassen sich ergänzen.",
+      "choices": [
+        "Methoden, die Daten zwischen zwei Komponenten schicken, ähnlich wie ein Event.",
+        "Regeln, die Eingaben in Formularen prüfen und Fehlermeldungen darstellen.",
+        "Dateien, die Anfragen an den Server bündeln und die Antworten zwischenspeichern."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-ng-pipe"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "ng-027",
+      "question": "Mit welchem Zeichen wendet man eine Pipe im Template an?",
+      "answer": "|",
+      "explanation": "Der senkrechte Strich steht hinter dem Wert, zum Beispiel {{ price | currency }}. Mehrere Pipes lassen sich hintereinander schalten.",
+      "choices": [
+        "&",
+        "=>",
+        "::"
+      ],
+      "typedAnswers": [
+        "|",
+        "senkrechter Strich",
+        "vertikaler Strich",
+        "Pipe-Symbol",
+        "Pipe-Zeichen",
+        "pipe symbol"
+      ],
+      "terms": [
+        "term-ng-pipe"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "ng-028",
+      "question": "Was sind Standalone Components?",
+      "answer": "Komponenten, die ohne NgModule auskommen und ihre Abhängigkeiten direkt über imports angeben.",
+      "explanation": "Standalone ist heute der Standard. Eine Komponente trägt ihre Abhängigkeiten selbst, dadurch entfallen die Module und das Projekt wird übersichtlicher.",
+      "choices": [
+        "Komponenten, die keine Eingaben annehmen und deshalb nie von anderen Komponenten verwendet werden.",
+        "Komponenten, die ohne Template auskommen und nur Daten im Hintergrund an den Router liefern.",
+        "Komponenten, die auf einem eigenen Server laufen und von der restlichen Anwendung getrennt sind."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-ng-standalone",
+        "term-ng-module"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "ng-029",
+      "question": "Was ist ein NgModule?",
+      "answer": "Ein Behälter, der Komponenten, Direktiven und Pipes bündelt. Früher war er Pflicht, heute genügen Standalone Components.",
+      "explanation": "In älteren Projekten findet man Module wie AppModule noch häufig. Neue Projekte brauchen sie nicht, sie nutzen stattdessen Standalone Components.",
+      "choices": [
+        "Ein Paket aus dem Netz, das fertige Komponenten liefert und per npm installiert wird.",
+        "Eine Klasse, die Daten verwaltet und mit Dependency Injection bereitgestellt wird.",
+        "Eine Datei, die die Adressen der Anwendung festlegt und im Router eingetragen wird."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-ng-module",
+        "term-ng-standalone"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "ng-030",
+      "question": "Was ist ein Decorator in Angular?",
+      "answer": "Eine Anmerkung mit @, die Angular Metadaten mitgibt, zum Beispiel @Component oder @Injectable.",
+      "explanation": "Der Decorator sagt Angular, was die Klasse ist und wie sie verwendet wird. Bei @Component stehen dort Selektor, Template und imports.",
+      "choices": [
+        "Eine Funktion, die den Wert im Template umwandelt, bevor er auf dem Bildschirm erscheint.",
+        "Eine Direktive, die Styles an ein Element hängt und das Aussehen im Browser verändert.",
+        "Ein Befehl der CLI, der neue Dateien erzeugt und sie im Projekt eintragen lässt."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-ng-decorator"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "ng-031",
+      "question": "Was ist der Unterschied zwischen constructor und ngOnInit?",
+      "answer": "Der Konstruktor erzeugt die Instanz und nimmt Abhängigkeiten entgegen. ngOnInit läuft danach, wenn die Eingaben gesetzt sind.",
+      "explanation": "Im Konstruktor sind @Input-Werte noch nicht verfügbar. Deshalb gehört Logik, die sie braucht, in ngOnInit. Der Konstruktor sollte möglichst schlank bleiben.",
+      "choices": [
+        "Der Konstruktor läuft erst nach dem Entfernen der Komponente, ngOnInit direkt beim Start.",
+        "Der Konstruktor ist Pflicht für jede Komponente, ngOnInit nur für Komponenten mit Formular.",
+        "Der Konstruktor gilt nur für Services, ngOnInit nur für Komponenten, beide haben sonst dieselbe Aufgabe."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-ng-lifecycle-hook",
+        "term-ng-dependency-injection"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "ng-032",
+      "question": "Wie lässt sich ein Service außer über den Konstruktor noch anfordern?",
+      "answer": "Mit der Funktion inject(), zum Beispiel private readonly http = inject(HttpClient).",
+      "explanation": "inject() funktioniert in einem Injection Context, zum Beispiel im Konstruktor, in Feldinitialisierern und in Guards oder Interceptors. Neuere Projekte bevorzugen es, weil der Code kürzer ist und sich Basisklassen einfacher ableiten lassen.",
+      "choices": [
+        "Mit der Funktion require(), zum Beispiel private http = require(HttpClient).",
+        "Mit dem Decorator @Service, zum Beispiel @Service() private http: HttpClient.",
+        "Mit dem Decorator @Inject, zum Beispiel @Inject() private http = HttpClient."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-ng-dependency-injection",
+        "term-ng-service",
+        "term-ng-inject"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "ng-033",
+      "question": "Mit welcher Einstellung stellt man einen Service als einzige Instanz für die ganze Anwendung bereit?",
+      "answer": "providedIn: 'root'",
+      "explanation": "Die Einstellung steht im @Injectable-Decorator. Der Service existiert dann nur einmal (Singleton) und wird nur in das Bundle aufgenommen, wenn ihn jemand verwendet. Das nennt man Tree-Shaking.",
+      "choices": [
+        "providedIn: 'app'",
+        "singleton: true",
+        "scope: 'global'"
+      ],
+      "typedAnswers": [
+        "providedIn: 'root'",
+        "providedIn:'root'",
+        "providedIn: \"root\"",
+        "providedIn root",
+        "root",
+        "@Injectable({ providedIn: 'root' })"
+      ],
+      "terms": [
+        "term-ng-service",
+        "term-ng-dependency-injection",
+        "term-ng-singleton",
+        "term-ng-tree-shaking"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "ng-034",
+      "question": "Wofür verwendet man den HttpClient?",
+      "answer": "Für HTTP-Anfragen an einen Server. Er liefert die Antworten als Observable.",
+      "explanation": "Seit Angular 21 lässt er sich ohne weitere Einrichtung in einem Service anfordern, provideHttpClient() braucht man nur noch für Optionen wie Interceptors. Die Anfrage startet erst, wenn jemand das Observable abonniert.",
+      "choices": [
+        "Für das Speichern von Daten im Browser. Er liefert die Daten sofort als Liste zurück.",
+        "Für das Wechseln von Ansichten. Er liefert die passende Komponente an den Router.",
+        "Für die Prüfung von Formularen. Er liefert eine Liste mit allen Fehlermeldungen."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-ng-httpclient",
+        "term-ng-observable"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "ng-035",
+      "question": "Was sind Observables, und wofür verwendet man sie?",
+      "answer": "Datenströme über die Zeit aus RxJS, zum Beispiel für HTTP-Antworten und Ereignisse.",
+      "explanation": "Ein Observable tut nichts, bis man es mit subscribe() abonniert. Ein Promise liefert genau einen Wert, ein Observable beliebig viele und lässt sich abbrechen.",
+      "choices": [
+        "Einzelne Werte, die als Promise geliefert werden und sich mit async und await abfragen lassen.",
+        "Felder in Formularen, die Eingaben prüfen und bei Fehlern eine Meldung im Template anzeigen.",
+        "Klassen für Routen, die Adressen zuordnen und beim Wechsel der Ansicht automatisch laufen."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-ng-observable",
+        "term-ng-rxjs"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "ng-036",
+      "question": "Wofür ist die async-Pipe gut?",
+      "answer": "Sie abonniert ein Observable im Template, gibt den aktuellen Wert aus und beendet das Abonnement automatisch.",
+      "explanation": "Damit vermeidet man subscribe() in der Klasse und vergessene Abmeldungen (Memory Leaks). Man schreibt zum Beispiel {{ user$ | async }}.",
+      "choices": [
+        "Sie macht eine synchrone Methode asynchron und führt sie in einem eigenen Thread aus.",
+        "Sie wartet im Router, bis eine Komponente geladen ist, und zeigt sie dann im Outlet an.",
+        "Sie sendet Daten aus dem Template an den Server und zeigt die Antwort im Formular an."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-ng-async-pipe",
+        "term-ng-observable"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "ng-037",
+      "question": "Was ist der Unterschied zwischen Template-driven und Reactive Forms?",
+      "answer": "Bei Template-driven Forms steht die Logik im Template (ngModel), bei Reactive Forms in der Klasse (FormGroup, FormControl).",
+      "explanation": "Reactive Forms sind expliziter und lassen sich besser testen und erweitern, deshalb sind sie für größere Formulare üblich. Template-driven Forms sind für einfache Fälle schneller gebaut.",
+      "choices": [
+        "Template-driven Forms laufen auf dem Server, Reactive Forms im Browser, beide senden denselben Code.",
+        "Template-driven Forms prüfen nur Texte, Reactive Forms prüfen auch Zahlen, Datum und Auswahlfelder.",
+        "Template-driven Forms nutzen FormGroup in der Klasse, Reactive Forms nutzen ngModel im Template."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-ng-template-driven-forms",
+        "term-ng-reactive-forms"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "ng-038",
+      "question": "Was ist ein Signal?",
+      "answer": "Ein Behälter für einen Wert, der abhängige Stellen automatisch benachrichtigt, wenn er sich ändert.",
+      "explanation": "Man liest den Wert mit Aufruf, zum Beispiel count(), und schreibt mit set() oder update(). Angular weiß, welche Komponenten ein Signal lesen, und prüft nur diese erneut.",
+      "choices": [
+        "Ein Ereignis, das der Browser sendet, wenn eine Komponente entfernt wird und aufgeräumt werden muss.",
+        "Eine Nachricht an den Server, die meldet, dass eine Anfrage abgeschlossen ist und Daten vorliegen.",
+        "Eine Pipe im Template, die Werte umwandelt und bei jeder Änderung neu ausgeführt werden muss."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-ng-signal"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "ng-039",
+      "question": "Was macht computed()?",
+      "answer": "Es bildet aus Signals einen abgeleiteten, schreibgeschützten Wert, der erst beim nächsten Lesen neu berechnet wird.",
+      "explanation": "Das Ergebnis wird zwischengespeichert und nur neu berechnet, wenn sich ein verwendetes Signal ändert. Beispiel: const total = computed(() => price() * count()).",
+      "choices": [
+        "Es führt bei jeder Änderung eines Signals eine Methode aus und gibt das Ergebnis im Log aus.",
+        "Es legt ein neues Signal an, das sich von Hand mit set() ändern lässt und nie neu berechnet wird.",
+        "Es wandelt ein Observable in ein Signal um und gibt bei jedem Wert eine Meldung aus."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-ng-computed",
+        "term-ng-signal"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "ng-040",
+      "question": "Was ist Change Detection?",
+      "answer": "Der Mechanismus, mit dem Angular erkennt, ob sich Daten geändert haben, und die Anzeige im DOM aktualisiert.",
+      "explanation": "Früher prüfte Angular nach jedem Ereignis den ganzen Komponentenbaum (Strategie Eager, früher Default). Seit Angular 22 ist OnPush der Standard: Eine Komponente wird nur geprüft, wenn sich ein Input ändert, ein Ereignis darin auftritt oder ein Signal oder eine async-Pipe im Template einen neuen Wert liefert.",
+      "choices": [
+        "Der Mechanismus, mit dem Angular neue Versionen der Anwendung erkennt und auf dem Server ersetzt.",
+        "Der Mechanismus, mit dem der Router Änderungen in der Adresse erkennt und die Ansicht wechselt.",
+        "Der Mechanismus, mit dem die CLI Änderungen in Dateien erkennt und das Projekt neu baut."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-ng-change-detection"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "ng-041",
+      "question": "Was bedeutet Lazy Loading beim Angular-Router?",
+      "answer": "Eine Route wird erst geladen, wenn man sie zum ersten Mal aufruft, nicht schon beim Start.",
+      "explanation": "Dadurch ist der erste Ladevorgang kleiner und schneller. Im Router geschieht das mit loadComponent oder loadChildren.",
+      "choices": [
+        "Alle Routen werden beim Start in ein Bundle gepackt und sofort geladen.",
+        "Eine Route wird beim Start geladen, ihre Daten holt die Anwendung erst beim ersten Aufruf.",
+        "Der Router lädt Routen erst, nachdem der Nutzer sich angemeldet hat, und speichert sie dauerhaft."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-ng-lazy-loading",
+        "term-ng-router",
+        "term-ng-bundle"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "ng-042",
+      "question": "Wie liest man Parameter aus der Adresse, zum Beispiel die Id in /users/42?",
+      "answer": "Über den Service ActivatedRoute oder, in neueren Projekten, direkt als Input der Komponente.",
+      "explanation": "Die Route wird mit einem Platzhalter angelegt, zum Beispiel path: 'users/:id'. Mit withComponentInputBinding() reicht der Router den Wert als @Input weiter.",
+      "choices": [
+        "Über den Service HttpClient, der die Adresse beim Seitenwechsel zum Server schickt.",
+        "Über den Decorator @Route, der den Wert beim Start der Komponente aus dem Template liest.",
+        "Über die Funktion location(), die den Wert aus der Adresszeile des Browsers als Text zurückgibt."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-ng-router",
+        "term-ng-activated-route"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "ng-043",
+      "question": "Was ist ein Route Guard?",
+      "answer": "Eine Funktion, die entscheidet, ob eine Route betreten werden darf, zum Beispiel nur für angemeldete Nutzer.",
+      "explanation": "Ein Guard gibt true oder false zurück oder leitet auf eine andere Route um. Es gibt zum Beispiel CanActivate, das vor dem Betreten läuft. Guards sind nur Komfort für die Oberfläche. Die echte Absicherung gehört ins Backend, weil Nutzer den Code im Browser verändern können.",
+      "choices": [
+        "Eine Funktion, die beim Seitenwechsel Daten vom Server lädt und sie im Template speichert.",
+        "Eine Pipe, die Adressen in lesbare Namen umwandelt und sie in der Anzeige ausgibt.",
+        "Eine Direktive, die Links im Template markiert und sie bei der aktuellen Route hervorhebt."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-ng-guard",
+        "term-ng-router"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "ng-044",
+      "question": "Wozu dient track in einem @for-Block?",
+      "answer": "Es identifiziert jeden Eintrag eindeutig, damit Angular bei Änderungen nur die betroffenen Elemente im DOM anpasst.",
+      "explanation": "Mit einem schlechten Schlüssel wie dem Index müsste Angular bei Änderungen viele Elemente neu aufbauen. Man schreibt zum Beispiel @for (user of users; track user.id). In @for ist track Pflicht, bei Listen, die sich nie ändern, genügt track $index.",
+      "choices": [
+        "Es zählt die Durchläufe der Schleife und gibt sie als Nummer im Template aus.",
+        "Es sortiert die Liste nach einer Eigenschaft und zeigt die Einträge in dieser Reihenfolge an.",
+        "Es verfolgt, welcher Eintrag angeklickt wurde, und merkt sich ihn für das nächste Laden."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-ng-control-flow"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "ng-045",
+      "question": "Was ist Content Projection mit ng-content?",
+      "answer": "Eine Komponente zeigt Inhalte an, die von außen zwischen ihren Tags übergeben werden, an der Stelle von <ng-content>.",
+      "explanation": "So lassen sich allgemeine Bausteine wie eine Karte oder ein Dialog bauen, deren Inhalt der Verwender bestimmt. Mit select lassen sich mehrere Stellen unterscheiden.",
+      "choices": [
+        "Eine Komponente lädt ihren Inhalt vom Server nach und zeigt ihn nach der Antwort in der Seite an.",
+        "Eine Komponente gibt ihre Daten an andere Komponenten weiter und verwendet dafür einen Service.",
+        "Eine Komponente wechselt ihre Anzeige je nach Adresse und lädt dazu eine neue Route in den Outlet."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-ng-content-projection",
+        "term-ng-component"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "ng-046",
+      "question": "Warum muss man Abonnements von Observables beenden, und wie geht das?",
+      "answer": "Sonst läuft das Abonnement weiter, auch wenn die Komponente entfernt wurde. Man beendet es mit unsubscribe(), takeUntilDestroyed() oder der async-Pipe.",
+      "explanation": "Bleibt ein Abonnement offen, hält es Speicher und Arbeit am Laufen (Memory Leak). HTTP-Anfragen enden von selbst, Dauerströme wie Ereignisse oder Timer nicht. takeUntilDestroyed() beendet das Abonnement, sobald die Komponente entfernt wird.",
+      "choices": [
+        "Abonnements enden automatisch, sobald die Komponente entfernt wird, nur bei HTTP-Anfragen muss man eingreifen.",
+        "Ein offenes Abonnement blockiert den Router, deshalb muss man es vor jedem Seitenwechsel schließen.",
+        "Ein offenes Abonnement belastet den Server mit Anfragen, deshalb beendet man es nach jeder Antwort."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-ng-observable",
+        "term-ng-async-pipe",
+        "term-ng-rxjs"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "ng-047",
+      "question": "Wofür verwendet man ngOnChanges und ngOnDestroy?",
+      "answer": "ngOnChanges läuft, wenn sich ein Input ändert. ngOnDestroy läuft vor dem Entfernen der Komponente, zum Aufräumen.",
+      "explanation": "In ngOnDestroy beendet man zum Beispiel Abonnements und Timer. In ngOnChanges bekommt man die alten und neuen Werte der geänderten Inputs. Bei Signal-Inputs (input()) läuft ngOnChanges nicht, dort nutzt man computed() oder effect(). Alternativ räumt man mit inject(DestroyRef).onDestroy(...) auf.",
+      "choices": [
+        "ngOnChanges läuft vor dem Entfernen der Komponente, ngOnDestroy bei geänderten Inputs.",
+        "ngOnChanges läuft nach dem Rendern des Templates, ngOnDestroy beim Neuladen der Seite.",
+        "ngOnChanges läuft bei jeder Änderung im Template, ngOnDestroy beim Neuladen der Seite."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-ng-lifecycle-hook",
+        "term-ng-input-output"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "ng-048",
+      "question": "Was machen @switch und @empty im Template?",
+      "answer": "@switch wählt anhand eines Werts einen Block (@case, @default). @empty wird in einem @for angezeigt, wenn die Liste leer ist.",
+      "explanation": "@switch ersetzt *ngSwitch, @empty ersetzt die zweite *ngIf-Abfrage für leere Listen. Anders als in JavaScript gibt es bei @switch kein Durchfallen von einem Fall in den nächsten.",
+      "choices": [
+        "@switch wiederholt einen Block mehrfach, @empty zeigt einen Block, wenn eine Bedingung falsch ist.",
+        "@switch schaltet zwischen Routen um, @empty leert eine Liste im Template.",
+        "@switch ersetzt ein Element im DOM durch ein anderes, @empty ersetzt @else bei @if."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-ng-control-flow"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "ng-049",
+      "question": "Wozu dient <ng-container>, und worin unterscheidet es sich von <ng-template>?",
+      "answer": "<ng-container> gruppiert Elemente ohne eigenes DOM-Element, <ng-template> beschreibt einen Block, der erst beim Einsetzen erscheint.",
+      "explanation": "Einen Template-Block setzt man zum Beispiel mit ngTemplateOutlet oder @else bei @if ein. Mit @if und @for ist ng-container seltener nötig, bleibt aber nützlich für ngTemplateOutlet und für Gruppen ohne Wrapper-Element.",
+      "choices": [
+        "<ng-container> rendert ein <div> als unsichtbaren Wrapper, <ng-template> wird immer sofort gerendert.",
+        "<ng-container> gibt Werte aus der Klasse an alle Kinder weiter, <ng-template> bindet Styles an die Kindelemente.",
+        "<ng-container> wiederholt Elemente für jeden Listeneintrag, <ng-template> blendet sie bei falscher Bedingung aus."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-ng-template",
+        "term-ng-directive"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "ng-050",
+      "question": "Was ist der Unterschied zwischen Route-Parametern und Query-Parametern?",
+      "answer": "Route-Parameter sind Teil des Pfads (/users/42) und meist Pflicht. Query-Parameter hängen hinten an (?sort=name) und sind optional.",
+      "explanation": "Route-Parameter legt man in der Route fest, zum Beispiel path: 'users/:id'. Query-Parameter eignen sich für Filter und Sortierung, weil sie optional sind und die Route selbst nicht verändern. Auslesen kann man beide über ActivatedRoute oder, mit withComponentInputBinding(), direkt als input().",
+      "choices": [
+        "Route-Parameter hängen hinten an der Adresse, Query-Parameter sind Teil des Pfads und meist Pflicht.",
+        "Route-Parameter gehen an den Server, Query-Parameter bleiben im Browser und gehen nicht verloren.",
+        "Route-Parameter gelten nur für Komponenten, Query-Parameter gelten nur für Services und Guards."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-ng-router",
+        "term-ng-activated-route"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "ng-051",
+      "question": "Wie prüft man Eingaben in Reactive Forms?",
+      "answer": "Mit Validatoren wie Validators.required oder Validators.minLength, die man einem FormControl oder einer FormGroup übergibt.",
+      "explanation": "Das Formular kennt danach seinen Zustand, etwa valid oder invalid, und die einzelnen Fehler in errors. Im Template zeigt man damit Fehlermeldungen an. Eigene Validatoren sind möglich.",
+      "choices": [
+        "Mit Pipes im Template, die die Eingabe umwandeln und bei falschem Format einen Fehler werfen.",
+        "Mit Guards im Router, die das Formular vor dem Absenden freigeben oder sperren.",
+        "Mit Interceptors beim HttpClient, die Eingaben vor dem Senden an den Server prüfen."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-ng-reactive-forms"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "ng-052",
+      "question": "Wie behandelt man Fehler in einem Observable-Datenstrom?",
+      "answer": "Mit catchError in pipe(), das ein Ersatz-Observable zurückgibt, oder mit dem Fehler-Callback in subscribe.",
+      "explanation": "Ohne Behandlung bricht der Datenstrom bei einem Fehler ab. catchError muss ein Observable zurückgeben, zum Beispiel of([]), nicht den Wert selbst. Bei HTTP-Anfragen kommen Fehler zum Beispiel bei Statuscode 404 oder 500. try und catch um den subscribe-Aufruf fängt sie nicht ab, weil der Fehler später auftritt. Der Operator retry wiederholt die Anfrage.",
+      "choices": [
+        "Mit try und catch um den subscribe-Aufruf, der alle Fehler des Datenstroms abfängt.",
+        "Mit dem Operator filter, der fehlerhafte Antworten verwirft und den Datenstrom weiterlaufen lässt.",
+        "Mit dem Operator tap, der den Fehler abfängt und den Datenstrom ohne Fehler weiterlaufen lässt."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-ng-rxjs",
+        "term-ng-observable",
+        "term-ng-httpclient"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "ng-053",
+      "question": "Was bewirkt die Strategie OnPush bei der Change Detection?",
+      "answer": "Die Komponente wird nur geprüft, wenn sich ein Input, ein Ereignis oder ein Signal ändert.",
+      "explanation": "Auch eine async-Pipe im Template löst die Prüfung aus. Das spart Prüfungen und macht große Anwendungen schneller. Seit Angular 22 ist es der Standard, die alte Strategie heißt Eager. Voraussetzung sind unveränderliche Daten: Wer ein Objekt nur innen ändert, löst keine Prüfung aus.",
+      "choices": [
+        "Die Komponente wird nur geprüft, wenn der Nutzer die Seite neu lädt oder die Route wechselt.",
+        "Die Komponente wird nach jedem Ereignis im ganzen Baum geprüft, auch wenn sie nicht betroffen ist.",
+        "Die Komponente wird nur geprüft, wenn ein Observable abgeschlossen ist, ein Signal zählt dabei nicht."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-ng-on-push",
+        "term-ng-change-detection"
+      ],
+      "section": "level3"
+    },
+    {
+      "id": "ng-054",
+      "question": "Welche Rolle spielt Zone.js, und was bedeutet zoneless?",
+      "answer": "Zone.js meldet Angular fertige asynchrone Aufgaben und startet die Change Detection. Zoneless nutzt dafür Signals und Ereignisse.",
+      "explanation": "Neue Projekte ab Angular 21 laufen standardmäßig ohne Zone.js. Das spart Größe und macht das Verhalten nachvollziehbarer. Ältere Projekte nutzen Zone.js weiter.",
+      "choices": [
+        "Zone.js teilt die Anwendung in getrennte Regionen auf, zoneless lädt alles in einer einzigen Datei.",
+        "Zone.js sorgt für Zeitzonen bei Datumsangaben, zoneless rechnet immer in der Zeit des Servers.",
+        "Zone.js prüft die Typen im Browser, zoneless prüft sie schon beim Bauen im Compiler."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-ng-zone",
+        "term-ng-change-detection",
+        "term-ng-signal"
+      ],
+      "section": "level3"
+    },
+    {
+      "id": "ng-055",
+      "question": "Was ist ein BehaviorSubject, und was unterscheidet es von einem normalen Observable?",
+      "answer": "Ein Subject, das den letzten Wert speichert und neuen Abonnenten sofort liefert. Man kann es von außen mit next() füttern.",
+      "explanation": "Ein normales Observable liefert nur Werte, die nach dem Abonnieren eintreffen. Das BehaviorSubject braucht einen Startwert und eignet sich für einfachen gemeinsamen Zustand in Services, wird dafür heute aber oft durch Signals ersetzt.",
+      "choices": [
+        "Ein Observable, das nur einmal einen Wert liefert und danach sofort beendet wird.",
+        "Ein Observable, das alle bisherigen Werte der Reihe nach wiedergibt und danach neu startet.",
+        "Ein Observable, das nur in Komponenten läuft und über den Router von anderen gelesen wird."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-ng-subject",
+        "term-ng-observable",
+        "term-ng-rxjs"
+      ],
+      "section": "level3"
+    },
+    {
+      "id": "ng-056",
+      "question": "Was macht der RxJS-Operator switchMap?",
+      "answer": "Er wechselt bei jedem neuen Wert auf ein neues inneres Observable und bricht das vorherige ab.",
+      "explanation": "Typisch ist eine Suche während der Eingabe: Eine neue Anfrage ersetzt die alte, damit keine veraltete Antwort ankommt. mergeMap dagegen lässt alle Anfragen parallel laufen. Beim Speichern, zum Beispiel per POST, ist switchMap riskant, weil es die laufende Anfrage abbricht. Dafür eignen sich concatMap oder exhaustMap.",
+      "choices": [
+        "Er wartet auf das vorherige innere Observable und führt das nächste erst danach aus.",
+        "Er lässt alle inneren Observables parallel laufen und gibt jedes Ergebnis einzeln weiter.",
+        "Er schaltet zwischen zwei Observables um und gibt das Ergebnis des schnelleren zurück."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-ng-rxjs",
+        "term-ng-observable"
+      ],
+      "section": "level3"
+    },
+    {
+      "id": "ng-057",
+      "question": "Was ist ein HTTP-Interceptor?",
+      "answer": "Eine Funktion, die jede HTTP-Anfrage und -Antwort des HttpClient abfängt, zum Beispiel um einen Token anzuhängen.",
+      "explanation": "Man trägt ihn bei provideHttpClient mit withInterceptors ein. Typische Einsatzfälle sind Anmeldedaten, zentrale Fehlerbehandlung und Ladeanzeigen.",
+      "choices": [
+        "Eine Funktion, die eine Route vor dem Betreten prüft und nicht angemeldete Nutzer umleitet.",
+        "Eine Pipe, die Antworten im Template umwandelt und dabei Werte wie Datum anders darstellt.",
+        "Ein Service, der Daten im Browser zwischenspeichert und sie bei Ausfall des Servers liefert."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-ng-interceptor",
+        "term-ng-httpclient"
+      ],
+      "section": "level3"
+    },
+    {
+      "id": "ng-058",
+      "question": "Wofür verwendet man @defer im Template?",
+      "answer": "Um einen Teil des Templates erst später zu laden, zum Beispiel wenn er sichtbar wird oder der Nutzer klickt.",
+      "explanation": "Der Block lädt die darin verwendeten Komponenten in einem eigenen Bündel nach. Mit @placeholder und @loading zeigt man währenddessen Platzhalter, mit on und when legt man die Auslöser fest.",
+      "choices": [
+        "Um Daten verzögert an den Server zu senden, damit viele Änderungen gesammelt ankommen.",
+        "Um eine Komponente zu verstecken, bis der Nutzer angemeldet ist und die Route betritt.",
+        "Um ein Observable zu verzögern, bis ein weiterer Abonnent hinzukommt und Daten abruft."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-ng-defer",
+        "term-ng-lazy-loading"
+      ],
+      "section": "level3"
+    },
+    {
+      "id": "ng-059",
+      "question": "Wofür ist effect() gedacht?",
+      "answer": "Für Nebenwirkungen, die bei Änderung eines Signals laufen, zum Beispiel Speichern im Browser oder Protokollieren.",
+      "explanation": "Ein Effect läuft, sobald sich ein darin gelesenes Signal ändert. Abgeleitete Werte gehören nicht hinein, dafür gibt es computed(). Wer in einem Effect andere Signals setzt, baut schnell schwer nachvollziehbare Abläufe.",
+      "choices": [
+        "Für abgeleitete Werte, die sich aus anderen Signals berechnen und selbst nie neu laufen.",
+        "Für Animationen im Template, die beim Anzeigen oder Entfernen von Elementen starten.",
+        "Für Formulare, die ihre Eingaben prüfen und bei Fehlern eine Meldung im Template anzeigen."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-ng-effect",
+        "term-ng-signal"
+      ],
+      "section": "level3"
+    },
+    {
+      "id": "ng-060",
+      "question": "Was ist Server-Side Rendering (SSR) in Angular?",
+      "answer": "Der Server erzeugt das HTML vorab, und Angular übernimmt es danach im Browser (Hydration).",
+      "explanation": "SSR verbessert die Ladezeit der ersten Ansicht und hilft Suchmaschinen. Das HTML entsteht entweder bei jeder Anfrage auf einem Server oder vorab beim Bauen (Prerendering). Im Code muss man beachten, dass Browser-Objekte wie window auf dem Server fehlen.",
+      "choices": [
+        "Der Server speichert die Daten der Anwendung und liefert sie als JSON an den Browser.",
+        "Der Server wandelt TypeScript bei jeder Anfrage in JavaScript um und liefert es an den Browser.",
+        "Der Server prüft jede Eingabe eines Formulars und lädt die Seite anschließend neu."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-ng-ssr",
+        "term-ng-spa",
+        "term-ng-hydration"
+      ],
+      "section": "level3"
+    },
+    {
+      "id": "ng-061",
+      "question": "Wie heißt die Funktion aus rxjs-interop, die ein Observable in ein Signal umwandelt?",
+      "answer": "toSignal",
+      "explanation": "toSignal stammt aus @angular/core/rxjs-interop und liefert ein Signal mit dem jeweils letzten Wert, bis zum ersten Wert ist es undefined, außer man setzt initialValue. Das Gegenstück ist toObservable. toSignal beendet das Abonnement selbst, wenn die Komponente entfernt wird.",
+      "choices": [
+        "fromObservable",
+        "asSignal",
+        "toObservable"
+      ],
+      "typedAnswers": [
+        "toSignal",
+        "toSignal()",
+        "toSignal(obs$)",
+        "toSignal(observable)",
+        "toSignal(source$)"
+      ],
+      "terms": [
+        "term-ng-signal",
+        "term-ng-observable"
+      ],
+      "section": "level3"
+    }
+  ],
+  "terms": [
+    {
+      "id": "term-ng-angular",
+      "term": "Angular",
+      "definition": "Framework von Google für Webanwendungen, geschrieben in TypeScript.",
+      "section": "basics"
+    },
+    {
+      "id": "term-ng-framework",
+      "term": "Framework",
+      "definition": "Gerüst, das die Struktur einer Anwendung vorgibt und viele Funktionen mitbringt. Im Gegensatz zur Bibliothek ruft das Framework den eigenen Code auf.",
+      "section": "basics"
+    },
+    {
+      "id": "term-ng-spa",
+      "term": "Single-Page-Anwendung (SPA)",
+      "definition": "Anwendung, die nur einmal geladen wird und Inhalte danach per JavaScript austauscht, ohne die Seite neu zu laden.",
+      "section": "basics"
+    },
+    {
+      "id": "term-ng-cli",
+      "term": "Angular CLI",
+      "definition": "Kommandozeilenwerkzeug ng zum Anlegen, Bauen und Testen von Projekten und zum Erzeugen von Bausteinen.",
+      "section": "basics"
+    },
+    {
+      "id": "term-ng-component",
+      "term": "Komponente",
+      "definition": "Baustein der Oberfläche aus TypeScript-Klasse, Template und Styles, angelegt mit @Component.",
+      "section": "basics"
+    },
+    {
+      "id": "term-ng-template",
+      "term": "Template",
+      "definition": "HTML einer Komponente, ergänzt um Angular-Syntax wie Bindings und Kontrollfluss.",
+      "section": "basics"
+    },
+    {
+      "id": "term-ng-decorator",
+      "term": "Decorator",
+      "definition": "Anmerkung mit @ vor einer Klasse oder Eigenschaft, die Angular Metadaten mitgibt, zum Beispiel @Component.",
+      "section": "basics"
+    },
+    {
+      "id": "term-ng-service",
+      "term": "Service",
+      "definition": "Klasse für Logik oder Daten, die mehrere Komponenten gemeinsam nutzen. Wird per Dependency Injection bereitgestellt.",
+      "section": "basics"
+    },
+    {
+      "id": "term-ng-router",
+      "term": "Router",
+      "definition": "Teil von Angular, der Adressen Komponenten zuordnet und Ansichten wechselt, ohne die Seite neu zu laden.",
+      "section": "basics"
+    },
+    {
+      "id": "term-ng-interpolation",
+      "term": "Interpolation",
+      "definition": "Ausgabe eines Werts als Text im Template mit doppelten geschweiften Klammern, zum Beispiel {{ name }}.",
+      "section": "level1"
+    },
+    {
+      "id": "term-ng-property-binding",
+      "term": "Property Binding",
+      "definition": "Bindet einen Wert aus der Klasse an eine Eigenschaft eines Elements, geschrieben mit eckigen Klammern, zum Beispiel [disabled].",
+      "section": "level1"
+    },
+    {
+      "id": "term-ng-event-binding",
+      "term": "Event Binding",
+      "definition": "Verbindet ein Ereignis eines Elements mit einer Methode der Klasse, geschrieben mit runden Klammern, zum Beispiel (click).",
+      "section": "level1"
+    },
+    {
+      "id": "term-ng-two-way-binding",
+      "term": "Two-Way-Binding",
+      "definition": "Verbindet Property und Event Binding. Änderungen fließen in beide Richtungen, geschrieben als [(ngModel)].",
+      "section": "level1"
+    },
+    {
+      "id": "term-ng-directive",
+      "term": "Direktive",
+      "definition": "Anweisung im Template, die ein Element verändert. Strukturelle Direktiven ändern das DOM, attributive Aussehen oder Verhalten.",
+      "section": "level1"
+    },
+    {
+      "id": "term-ng-control-flow",
+      "term": "Kontrollfluss (@if, @for)",
+      "definition": "Eingebaute Template-Blöcke wie @if, @else, @for und @switch. Sie ersetzen *ngIf, *ngFor und *ngSwitch.",
+      "section": "level1"
+    },
+    {
+      "id": "term-ng-dependency-injection",
+      "term": "Dependency Injection",
+      "definition": "Angular erzeugt Objekte wie Services und reicht sie an Klassen weiter, die sie brauchen.",
+      "section": "level1"
+    },
+    {
+      "id": "term-ng-lifecycle-hook",
+      "term": "Lifecycle-Hook",
+      "definition": "Methode, die Angular zu einem bestimmten Zeitpunkt im Leben einer Komponente aufruft, zum Beispiel ngOnInit.",
+      "section": "level1"
+    },
+    {
+      "id": "term-ng-input-output",
+      "term": "input() und output()",
+      "definition": "Mit input() reicht eine Elternkomponente Daten an ein Kind, mit output() meldet das Kind Ereignisse zurück. Ältere Schreibweise: @Input und @Output.",
+      "section": "level1"
+    },
+    {
+      "id": "term-ng-pipe",
+      "term": "Pipe",
+      "definition": "Funktion im Template, die einen Wert für die Anzeige umwandelt, geschrieben mit |, zum Beispiel date.",
+      "section": "level1"
+    },
+    {
+      "id": "term-ng-standalone",
+      "term": "Standalone Component",
+      "definition": "Komponente ohne NgModule, die ihre Abhängigkeiten über imports selbst angibt. Heute der Standard.",
+      "section": "level1"
+    },
+    {
+      "id": "term-ng-module",
+      "term": "NgModule",
+      "definition": "Behälter, der Komponenten, Direktiven und Pipes bündelt. Früher Pflicht, in neuen Projekten nicht mehr nötig.",
+      "section": "level1"
+    },
+    {
+      "id": "term-ng-httpclient",
+      "term": "HttpClient",
+      "definition": "Service für HTTP-Anfragen. Liefert Antworten als Observable. Seit Angular 21 ohne provideHttpClient() verfügbar, das nur noch für Optionen wie Interceptors nötig ist.",
+      "section": "level2"
+    },
+    {
+      "id": "term-ng-observable",
+      "term": "Observable",
+      "definition": "Datenstrom über die Zeit aus RxJS. Läuft erst, wenn man ihn mit subscribe() abonniert.",
+      "section": "level2"
+    },
+    {
+      "id": "term-ng-rxjs",
+      "term": "RxJS",
+      "definition": "Bibliothek für reaktive Programmierung mit Observables und Operatoren wie map und switchMap.",
+      "section": "level2"
+    },
+    {
+      "id": "term-ng-async-pipe",
+      "term": "async-Pipe",
+      "definition": "Pipe, die ein Observable im Template abonniert, den Wert ausgibt und das Abonnement automatisch beendet.",
+      "section": "level2"
+    },
+    {
+      "id": "term-ng-template-driven-forms",
+      "term": "Template-driven Forms",
+      "definition": "Formulare, deren Logik im Template liegt, aufgebaut mit ngModel. Passend für einfache Fälle.",
+      "section": "level2"
+    },
+    {
+      "id": "term-ng-reactive-forms",
+      "term": "Reactive Forms",
+      "definition": "Formulare, die in der Klasse mit FormGroup und FormControl aufgebaut werden. Besser testbar und erweiterbar.",
+      "section": "level2"
+    },
+    {
+      "id": "term-ng-signal",
+      "term": "Signal",
+      "definition": "Behälter für einen Wert, der abhängige Stellen bei Änderung automatisch benachrichtigt. Gelesen wird es, indem man es wie eine Funktion aufruft, geschrieben mit set() oder update().",
+      "section": "level2"
+    },
+    {
+      "id": "term-ng-computed",
+      "term": "computed",
+      "definition": "Abgeleiteter, schreibgeschützter Wert aus anderen Signals, der nur bei Änderung neu berechnet wird.",
+      "section": "level2"
+    },
+    {
+      "id": "term-ng-change-detection",
+      "term": "Change Detection",
+      "definition": "Mechanismus, der erkennt, ob sich Daten geändert haben, und die Anzeige im DOM aktualisiert.",
+      "section": "level2"
+    },
+    {
+      "id": "term-ng-lazy-loading",
+      "term": "Lazy Loading",
+      "definition": "Teile der Anwendung werden erst geladen, wenn man sie braucht, zum Beispiel eine Route über loadComponent.",
+      "section": "level2"
+    },
+    {
+      "id": "term-ng-guard",
+      "term": "Route Guard",
+      "definition": "Funktion, die entscheidet, ob eine Route betreten werden darf, zum Beispiel nur für angemeldete Nutzer.",
+      "section": "level2"
+    },
+    {
+      "id": "term-ng-content-projection",
+      "term": "Content Projection",
+      "definition": "Eine Komponente zeigt Inhalte an, die von außen übergeben werden, an der Stelle von <ng-content>.",
+      "section": "level2"
+    },
+    {
+      "id": "term-ng-singleton",
+      "term": "Singleton",
+      "definition": "Klasse oder Service mit genau einer Instanz, die sich die ganze Anwendung teilt.",
+      "section": "level2"
+    },
+    {
+      "id": "term-ng-tree-shaking",
+      "term": "Tree-Shaking",
+      "definition": "Beim Bauen wird ungenutzter Code entfernt, damit das Bundle kleiner wird.",
+      "section": "level2"
+    },
+    {
+      "id": "term-ng-bundle",
+      "term": "Bundle",
+      "definition": "Datei, in der der Build den Code der Anwendung zusammenfasst. Mit Lazy Loading entstehen mehrere Bundles.",
+      "section": "level2"
+    },
+    {
+      "id": "term-ng-activated-route",
+      "term": "ActivatedRoute",
+      "definition": "Service, der Informationen zur aktuellen Route liefert, zum Beispiel Parameter aus der Adresse.",
+      "section": "level2"
+    },
+    {
+      "id": "term-ng-inject",
+      "term": "inject()",
+      "definition": "Funktion, mit der man einen Service anfordert, zum Beispiel in Feldern, Guards und Interceptors.",
+      "section": "level2"
+    },
+    {
+      "id": "term-ng-hydration",
+      "term": "Hydration",
+      "definition": "Angular übernimmt das vom Server erzeugte HTML im Browser und macht es interaktiv, statt es neu aufzubauen.",
+      "section": "level3"
+    },
+    {
+      "id": "term-ng-on-push",
+      "term": "OnPush",
+      "definition": "Strategie der Change Detection, bei der eine Komponente nur bei Änderung eines Inputs, eines Ereignisses oder eines Signals geprüft wird. Seit Angular 22 der Standard, die alte Strategie heißt Eager.",
+      "section": "level3"
+    },
+    {
+      "id": "term-ng-zone",
+      "term": "Zone.js",
+      "definition": "Bibliothek, die Angular meldet, wenn asynchrone Aufgaben fertig sind. Neue Projekte ab Angular 21 laufen standardmäßig ohne sie (zoneless).",
+      "section": "level3"
+    },
+    {
+      "id": "term-ng-subject",
+      "term": "Subject und BehaviorSubject",
+      "definition": "Observable, in das man von außen mit next() Werte einspeisen kann. Das BehaviorSubject speichert den letzten Wert und liefert ihn neuen Abonnenten.",
+      "section": "level3"
+    },
+    {
+      "id": "term-ng-interceptor",
+      "term": "HTTP-Interceptor",
+      "definition": "Funktion, die jede Anfrage und Antwort des HttpClient abfängt, zum Beispiel um einen Token anzuhängen.",
+      "section": "level3"
+    },
+    {
+      "id": "term-ng-defer",
+      "term": "@defer",
+      "definition": "Template-Block, der einen Teil erst später lädt, zum Beispiel wenn er sichtbar wird oder der Nutzer klickt.",
+      "section": "level3"
+    },
+    {
+      "id": "term-ng-effect",
+      "term": "effect",
+      "definition": "Funktion für Nebenwirkungen, die bei Änderung eines gelesenen Signals läuft, zum Beispiel Speichern oder Protokollieren.",
+      "section": "level3"
+    },
+    {
+      "id": "term-ng-ssr",
+      "term": "Server-Side Rendering (SSR)",
+      "definition": "Der Server erzeugt das HTML vorab, der Browser zeigt es sofort an, danach übernimmt Angular per Hydration.",
+      "section": "level3"
+    }
+  ]
+}

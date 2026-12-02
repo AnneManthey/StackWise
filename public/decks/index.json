@@ -24,6 +24,12 @@
       "title": "TypeScript",
       "description": "Typen, Interfaces, Union-Types, Generics und Type Guards: was TypeScript zu JavaScript ergänzt.",
       "file": "typescript.json"
+    },
+    {
+      "id": "angular",
+      "title": "Angular",
+      "description": "Komponenten, Bindings, Services, Routing, Formulare, Observables und Signals: die Grundlagen von Angular.",
+      "file": "angular.json"
     }
   ]
 }
