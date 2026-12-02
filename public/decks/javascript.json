@@ -1,0 +1,875 @@
+{
+  "version": 2,
+  "id": "javascript",
+  "title": "JavaScript",
+  "description": "Grundlagen der Sprache: Datentypen, Scope, Events, Array-Methoden, Promises und async/await.",
+  "language": "de",
+  "reviewedAt": "2026-12-02",
+  "cards": [
+    {
+      "id": "js-001",
+      "question": "Wofür wird JavaScript hauptsächlich verwendet?",
+      "answer": "Für Interaktivität und Logik auf Webseiten. Mit Node.js auch für Server und Werkzeuge.",
+      "explanation": "Im Browser reagiert JavaScript auf Klicks, prüft Eingaben und ändert Inhalte. Außerhalb des Browsers läuft es zum Beispiel in Node.js und treibt dort Server, Skripte und Build-Werkzeuge an.",
+      "choices": [
+        "Für die Gestaltung von Webseiten mit Farben, Abständen und Layouts, auch mit Animationen.",
+        "Für die Speicherung großer Datenmengen in Tabellen mit festen Spalten und Beziehungen.",
+        "Für die Gliederung einer Seite in Überschriften, Absätze und Listen, auch für Tabellen."
+      ],
+      "typedAnswers": [],
+      "terms": ["term-js-javascript", "term-js-nodejs"],
+      "section": "basics"
+    },
+    {
+      "id": "js-002",
+      "question": "Wo wird JavaScript ausgeführt?",
+      "answer": "In einer JavaScript-Engine, etwa im Browser oder in Node.js.",
+      "explanation": "Jeder Browser bringt eine Engine mit, Chrome zum Beispiel V8. Node.js nutzt dieselbe Engine ohne Browser, deshalb läuft JavaScript auch auf Servern.",
+      "choices": [
+        "In einem Compiler auf dem Server, der den Code vorab in eine Datei übersetzt.",
+        "In einer Datenbank, die den Code beim Speichern der Daten ausführt.",
+        "In einem Plug-in, das man im Browser nachträglich installieren muss."
+      ],
+      "typedAnswers": [],
+      "terms": ["term-js-engine", "term-js-nodejs"],
+      "section": "basics"
+    },
+    {
+      "id": "js-003",
+      "question": "Welche Vorteile hat JavaScript?",
+      "answer": "Es läuft im Browser ohne Installation, und eine Sprache genügt für Frontend und Backend.",
+      "explanation": "Weitere Pluspunkte sind die große Community und die vielen Bibliotheken und Frameworks wie Angular, Vue und React.",
+      "choices": [
+        "Es prüft Typen schon beim Schreiben und findet Fehler vor dem Start.",
+        "Es bringt fertige Fenster und Buttons für jede Plattform mit.",
+        "Es ist besonders schnell, weil der Code direkt als Maschinencode vorliegt."
+      ],
+      "typedAnswers": [],
+      "terms": ["term-js-javascript"],
+      "section": "basics"
+    },
+    {
+      "id": "js-004",
+      "question": "Welche Nachteile und Grenzen hat JavaScript?",
+      "answer": "Typfehler zeigen sich erst zur Laufzeit, und Typumwandlungen führen manchmal zu überraschenden Ergebnissen.",
+      "explanation": "Mit TypeScript lassen sich Typfehler schon beim Schreiben finden. Ein Beispiel für eine Überraschung ist \"5\" + 1, das \"51\" ergibt. Dazu kommen alte Eigenheiten, die die Sprache aus Kompatibilitätsgründen behält.",
+      "choices": [
+        "Es läuft im Browser nicht auf Mobilgeräten, und Server können es nicht ausführen, auch nicht mit Node.js.",
+        "Der Quelltext muss vorab kompiliert werden, und jedes Betriebssystem braucht eine eigene Fassung davon.",
+        "Es kennt keine Funktionen, und jede Variable braucht einen festen Typ, den man vorab angeben muss."
+      ],
+      "typedAnswers": [],
+      "terms": ["term-js-javascript"],
+      "section": "basics"
+    },
+    {
+      "id": "js-005",
+      "question": "Wie ist JavaScript typisiert?",
+      "answer": "Dynamisch: Der Typ hängt am Wert, nicht an der Variable, und kann sich zur Laufzeit ändern.",
+      "explanation": "Eine Variable kann erst eine Zahl und später einen Text enthalten. JavaScript wandelt Typen außerdem in manchen Fällen selbst um, das nennt man Typumwandlung.",
+      "choices": [
+        "Statisch: Jede Variable bekommt beim Anlegen einen festen Typ, der sich nicht ändert.",
+        "Gar nicht: Alle Werte sind intern Zeichenketten, Typen gibt es nicht.",
+        "Stark und statisch: Der Compiler prüft alle Typen und stoppt bei Fehlern."
+      ],
+      "typedAnswers": [],
+      "terms": ["term-js-dynamic-typing"],
+      "section": "basics"
+    },
+    {
+      "id": "js-006",
+      "question": "Was macht die Ereignisschleife (Event Loop) grob?",
+      "answer": "Sie holt wartende Aufgaben nacheinander auf den Aufrufstapel, sobald dieser leer ist.",
+      "explanation": "JavaScript führt Code in einem Thread aus. Timer, Klicks und Serverantworten stellen ihre Aufgaben in eine Warteschlange, die Ereignisschleife arbeitet sie nach und nach ab.",
+      "choices": [
+        "Sie startet jede wartende Aufgabe in einem eigenen Thread und führt alle gleichzeitig aus.",
+        "Sie wiederholt das Skript in einer Endlosschleife und aktualisiert dabei die Seite.",
+        "Sie prüft den Code vor dem Start auf Fehler und bricht bei Fehlern ab."
+      ],
+      "typedAnswers": [],
+      "terms": ["term-js-event-loop", "term-js-call-stack"],
+      "section": "basics"
+    },
+    {
+      "id": "js-007",
+      "question": "Muss man JavaScript vor der Ausführung selbst kompilieren?",
+      "answer": "Nein. Die Engine übersetzt und optimiert den Code selbst zur Laufzeit (JIT).",
+      "explanation": "Für den Entwickler fühlt es sich an wie direktes Ausführen: Man schreibt Code und startet ihn. TypeScript und Bundler brauchen dagegen einen eigenen Build-Schritt.",
+      "choices": [
+        "Ja, man übersetzt ihn vorab mit einem Compiler in eine Programmdatei für das System.",
+        "Ja, der Browser kompiliert den Code einmalig und speichert ihn dauerhaft als Programmdatei.",
+        "Nein, der Browser führt den Quelltext Zeile für Zeile aus, ohne ihn je zu übersetzen."
+      ],
+      "typedAnswers": [],
+      "terms": ["term-js-engine"],
+      "section": "basics"
+    },
+    {
+      "id": "js-008",
+      "question": "Was ist ECMAScript?",
+      "answer": "Der offizielle Standard, der die Sprache festlegt. JavaScript ist eine Umsetzung davon.",
+      "explanation": "Neue Sprachfunktionen kommen jährlich als Ausgaben von ECMAScript heraus, etwa ES2015 mit let, const und Arrow Functions. Die Browser-Hersteller bauen sie in ihre Engines ein.",
+      "choices": [
+        "Eine Bibliothek, die Animationen und Effekte für Webseiten bereitstellt.",
+        "Eine Browser-Engine, die JavaScript schneller als andere Programme ausführt.",
+        "Ein Framework für Server, das JavaScript um Datenbankzugriffe ergänzt."
+      ],
+      "typedAnswers": [],
+      "terms": ["term-js-ecmascript", "term-js-javascript"],
+      "section": "basics"
+    },
+    {
+      "id": "js-009",
+      "question": "Was ist der Unterschied zwischen JavaScript und Java?",
+      "answer": "Es sind zwei getrennte Sprachen. Java ist statisch typisiert, JavaScript dynamisch.",
+      "explanation": "Der ähnliche Name ist ein Marketing-Überbleibsel aus den 1990ern. Syntax, Typsystem und Einsatzgebiete unterscheiden sich deutlich.",
+      "choices": [
+        "JavaScript ist eine abgespeckte Version von Java für den Browser.",
+        "Java ist die Skriptsprache des Browsers, JavaScript läuft auf dem Server.",
+        "Beide sind dieselbe Sprache, JavaScript ist der ältere Name von Java."
+      ],
+      "typedAnswers": [],
+      "terms": ["term-js-javascript"],
+      "section": "basics"
+    },
+    {
+      "id": "js-010",
+      "question": "Mit welchem HTML-Element bindet man JavaScript in eine Seite ein?",
+      "answer": "<script>",
+      "explanation": "Der Code steht entweder direkt im Element oder in einer externen Datei, die man über das Attribut src einbindet. Mit defer wird die Datei erst nach dem Aufbau der Seite ausgeführt.",
+      "choices": ["<js>", "<javascript>", "<code>"],
+      "typedAnswers": [
+        "<script>",
+        "script",
+        "<script></script>",
+        "script-Element",
+        "script element",
+        "<script>-Element",
+        "<script>-Tag",
+        "script-Tag",
+        "script tag",
+        "<script src>",
+        "<script src=\"...\">"
+      ],
+      "terms": ["term-js-javascript"],
+      "section": "basics"
+    },
+    {
+      "id": "js-011",
+      "question": "Was ist das DOM?",
+      "answer": "Die Baumdarstellung der HTML-Seite im Browser, über die JavaScript Elemente lesen und ändern kann.",
+      "explanation": "DOM steht für Document Object Model. Mit Methoden wie querySelector findet man Elemente und kann Text, Attribute und Stile ändern oder Elemente hinzufügen.",
+      "choices": [
+        "Eine Datenbank im Browser, in der JavaScript Variablen und Einstellungen dauerhaft speichert.",
+        "Eine Bibliothek, die Anfragen an den Server schickt und dessen Antworten für die Seite aufbereitet.",
+        "Eine Datei, in der der Server das HTML und das Stylesheet gemeinsam an den Browser ausliefert."
+      ],
+      "typedAnswers": [],
+      "terms": ["term-js-dom"],
+      "section": "level1"
+    },
+    {
+      "id": "js-012",
+      "question": "Mit welchem Schlüsselwort deklariert man eine Variable, der sich nach der Zuweisung kein neuer Wert zuweisen lässt?",
+      "answer": "const",
+      "explanation": "Bei const ist die Variable fest an ihren Wert gebunden. Ein Objekt oder Array dahinter lässt sich aber weiterhin verändern, nur die Variable selbst nicht neu zuweisen.",
+      "choices": ["let", "var", "constant"],
+      "typedAnswers": ["const"],
+      "terms": ["term-js-scope"],
+      "section": "level1"
+    },
+    {
+      "id": "js-013",
+      "question": "Was ist der Unterschied zwischen == und ===?",
+      "answer": "== wandelt die Typen vor dem Vergleich um, === vergleicht Wert und Typ ohne Umwandlung.",
+      "explanation": "So ist 5 == \"5\" wahr, 5 === \"5\" dagegen falsch. Die Regeln der Umwandlung bei == sind unübersichtlich, deshalb nimmt man meist ===.",
+      "choices": [
+        "=== wandelt die Typen vor dem Vergleich um, == vergleicht Wert und Typ ohne Umwandlung.",
+        "== ist für den Vergleich von Zahlen gedacht, === für den Vergleich von Zeichenketten.",
+        "== vergleicht die Referenzen von Objekten, === vergleicht deren Inhalt Feld für Feld."
+      ],
+      "typedAnswers": [],
+      "terms": ["term-js-type-coercion"],
+      "section": "level1"
+    },
+    {
+      "id": "js-014",
+      "question": "Mit welchem Operator vergleicht man zwei Werte auf strenge Gleichheit, also auf Wert und Typ?",
+      "answer": "===",
+      "explanation": "Das Gegenstück für die Ungleichheit ist !==. Beide wandeln die Typen nicht um.",
+      "choices": ["==", "=", "!=="],
+      "typedAnswers": [
+        "===",
+        "a === b",
+        "strikte Gleichheit",
+        "strict equality",
+        "drei Gleichheitszeichen",
+        "===-Operator"
+      ],
+      "terms": ["term-js-type-coercion"],
+      "section": "level1"
+    },
+    {
+      "id": "js-015",
+      "question": "Was ist der Unterschied zwischen let, const und var?",
+      "answer": "var gilt in der ganzen Funktion, let und const gelten im Block. const erlaubt keine Neuzuweisung.",
+      "explanation": "let und const sind seit ES2015 der Standard. var hat Eigenheiten wie das Hoisting und ist deshalb fehleranfälliger. Als Faustregel nimmt man const und greift nur bei Bedarf zu let.",
+      "choices": [
+        "let gilt in der ganzen Funktion, var und const gelten im Block. var erlaubt keine Neuzuweisung.",
+        "var ist eine Konstante, let und const lassen sich beliebig neu zuweisen.",
+        "Alle drei verhalten sich gleich, die Schlüsselwörter sind austauschbar."
+      ],
+      "typedAnswers": [],
+      "terms": ["term-js-scope"],
+      "section": "level1"
+    },
+    {
+      "id": "js-016",
+      "question": "Welche primitiven Datentypen gibt es in JavaScript?",
+      "answer": "string, number, boolean, null, undefined, symbol und bigint.",
+      "explanation": "Alles andere ist ein Objekt, auch Arrays und Funktionen. Primitive Werte sind unveränderlich und werden beim Zuweisen kopiert.",
+      "choices": [
+        "string, number, boolean, array, object und function.",
+        "string, int, float, double, boolean und char.",
+        "string, number, boolean, date, map und set."
+      ],
+      "typedAnswers": [],
+      "terms": ["term-js-primitive"],
+      "section": "level1"
+    },
+    {
+      "id": "js-017",
+      "question": "Was ist der Unterschied zwischen null und undefined?",
+      "answer": "undefined bedeutet, dass noch kein Wert zugewiesen wurde. null ist ein bewusst gesetzter leerer Wert.",
+      "explanation": "Eine Variable ohne Zuweisung hat den Wert undefined. null setzt man selbst, um auszudrücken, dass hier absichtlich kein Wert steht.",
+      "choices": [
+        "null bedeutet, dass noch kein Wert zugewiesen wurde. undefined ist ein bewusst gesetzter leerer Wert.",
+        "undefined löst einen Fehler aus, null steht für die Zahl 0.",
+        "Beide sind dasselbe, sie unterscheiden sich in der Schreibweise."
+      ],
+      "typedAnswers": [],
+      "terms": ["term-js-primitive"],
+      "section": "level1"
+    },
+    {
+      "id": "js-018",
+      "question": "Wann nutzt man eine for-Schleife?",
+      "answer": "Wenn die Zahl der Durchläufe feststeht, zum Beispiel beim Durchlaufen eines Arrays.",
+      "explanation": "Die Schleife hat drei Teile: Startwert, Bedingung und Schritt, zum Beispiel for (let i = 0; i < 5; i++). Für Arrays gibt es außerdem for...of.",
+      "choices": [
+        "Wenn ein Wert erst nach einer Serveranfrage vorliegt, etwa nach einem fetch-Aufruf, und gewartet werden soll.",
+        "Wenn eine Bedingung einmal geprüft wird, etwa mit if, und der Code danach ausgeführt werden soll.",
+        "Wenn eine Funktion mehrere Werte gleichzeitig zurückgeben soll, zum Beispiel ein Objekt."
+      ],
+      "typedAnswers": [],
+      "terms": [],
+      "section": "level1"
+    },
+    {
+      "id": "js-019",
+      "question": "Wann nutzt man eine while-Schleife?",
+      "answer": "Wenn der Code laufen soll, solange eine Bedingung gilt, und die Zahl der Durchläufe offen ist.",
+      "explanation": "Ein Beispiel ist das Einlesen von Eingaben, bis der Nutzer abbricht. Man muss darauf achten, dass sich die Bedingung irgendwann ändert, sonst entsteht eine Endlosschleife.",
+      "choices": [
+        "Wenn eine Funktion mehrere Werte als Ergebnis zurückgeben soll, etwa ein Array.",
+        "Wenn der Code beim Start der Seite einmalig und vor allem anderen ausgeführt werden soll.",
+        "Wenn auf ein Ereignis wie einen Klick gewartet werden soll und dann etwas passiert."
+      ],
+      "typedAnswers": [],
+      "terms": [],
+      "section": "level1"
+    },
+    {
+      "id": "js-020",
+      "question": "Was ist der Unterschied zwischen forEach und map?",
+      "answer": "forEach führt für jedes Element etwas aus und gibt nichts zurück. map liefert ein neues Array.",
+      "explanation": "Mit map wandelt man zum Beispiel eine Liste von Zahlen in eine Liste von Quadraten um. forEach nutzt man für Nebeneffekte wie Ausgeben oder Speichern.",
+      "choices": [
+        "forEach liefert ein neues Array, map gibt nichts zurück und ändert das Original.",
+        "forEach läuft rückwärts durch das Array, map läuft vorwärts.",
+        "Beide liefern ein neues Array, map ist die ältere Schreibweise."
+      ],
+      "typedAnswers": [],
+      "terms": [],
+      "section": "level1"
+    },
+    {
+      "id": "js-021",
+      "question": "Was liefert die Array-Methode filter zurück?",
+      "answer": "Ein neues Array mit den Elementen, für die die Funktion true liefert.",
+      "explanation": "Das Original bleibt unverändert. Zum Beispiel liefert [1, 2, 3, 4].filter(n => n > 2) das Array [3, 4].",
+      "choices": [
+        "Das erste Element, für das die Funktion true liefert.",
+        "Das Original-Array ohne die Elemente, für die die Funktion true liefert.",
+        "Einen einzelnen Wert, der alle Elemente zusammenfasst."
+      ],
+      "typedAnswers": [],
+      "terms": [],
+      "section": "level1"
+    },
+    {
+      "id": "js-022",
+      "question": "Welche Methode registriert eine Funktion, die bei einem Ereignis wie einem Klick aufgerufen wird?",
+      "answer": "addEventListener",
+      "explanation": "Aufruf: element.addEventListener(\"click\", handler). Die Funktion heißt Event-Handler oder Listener. Mit removeEventListener entfernt man sie wieder.",
+      "choices": ["onEvent", "registerEvent", "listenTo"],
+      "typedAnswers": [
+        "addEventListener",
+        "addEventListener()",
+        ".addEventListener",
+        "element.addEventListener",
+        "element.addEventListener()",
+        "button.addEventListener",
+        "button.addEventListener()",
+        "document.addEventListener",
+        "window.addEventListener",
+        "el.addEventListener",
+        "el.addEventListener()",
+        "addEventListener(...)"
+      ],
+      "terms": ["term-js-event", "term-js-callback"],
+      "section": "level1"
+    },
+    {
+      "id": "js-023",
+      "question": "Was ist der Unterschied zwischen Deklaration und Initialisierung einer Variable?",
+      "answer": "Deklaration legt die Variable an (let x). Initialisierung weist ihr den ersten Wert zu (x = 5).",
+      "explanation": "Beides geht in einer Zeile: let x = 5. Eine deklarierte, aber nicht initialisierte Variable hat den Wert undefined.",
+      "choices": [
+        "Deklaration weist den ersten Wert zu (x = 5). Initialisierung legt die Variable an (let x).",
+        "Deklaration gilt für Konstanten (const), Initialisierung für veränderbare Variablen (let).",
+        "Deklaration steht im HTML der Seite, Initialisierung im JavaScript des Skripts."
+      ],
+      "typedAnswers": [],
+      "terms": ["term-js-scope"],
+      "section": "level1"
+    },
+    {
+      "id": "js-024",
+      "question": "Was bedeutet Scope?",
+      "answer": "Der Bereich im Code, in dem eine Variable sichtbar ist, etwa global, in einer Funktion oder in einem Block.",
+      "explanation": "Eine Variable, die in einer Funktion deklariert ist, ist außerhalb der Funktion nicht erreichbar. Innere Bereiche sehen die Variablen der äußeren.",
+      "choices": [
+        "Die Zeit, die eine Variable im Arbeitsspeicher bleibt, bevor sie vom Browser gelöscht wird.",
+        "Der Typ einer Variable, der festlegt, welche Werte sie aufnehmen darf und welche nicht.",
+        "Die Reihenfolge, in der die Variablen beim Start der Seite angelegt und gefüllt werden."
+      ],
+      "typedAnswers": [],
+      "terms": ["term-js-scope"],
+      "section": "level1"
+    },
+    {
+      "id": "js-025",
+      "question": "Was ist ein Callback?",
+      "answer": "Eine Funktion, die als Argument übergeben und bei Bedarf von der empfangenden Funktion aufgerufen wird.",
+      "explanation": "Callbacks werden sofort (bei map) oder später (bei Timern und Klicks) aufgerufen. Sie sind die Grundlage für asynchronen Code.",
+      "choices": [
+        "Eine Funktion, die sich nach dem Aufruf selbst wieder aufruft.",
+        "Eine Funktion, die einen Fehler abfängt und das Skript weiterlaufen lässt.",
+        "Eine Funktion, die erst nach dem Laden der Seite im Browser angelegt wird."
+      ],
+      "typedAnswers": [],
+      "terms": ["term-js-callback"],
+      "section": "level1"
+    },
+    {
+      "id": "js-044",
+      "question": "Welche Werte gelten in JavaScript als falsy?",
+      "answer": "false, 0, \"\" (leerer Text), null, undefined, NaN und 0n (BigInt-Null).",
+      "explanation": "Alles andere ist truthy, auch ein leeres Array, ein leeres Objekt und der Text \"0\". Das zählt zum Beispiel in einer if-Bedingung.",
+      "choices": [
+        "false, 0, null, undefined, [] (leeres Array) und {} (leeres Objekt).",
+        "false, 0, \"\", null, undefined und der Text \"false\" als Zeichenkette.",
+        "false, null, undefined und alle Zahlen, die kleiner als 1 sind."
+      ],
+      "typedAnswers": [],
+      "terms": ["term-js-truthy-falsy"],
+      "section": "level1"
+    },
+    {
+      "id": "js-045",
+      "question": "Was passiert beim Zuweisen eines Objekts oder Arrays an eine zweite Variable?",
+      "answer": "Beide Variablen verweisen auf dasselbe Objekt, Änderungen über eine sind über die andere sichtbar.",
+      "explanation": "Primitive Werte werden dagegen kopiert. Eine echte Kopie eines Objekts erzeugt man zum Beispiel mit dem Spread-Operator ({ ...obj }) oder structuredClone.",
+      "choices": [
+        "Das Objekt wird kopiert, beide Variablen haben danach ein eigenes unabhängiges Objekt.",
+        "Die zweite Variable bekommt eine Kopie, die sich beim nächsten Zugriff wieder abgleicht.",
+        "Die Zuweisung löst einen Fehler aus, ein Objekt darf einer einzigen Variable gehören."
+      ],
+      "typedAnswers": [],
+      "terms": ["term-js-reference", "term-js-primitive"],
+      "section": "level1"
+    },
+    {
+      "id": "js-046",
+      "question": "Worin unterscheiden sich for...of und for...in beim Durchlaufen eines Arrays?",
+      "answer": "for...of liefert die Werte, for...in liefert die Indizes als Text.",
+      "explanation": "for...in läuft über die Schlüssel eines Objekts und ist für Arrays nicht gedacht. Für Arrays nimmt man for...of oder eine Array-Methode.",
+      "choices": [
+        "for...in liefert die Werte, for...of liefert die Indizes als Zahlen.",
+        "for...of läuft rückwärts durch das Array, for...in läuft vorwärts.",
+        "Beide liefern die Werte, for...in ist die ältere Schreibweise dafür."
+      ],
+      "typedAnswers": [],
+      "terms": [],
+      "section": "level1"
+    },
+    {
+      "id": "js-026",
+      "question": "Was liefert der Ausdruck typeof null?",
+      "answer": "\"object\"",
+      "explanation": "Das ist ein bekannter Fehler aus der Frühzeit der Sprache, der aus Kompatibilitätsgründen nie behoben wurde. null ist trotzdem ein primitiver Wert.",
+      "choices": ["\"null\"", "\"undefined\"", "\"empty\""],
+      "typedAnswers": [
+        "object",
+        "\"object\"",
+        "Objekt",
+        "ein Objekt",
+        "typeof null === \"object\""
+      ],
+      "terms": ["term-js-primitive"],
+      "section": "level2"
+    },
+    {
+      "id": "js-027",
+      "question": "Mit welchem Ausdruck prüft man, ob die Variable x ein Array ist?",
+      "answer": "Array.isArray(x)",
+      "explanation": "typeof x liefert bei Arrays nur \"object\" und hilft deshalb nicht. Array.isArray ist die verlässliche Prüfung.",
+      "choices": ["x.isArray()", "typeof x === \"array\"", "Array.isType(x)"],
+      "typedAnswers": [
+        "Array.isArray(x)",
+        "x instanceof Array",
+        "Array.isArray",
+        "Array.isArray()",
+        "Array.isArray(x) === true",
+        "Array.isArray(arr)",
+        "Array.isArray(array)",
+        "Array.isArray(variable)"
+      ],
+      "terms": ["term-js-primitive"],
+      "section": "level2"
+    },
+    {
+      "id": "js-028",
+      "question": "Welche Array-Methode verdichtet alle Elemente zu einem einzigen Wert, etwa zu einer Summe?",
+      "answer": "reduce",
+      "explanation": "reduce bekommt eine Funktion und einen Startwert und gibt am Ende einen einzigen Wert zurück, zum Beispiel [1, 2, 3].reduce((summe, n) => summe + n, 0) mit dem Ergebnis 6.",
+      "choices": ["map", "filter", "forEach"],
+      "typedAnswers": [
+        "reduce",
+        ".reduce",
+        "reduce()",
+        ".reduce()",
+        "reduceRight",
+        "Array.prototype.reduce",
+        "array.reduce",
+        "arr.reduce",
+        "arr.reduce()",
+        "array.reduce()",
+        "Array.prototype.reduce()",
+        "reduce-Methode",
+        "reduce method"
+      ],
+      "terms": [],
+      "section": "level2"
+    },
+    {
+      "id": "js-029",
+      "question": "Was ist Hoisting?",
+      "answer": "Deklarationen werden schon vor der Ausführung angelegt, var-Variablen starten mit undefined.",
+      "explanation": "Man kann eine var-Variable deshalb vor ihrer Zeile lesen und bekommt undefined. Funktionsdeklarationen sind schon vor ihrer Zeile aufrufbar. let und const werden ebenfalls angelegt, sind aber bis zur Deklaration nicht benutzbar.",
+      "choices": [
+        "Variablen werden beim Start auf 0 gesetzt, damit sie sofort nutzbar sind.",
+        "Funktionen werden erst beim ersten Aufruf angelegt und danach wieder entfernt.",
+        "Variablen werden am Ende der Funktion gelöscht, damit Speicher frei wird."
+      ],
+      "typedAnswers": [],
+      "terms": ["term-js-hoisting", "term-js-scope"],
+      "section": "level2"
+    },
+    {
+      "id": "js-030",
+      "question": "Welchen Fehlertyp löst es aus, wenn man eine let-Variable liest, bevor sie deklariert wurde?",
+      "answer": "ReferenceError",
+      "explanation": "Zwischen dem Anfang des Blocks und der Deklaration liegt die Temporal Dead Zone, in der let und const nicht benutzbar sind. Bei var gäbe es dagegen keinen Fehler, sondern undefined.",
+      "choices": ["TypeError", "SyntaxError", "RangeError"],
+      "typedAnswers": [
+        "ReferenceError",
+        "Reference Error",
+        "ReferenceError: Cannot access 'x' before initialization"
+      ],
+      "terms": ["term-js-hoisting", "term-js-temporal-dead-zone"],
+      "section": "level2"
+    },
+    {
+      "id": "js-031",
+      "question": "Was ist eine Closure?",
+      "answer": "Eine Funktion, die sich die Variablen ihres äußeren Bereichs merkt, auch wenn dieser längst beendet ist.",
+      "explanation": "Ein Beispiel ist ein Zähler: Eine äußere Funktion legt count an und gibt eine innere Funktion zurück, die count erhöht. Jeder Aufruf der inneren Funktion greift auf dieselbe Variable count zu, deren Wert dabei steigt.",
+      "choices": [
+        "Eine Funktion, die ihre Variablen nach dem Aufruf löscht und beim nächsten Aufruf neu anlegt.",
+        "Eine Funktion, die sich selbst aufruft, bis eine Abbruchbedingung erreicht ist, und dann endet.",
+        "Eine Funktion, die keine Argumente annimmt und keinen Wert zurückgibt, sondern etwas ausgibt."
+      ],
+      "typedAnswers": [],
+      "terms": ["term-js-closure", "term-js-scope"],
+      "section": "level2"
+    },
+    {
+      "id": "js-032",
+      "question": "Was ist Event-Bubbling?",
+      "answer": "Ein Ereignis steigt vom Zielelement durch die Elternelemente nach oben und löst dort ebenfalls Listener aus.",
+      "explanation": "Ein Klick auf einen Button löst also auch Klick-Listener am umgebenden div und am body aus. Die umgekehrte Richtung, von außen nach innen, heißt Capturing. Nicht jedes Ereignis bubbelt, zum Beispiel focus und blur nicht.",
+      "choices": [
+        "Ein Ereignis wandert vom Fenster abwärts zum Zielelement und wird erst dort ausgelöst.",
+        "Ein Ereignis wird kopiert und an alle Elemente der Seite gleichzeitig geschickt, auch an fremde.",
+        "Ein Ereignis wird gespeichert und nach dem Laden der Seite erneut ausgeführt, falls es verpasst wurde."
+      ],
+      "typedAnswers": [],
+      "terms": ["term-js-event-bubbling", "term-js-event", "term-js-event-capturing"],
+      "section": "level2"
+    },
+    {
+      "id": "js-033",
+      "question": "Welche Methode des Event-Objekts stoppt das Bubbling?",
+      "answer": "stopPropagation",
+      "explanation": "Aufruf im Handler: event.stopPropagation(). Das Ereignis löst dann keine Listener der Elternelemente mehr aus. stopImmediatePropagation stoppt zusätzlich die übrigen Listener am selben Element. preventDefault verhindert dagegen die Standardaktion, etwa das Absenden eines Formulars.",
+      "choices": ["stopBubble", "preventDefault", "cancelEvent"],
+      "typedAnswers": [
+        "stopPropagation",
+        "stopPropagation()",
+        "event.stopPropagation()",
+        "e.stopPropagation()",
+        "evt.stopPropagation()",
+        "stopImmediatePropagation",
+        "stopImmediatePropagation()",
+        "event.stopImmediatePropagation()",
+        "event.stopPropagation",
+        "e.stopPropagation",
+        "evt.stopPropagation"
+      ],
+      "terms": ["term-js-event-bubbling"],
+      "section": "level2"
+    },
+    {
+      "id": "js-034",
+      "question": "Was ist Event Delegation?",
+      "answer": "Ein Listener am Elternelement behandelt die Ereignisse der Kinder und prüft über event.target das Kind.",
+      "explanation": "Das spart Listener bei langen Listen und funktioniert auch für Elemente, die erst später hinzukommen. Es nutzt das Bubbling.",
+      "choices": [
+        "Jedes Kind bekommt einen eigenen Listener, der die Ereignisse an das Elternelement weiterreicht.",
+        "Ein Listener am Fenster wird einmal angelegt und nach jedem Ereignis wieder entfernt und neu angelegt.",
+        "Ein Listener wird in eine externe Datei ausgelagert und beim Laden der Seite nachgeladen."
+      ],
+      "typedAnswers": [],
+      "terms": ["term-js-event-delegation", "term-js-event-bubbling"],
+      "section": "level2"
+    },
+    {
+      "id": "js-035",
+      "question": "Was ist der Unterschied zwischen localStorage und sessionStorage?",
+      "answer": "localStorage bleibt nach dem Schließen des Browsers erhalten, sessionStorage nur bis der Tab geschlossen wird.",
+      "explanation": "Beide speichern Schlüssel-Wert-Paare als Text im Browser, etwa 5 MB pro Origin (Protokoll, Domain und Port), und beide überstehen das Neuladen der Seite. sessionStorage gilt zusätzlich nur für den einen Tab.",
+      "choices": [
+        "sessionStorage bleibt nach dem Schließen des Browsers erhalten, localStorage bis der Tab geschlossen wird.",
+        "localStorage speichert Zahlen, sessionStorage speichert Zeichenketten.",
+        "Beide werden gelöscht, sobald die Seite neu geladen wird."
+      ],
+      "typedAnswers": [],
+      "terms": ["term-js-web-storage"],
+      "section": "level2"
+    },
+    {
+      "id": "js-036",
+      "question": "Was unterscheidet Cookies von localStorage?",
+      "answer": "Cookies werden bei Anfragen an den Server mitgeschickt und haben nur wenige KB Platz.",
+      "explanation": "Der Server kann Cookies setzen und lesen, sie können ein Ablaufdatum haben und sich mit HttpOnly vor Zugriff durch JavaScript schützen lassen. Deshalb eignen sie sich für Sessions, localStorage für reine Browser-Daten.",
+      "choices": [
+        "Cookies gelten für alle Websites gleichzeitig, localStorage für eine einzelne Seite.",
+        "Cookies liegen im Arbeitsspeicher und verschwinden beim Neuladen der Seite.",
+        "Cookies fassen mehr Daten als localStorage und lassen sich vom Server nicht lesen."
+      ],
+      "typedAnswers": [],
+      "terms": ["term-js-web-storage", "term-js-cookie"],
+      "section": "level2"
+    },
+    {
+      "id": "js-037",
+      "question": "Was ist der Unterschied zwischen synchronem und asynchronem Code?",
+      "answer": "Synchroner Code läuft Zeile für Zeile und blockiert. Asynchroner Code startet eine Aufgabe, der Rest läuft weiter.",
+      "explanation": "Beispiele für asynchrone Aufgaben sind Serveranfragen und Timer. Ihr Ergebnis wird später über einen Callback oder ein Promise geliefert, während die Seite bedienbar bleibt.",
+      "choices": [
+        "Synchroner Code läuft in mehreren Threads gleichzeitig, asynchroner Code in einem einzelnen Thread.",
+        "Synchroner Code läuft im Browser auf dem Rechner, asynchroner Code läuft auf dem Server.",
+        "Synchroner Code liefert ein Ergebnis zurück, asynchroner Code liefert gar kein Ergebnis zurück."
+      ],
+      "typedAnswers": [],
+      "terms": ["term-js-event-loop", "term-js-callback"],
+      "section": "level2"
+    },
+    {
+      "id": "js-038",
+      "question": "Was ist ein Promise?",
+      "answer": "Ein Objekt für ein Ergebnis, das erst später vorliegt. Es ist pending, fulfilled oder rejected.",
+      "explanation": "Mit then verarbeitet man das Ergebnis, mit catch einen Fehler. Eine Serveranfrage per fetch liefert zum Beispiel ein Promise.",
+      "choices": [
+        "Eine Funktion, die ihr Ergebnis sofort liefert und danach nicht mehr aufgerufen wird.",
+        "Eine Schleife, die so lange läuft, bis ein Ergebnis vorliegt.",
+        "Ein Datentyp, der verhindert, dass ein Wert null oder undefined wird."
+      ],
+      "typedAnswers": [],
+      "terms": ["term-js-promise", "term-js-callback"],
+      "section": "level2"
+    },
+    {
+      "id": "js-039",
+      "question": "Was ist async/await?",
+      "answer": "Eine Schreibweise, die auf Promises aufbaut und asynchronen Code wie synchronen lesbar macht.",
+      "explanation": "Eine async-Funktion gibt immer ein Promise zurück. await wartet darin auf ein Promise, ohne den Rest der Seite zu blockieren. Fehler fängt man mit try/catch.",
+      "choices": [
+        "Ein Ersatz für Promises, der den Code in einem zweiten Thread ausführt.",
+        "Eine Schleife, die wartet, bis alle Promises der Seite erfüllt sind.",
+        "Eine Alternative zu Callbacks, die ohne Promises auskommt und Fehler verschluckt."
+      ],
+      "typedAnswers": [],
+      "terms": ["term-js-async-await", "term-js-promise"],
+      "section": "level2"
+    },
+    {
+      "id": "js-042",
+      "question": "Warum ergibt 0.1 + 0.2 in JavaScript nicht genau 0.3?",
+      "answer": "Zahlen sind 64-Bit-Gleitkommazahlen nach IEEE 754, und manche Dezimalbrüche lassen sich darin nicht exakt darstellen.",
+      "explanation": "Das Ergebnis ist 0.30000000000000004. Das Verhalten betrifft nicht nur JavaScript, sondern alle Sprachen mit Gleitkommazahlen. Für Geldbeträge rechnet man deshalb oft in Cent.",
+      "choices": [
+        "JavaScript wandelt beide Zahlen vor dem Addieren in Zeichenketten um, bevor es sie zusammenzählt.",
+        "Die Engine rechnet intern mit ganzen Zahlen und schneidet alle Nachkommastellen einfach ab.",
+        "Der Operator + rundet das Ergebnis bei Dezimalzahlen auf eine einzige Nachkommastelle."
+      ],
+      "typedAnswers": [],
+      "terms": ["term-js-primitive"],
+      "section": "level2"
+    },
+    {
+      "id": "js-047",
+      "question": "Was macht event.preventDefault()?",
+      "answer": "Es verhindert die Standardaktion des Browsers, etwa das Absenden eines Formulars.",
+      "explanation": "Auch das Folgen eines Links lässt sich so verhindern. Das Ereignis selbst läuft weiter und bubbelt trotzdem, dafür ist stopPropagation zuständig.",
+      "choices": [
+        "Es stoppt das Bubbling, sodass Listener der Elternelemente nicht mehr auslösen.",
+        "Es entfernt den Listener, sodass das Ereignis nicht mehr behandelt wird.",
+        "Es verhindert, dass der Handler mehrfach hintereinander aufgerufen wird."
+      ],
+      "typedAnswers": [],
+      "terms": ["term-js-event", "term-js-event-bubbling"],
+      "section": "level2"
+    },
+    {
+      "id": "js-040",
+      "question": "Welche statische Promise-Methode wartet auf mehrere Promises und wird abgelehnt, sobald eines abgelehnt wird?",
+      "answer": "Promise.all",
+      "explanation": "Sie liefert ein Array mit allen Ergebnissen, wenn alle erfüllt sind. Promise.allSettled wartet dagegen auf alle und meldet jeden Ausgang einzeln, ohne selbst abgelehnt zu werden.",
+      "choices": ["Promise.allSettled", "Promise.any", "Promise.resolve"],
+      "typedAnswers": [
+        "Promise.all",
+        "Promise.all()",
+        "Promise.all([])",
+        "Promise.all(promises)",
+        "all"
+      ],
+      "terms": ["term-js-promise"],
+      "section": "level3"
+    },
+    {
+      "id": "js-041",
+      "question": "Beide werden im selben Codeabschnitt gestartet. Was läuft zuerst: ein Promise-Callback (then) oder ein setTimeout mit 0 ms?",
+      "answer": "Der Promise-Callback. Microtasks laufen vor Timern.",
+      "explanation": "Nach jeder Aufgabe leert die Ereignisschleife zuerst die Microtask-Warteschlange, in der Promise-Callbacks liegen. Erst danach kommt die nächste Aufgabe, zum Beispiel ein Timer, auch bei 0 ms.",
+      "choices": [
+        "Der setTimeout-Callback. Timer haben Vorrang vor Promises.",
+        "Beide gleichzeitig. Die Engine startet sie parallel in zwei Threads.",
+        "Das hängt vom Browser ab. Der Standard legt keine Reihenfolge fest."
+      ],
+      "typedAnswers": [],
+      "terms": ["term-js-microtask", "term-js-event-loop", "term-js-promise"],
+      "section": "level3"
+    },
+    {
+      "id": "js-043",
+      "question": "Wie unterscheidet sich this in Arrow Functions von normalen Funktionen?",
+      "answer": "Arrow Functions haben kein eigenes this, sie übernehmen es aus der umgebenden Stelle.",
+      "explanation": "Bei normalen Funktionen hängt this davon ab, wie sie aufgerufen werden. In Arrow Functions bleibt this so wie dort, wo sie geschrieben wurden. Das ist praktisch für Callbacks in Klassen.",
+      "choices": [
+        "Arrow Functions binden this an das window-Objekt, normale Funktionen an die Funktion selbst.",
+        "Arrow Functions kennen this nicht und lösen beim Zugriff einen Fehler aus.",
+        "Bei Arrow Functions zeigt this auf das Ereignis, bei normalen auf das Elternelement."
+      ],
+      "typedAnswers": [],
+      "terms": ["term-js-this", "term-js-closure", "term-js-scope"],
+      "section": "level3"
+    }
+  ],
+  "terms": [
+    {
+      "id": "term-js-javascript",
+      "term": "JavaScript",
+      "definition": "Programmiersprache, mit der Webseiten interaktiv werden. Sie läuft im Browser und über Node.js auch auf Servern.",
+      "section": "basics"
+    },
+    {
+      "id": "term-js-engine",
+      "term": "JavaScript-Engine",
+      "definition": "Das Programm, das JavaScript ausführt. Browser bringen eine mit, zum Beispiel V8 in Chrome.",
+      "section": "basics"
+    },
+    {
+      "id": "term-js-nodejs",
+      "term": "Node.js",
+      "definition": "Laufzeitumgebung, die JavaScript außerhalb des Browsers ausführt, zum Beispiel auf Servern und für Werkzeuge.",
+      "section": "basics"
+    },
+    {
+      "id": "term-js-dynamic-typing",
+      "term": "Dynamische Typisierung",
+      "definition": "Variablen haben keinen festen Typ, der Typ hängt am jeweiligen Wert und wird zur Laufzeit bestimmt.",
+      "section": "basics"
+    },
+    {
+      "id": "term-js-event-loop",
+      "term": "Ereignisschleife (Event Loop)",
+      "definition": "Mechanismus, der wartende Aufgaben nacheinander ausführt, sobald der Aufrufstapel leer ist.",
+      "section": "basics"
+    },
+    {
+      "id": "term-js-ecmascript",
+      "term": "ECMAScript",
+      "definition": "Der Standard, der die Sprache beschreibt. JavaScript ist die bekannteste Umsetzung.",
+      "section": "basics"
+    },
+    {
+      "id": "term-js-call-stack",
+      "term": "Aufrufstapel (Call Stack)",
+      "definition": "Stapel, auf dem die Engine verwaltet, welche Funktionen gerade laufen. Die oberste Funktion wird ausgeführt.",
+      "section": "basics"
+    },
+    {
+      "id": "term-js-dom",
+      "term": "DOM",
+      "definition": "Document Object Model: die Baumdarstellung einer Seite, über die JavaScript Elemente lesen und ändern kann.",
+      "section": "level1"
+    },
+    {
+      "id": "term-js-type-coercion",
+      "term": "Typumwandlung (Type Coercion)",
+      "definition": "Automatische Umwandlung eines Werts in einen anderen Typ, zum Beispiel beim Vergleich mit ==.",
+      "section": "level1"
+    },
+    {
+      "id": "term-js-scope",
+      "term": "Scope",
+      "definition": "Der Gültigkeitsbereich einer Variable, zum Beispiel global, in einer Funktion oder in einem Block.",
+      "section": "level1"
+    },
+    {
+      "id": "term-js-primitive",
+      "term": "Primitiver Datentyp",
+      "definition": "Einfacher, unveränderlicher Wert wie Zahl, Text oder Wahrheitswert, im Gegensatz zu Objekten.",
+      "section": "level1"
+    },
+    {
+      "id": "term-js-callback",
+      "term": "Callback",
+      "definition": "Eine Funktion, die als Argument übergeben und später von anderem Code aufgerufen wird.",
+      "section": "level1"
+    },
+    {
+      "id": "term-js-event",
+      "term": "Event (Ereignis)",
+      "definition": "Etwas, das im Browser passiert, zum Beispiel ein Klick oder eine Eingabe, und auf das Code reagieren kann.",
+      "section": "level1"
+    },
+    {
+      "id": "term-js-truthy-falsy",
+      "term": "Truthy und Falsy",
+      "definition": "Werte, die in einer Bedingung als wahr (truthy) oder als falsch (falsy) gelten.",
+      "section": "level1"
+    },
+    {
+      "id": "term-js-reference",
+      "term": "Referenz",
+      "definition": "Verweis auf ein Objekt im Speicher. Wird sie kopiert, zeigen beide Kopien auf dasselbe Objekt.",
+      "section": "level1"
+    },
+    {
+      "id": "term-js-hoisting",
+      "term": "Hoisting",
+      "definition": "Die Engine legt Deklarationen schon vor der Ausführung des Codes an. var-Variablen starten mit undefined, let und const sind bis zur Deklaration nicht benutzbar.",
+      "section": "level2"
+    },
+    {
+      "id": "term-js-closure",
+      "term": "Closure",
+      "definition": "Eine Funktion zusammen mit den Variablen ihres äußeren Bereichs, auf die sie weiterhin zugreifen kann.",
+      "section": "level2"
+    },
+    {
+      "id": "term-js-event-bubbling",
+      "term": "Event-Bubbling",
+      "definition": "Ein Ereignis steigt vom Zielelement durch alle Elternelemente nach oben.",
+      "section": "level2"
+    },
+    {
+      "id": "term-js-event-delegation",
+      "term": "Event Delegation",
+      "definition": "Ein Listener am Elternelement behandelt die Ereignisse seiner Kinder.",
+      "section": "level2"
+    },
+    {
+      "id": "term-js-web-storage",
+      "term": "Web Storage",
+      "definition": "Speicher im Browser für Schlüssel-Wert-Paare. Es gibt localStorage und sessionStorage.",
+      "section": "level2"
+    },
+    {
+      "id": "term-js-cookie",
+      "term": "Cookie",
+      "definition": "Kleine Datenmenge als Name-Wert-Paar im Browser, die bei Anfragen an die zugehörige Domain mitgeschickt wird.",
+      "section": "level2"
+    },
+    {
+      "id": "term-js-promise",
+      "term": "Promise",
+      "definition": "Objekt, das ein später verfügbares Ergebnis oder einen Fehler darstellt.",
+      "section": "level2"
+    },
+    {
+      "id": "term-js-async-await",
+      "term": "async/await",
+      "definition": "Schreibweise für Promises, bei der asynchroner Code wie synchroner aussieht.",
+      "section": "level2"
+    },
+    {
+      "id": "term-js-temporal-dead-zone",
+      "term": "Temporal Dead Zone",
+      "definition": "Zeitraum zwischen dem Beginn eines Blocks und der Deklaration einer let- oder const-Variable, in dem sie nicht benutzbar ist.",
+      "section": "level2"
+    },
+    {
+      "id": "term-js-event-capturing",
+      "term": "Event-Capturing",
+      "definition": "Ein Ereignis wandert vom Fenster nach unten zum Zielelement, also in umgekehrter Richtung zum Bubbling.",
+      "section": "level2"
+    },
+    {
+      "id": "term-js-microtask",
+      "term": "Microtask",
+      "definition": "Kurze Aufgabe in einer eigenen Warteschlange, zum Beispiel ein Promise-Callback. Sie läuft vor den Timern.",
+      "section": "level3"
+    },
+    {
+      "id": "term-js-this",
+      "term": "this",
+      "definition": "Schlüsselwort, das auf das Objekt zeigt, in dessen Zusammenhang eine Funktion aufgerufen wird.",
+      "section": "level3"
+    }
+  ]
+}
