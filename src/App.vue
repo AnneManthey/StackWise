@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { RouterLink, RouterView } from 'vue-router'
+import LogoMark from '@/components/LogoMark.vue'
 import ThemeToggle from '@/components/ThemeToggle.vue'
 
 const main = ref<HTMLElement>()
@@ -16,8 +17,11 @@ function skipToContent(): void {
   <header class="band app-header">
     <div class="band-inner">
       <RouterLink to="/" class="brand">
-        <span class="name" translate="no">StackWise</span>
-        <span class="tagline">Fachbegriffe und Grundlagen lernen</span>
+        <LogoMark />
+        <span class="brand-text">
+          <span class="name" translate="no">StackWise</span>
+          <span class="tagline">Fachbegriffe und Grundlagen lernen</span>
+        </span>
       </RouterLink>
       <ThemeToggle />
     </div>
@@ -70,9 +74,15 @@ main {
 
 .brand {
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
   color: var(--color-ink);
   text-decoration: none;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
 }
 
 .name {

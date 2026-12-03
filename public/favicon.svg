@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <style>
+    .ring { stroke: #134e4a; }
+    .fill { fill: #0d9488; }
+    .glyph { stroke: #ffffff; }
+    @media (prefers-color-scheme: dark) {
+      .ring { stroke: #e5f3f0; }
+      .fill { fill: #2dd4bf; }
+      .glyph { stroke: #04211e; }
+    }
+  </style>
+  <circle class="fill" cx="32" cy="32" r="28" />
+  <circle class="ring" cx="32" cy="32" r="29" fill="none" stroke-width="4" />
+  <path class="glyph" d="M26 24 18 32l8 8M38 24l8 8-8 8M35 22l-6 20" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+</svg>
