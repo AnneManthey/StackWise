@@ -11,6 +11,8 @@
   --color-ink: #134e4a;
   --color-ink-muted: #475569;
   --color-border: #d3e4e1;
+  /* Header and footer bands: a shade darker than the page. */
+  --color-band: #e6efed;
   /* Edge of controls (inputs, tiles, buttons): 3:1 against the page, border is for dividers. */
   --color-edge: #6b8a86;
   --color-teal: #0d9488;
@@ -55,6 +57,7 @@
   --color-ink: #e5f3f0;
   --color-ink-muted: #a3bdb8;
   --color-border: #3a5a56;
+  --color-band: #0a1615;
   --color-edge: #5f827d;
   --color-teal: #2dd4bf;
   --color-teal-strong: #2dd4bf;

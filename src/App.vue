@@ -13,32 +13,59 @@ function skipToContent(): void {
 
 <template>
   <a href="#main" class="skip-link" @click.prevent="skipToContent">Zum Inhalt springen</a>
-  <header class="app-header">
-    <RouterLink to="/" class="brand">
-      <span class="name" translate="no">StackWise</span>
-      <span class="tagline">Fachbegriffe und Grundlagen lernen</span>
-    </RouterLink>
-    <ThemeToggle />
+  <header class="band app-header">
+    <div class="band-inner">
+      <RouterLink to="/" class="brand">
+        <span class="name" translate="no">StackWise</span>
+        <span class="tagline">Fachbegriffe und Grundlagen lernen</span>
+      </RouterLink>
+      <ThemeToggle />
+    </div>
   </header>
   <main id="main" ref="main" tabindex="-1">
     <RouterView />
   </main>
-  <footer class="app-footer">
-    <p class="copyright">© 2026 Anne Manthey</p>
-    <nav aria-label="Rechtliches">
-      <RouterLink to="/impressum">Impressum</RouterLink>
-      <RouterLink to="/datenschutz">Datenschutz</RouterLink>
-    </nav>
+  <footer class="band app-footer">
+    <div class="band-inner">
+      <p class="copyright">© 2026 Anne Manthey</p>
+      <nav aria-label="Rechtliches">
+        <RouterLink to="/impressum">Impressum</RouterLink>
+        <RouterLink to="/datenschutz">Datenschutz</RouterLink>
+      </nav>
+    </div>
   </footer>
 </template>
 
 <style scoped>
-.app-header {
+/* The bands run edge to edge. Their content is wider than the page content below,
+   so the logo and the toggle sit further out than the cards. */
+.band {
+  background: var(--color-band);
+}
+
+.band-inner {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-md);
-  padding: var(--space-lg) 0 var(--space-xl);
+  gap: var(--space-xs) var(--space-lg);
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 0 var(--space-md);
+}
+
+.app-header {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.app-header .band-inner {
+  padding-block: var(--space-md);
+}
+
+main {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: var(--space-2xl) var(--space-md) var(--space-3xl);
 }
 
 .brand {
@@ -54,16 +81,19 @@ function skipToContent(): void {
   letter-spacing: -0.01em;
 }
 
+.tagline {
+  color: var(--color-ink-muted);
+  font-size: var(--text-sm);
+}
+
 .app-footer {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-xs) var(--space-lg);
-  padding: var(--space-md) 0 0;
   border-top: 1px solid var(--color-border);
   color: var(--color-ink-muted);
   font-size: var(--text-sm);
+}
+
+.app-footer .band-inner {
+  padding-block: var(--space-sm);
 }
 
 .copyright {
@@ -80,10 +110,5 @@ function skipToContent(): void {
   display: inline-flex;
   align-items: center;
   min-height: var(--target-size);
-}
-
-.tagline {
-  color: var(--color-ink-muted);
-  font-size: var(--text-sm);
 }
 </style>
