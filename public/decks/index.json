@@ -63,6 +63,13 @@
       "description": "Projekt und Apps, Models und ORM, Migrationen, Serializer, Views, Permissions und Authentifizierung mit Django und dem Django REST Framework.",
       "file": "django-drf.json",
       "category": "stack"
+    },
+    {
+      "id": "web-basics",
+      "title": "Wie das Web funktioniert",
+      "description": "Was passiert bei einer URL-Eingabe: DNS, Client und Server, HTTP und HTTPS, Browser-Rendering, Cookies, Caching und Verbindungsaufbau.",
+      "file": "web-basics.json",
+      "category": "fundamentals"
     }
   ]
 }
