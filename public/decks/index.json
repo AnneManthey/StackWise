@@ -49,6 +49,13 @@
       "description": "Wie Client und Server kommunizieren: HTTP, REST, Statuscodes, Header, CORS und die Arbeit mit JSON.",
       "file": "apis-http.json",
       "category": "stack"
+    },
+    {
+      "id": "python",
+      "title": "Python",
+      "description": "Datentypen, Listen und Dictionaries, Funktionen, Klassen, Exceptions sowie venv und pip: die Grundlagen von Python.",
+      "file": "python.json",
+      "category": "stack"
     }
   ]
 }
