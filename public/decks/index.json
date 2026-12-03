@@ -56,6 +56,13 @@
       "description": "Datentypen, Listen und Dictionaries, Funktionen, Klassen, Exceptions sowie venv und pip: die Grundlagen von Python.",
       "file": "python.json",
       "category": "stack"
+    },
+    {
+      "id": "django-drf",
+      "title": "Django & DRF",
+      "description": "Projekt und Apps, Models und ORM, Migrationen, Serializer, Views, Permissions und Authentifizierung mit Django und dem Django REST Framework.",
+      "file": "django-drf.json",
+      "category": "stack"
     }
   ]
 }

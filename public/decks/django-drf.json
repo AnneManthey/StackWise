@@ -1,0 +1,1417 @@
+{
+  "version": 2,
+  "id": "django-drf",
+  "title": "Django & DRF",
+  "description": "Projekt und Apps, Models und ORM, Migrationen, Serializer, Views, Permissions und Authentifizierung mit Django und dem Django REST Framework.",
+  "language": "de",
+  "reviewedAt": "2026-12-03",
+  "cards": [
+    {
+      "id": "dj-001",
+      "question": "Wofür wird Django verwendet?",
+      "answer": "Für Webanwendungen und Backends in Python, zum Beispiel mit Datenbank, Anmeldung und Admin, oder als Grundlage für eine API.",
+      "explanation": "Django bringt vieles schon mit: ORM, Admin, Authentifizierung, Formulare und Templates. Zusammen mit dem Django REST Framework baut man damit die API hinter einem Angular-Frontend.",
+      "choices": [
+        "Für Oberflächen im Browser, die man mit Komponenten baut und die im Frontend auf Änderungen reagieren.",
+        "Für Datenbanken, in denen man Tabellen anlegt und Daten mit einer eigenen Abfragesprache auswählt.",
+        "Für Skripte, die Dateien auf dem Rechner verarbeiten und Aufgaben in der Konsole automatisieren."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dj-django",
+        "term-dj-drf"
+      ],
+      "section": "basics"
+    },
+    {
+      "id": "dj-002",
+      "question": "Welche Vorteile hat Django?",
+      "answer": "Viele Bausteine sind eingebaut, das Projekt hat eine klare Struktur, und die Sicherheit ist gut vorbereitet.",
+      "explanation": "Das Prinzip heißt „Batteries included“: ORM, Admin, Migrationen und Authentifizierung gehören dazu. Außerdem schützt Django standardmäßig vor Angriffen wie SQL-Injection, XSS und CSRF.",
+      "choices": [
+        "Es ist schlank und lässt sich frei zusammensetzen, weil es von Haus aus fast nichts mitbringt.",
+        "Es läuft schneller als jedes andere Framework, weil der Code vorab zu Maschinencode übersetzt wird.",
+        "Es braucht keine Datenbank, weil alle Daten in Dateien im Projektordner gespeichert werden."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dj-django",
+        "term-dj-orm"
+      ],
+      "section": "basics"
+    },
+    {
+      "id": "dj-003",
+      "question": "Welche Nachteile und Grenzen hat Django?",
+      "answer": "Es gibt viel Struktur und viele Konventionen vor, deshalb ist es für sehr kleine Dienste mehr, als man braucht.",
+      "explanation": "Wer ein einzelnes Skript mit zwei Endpoints bauen will, kommt mit einem schlankeren Framework wie Flask oder FastAPI schneller ans Ziel. Außerdem braucht die Einarbeitung Zeit, weil man die Konventionen kennen muss.",
+      "choices": [
+        "Es bringt wenig mit, deshalb muss man für Datenbank, Anmeldung und Verwaltung zusätzliche Pakete suchen.",
+        "Es unterstützt eine einzige Datenbank, deshalb kann man später nicht mehr zu einer anderen wechseln.",
+        "Es läuft auf einem eigenen Server, deshalb lässt es sich nicht bei einem Hoster betreiben."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dj-django"
+      ],
+      "section": "basics"
+    },
+    {
+      "id": "dj-004",
+      "question": "Was bedeutet MVT in Django?",
+      "answer": "Model, View, Template: Das Model beschreibt die Daten, die View enthält die Logik, das Template die Darstellung.",
+      "explanation": "Das Muster ähnelt MVC, nur heißen die Teile anders. Die View von Django entspricht dem Controller. Bei einer API mit DRF gibt es keine Templates, die Darstellung übernimmt der Serializer mit JSON.",
+      "choices": [
+        "Model, View, Token: Das Model beschreibt die Daten, die View die Darstellung, der Token die Anmeldung.",
+        "Middleware, View, Template: Die Middleware beschreibt die Daten, die View die Logik, das Template die URL.",
+        "Model, Validator, Template: Das Model enthält die Logik, der Validator die Daten, das Template die Routen."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dj-mvt",
+        "term-dj-model",
+        "term-dj-view"
+      ],
+      "section": "basics"
+    },
+    {
+      "id": "dj-005",
+      "question": "Was ist das Django REST Framework, und wofür braucht man es?",
+      "answer": "Eine Erweiterung für Django, mit der man Web-APIs baut, die JSON liefern und annehmen.",
+      "explanation": "DRF ergänzt Serializer, API-Views, Authentifizierung, Permissions und Pagination. Django allein liefert eher HTML-Seiten aus, mit DRF entsteht die Schnittstelle für ein Frontend wie Angular.",
+      "choices": [
+        "Eine Erweiterung für Django, mit der man Oberflächen baut, die im Browser ohne Neuladen reagieren.",
+        "Ein Ersatz für Django, der Datenbanken ohne ORM anspricht und Migrationen automatisch erstellt.",
+        "Ein Werkzeug von Django, das Datenbanktabellen aus der Konsole als JSON-Dateien exportiert."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dj-drf",
+        "term-dj-serializer"
+      ],
+      "section": "basics"
+    },
+    {
+      "id": "dj-006",
+      "question": "Was ist der Unterschied zwischen einem Django-Projekt und einer App?",
+      "answer": "Das Projekt ist das Ganze mit Einstellungen und zentraler URL-Konfiguration, eine App ist ein abgeschlossener Teil davon.",
+      "explanation": "Ein Projekt besteht aus einer oder mehreren Apps, zum Beispiel auth_app und boards_app. Jede App hat eigene Models, Views und URLs und lässt sich sauber getrennt pflegen. Der Projektordner heißt häufig core.",
+      "choices": [
+        "Das Projekt ist ein einzelnes Python-Skript, eine App ist die fertige Anwendung für Endnutzer.",
+        "Das Projekt ist die Datenbank mit allen Tabellen, eine App ist eine einzelne Tabelle darin.",
+        "Das Projekt läuft auf dem Server, eine App läuft dagegen im Browser und ruft die API auf."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dj-project",
+        "term-dj-app"
+      ],
+      "section": "basics"
+    },
+    {
+      "id": "dj-007",
+      "question": "Was passiert, wenn ein Request bei Django ankommt?",
+      "answer": "Die URL-Konfiguration ordnet die URL einer View zu, die View arbeitet mit dem ORM und gibt eine Response zurück.",
+      "explanation": "Bei DRF baut die View die Antwort mit einem Serializer: Er wandelt die Daten aus dem ORM in JSON um. Vorher laufen noch Prüfungen, zum Beispiel ob die Person angemeldet sein muss.",
+      "choices": [
+        "Die View ordnet die URL einem Model zu, das Model arbeitet mit dem Template und gibt eine Response zurück.",
+        "Der Serializer ordnet die URL einer Migration zu, die Migration arbeitet mit der View und gibt eine Response zurück.",
+        "Die Middleware ordnet die URL einer App zu, die App arbeitet mit der Datenbank und gibt eine Response zurück."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dj-urlconf",
+        "term-dj-view",
+        "term-dj-orm"
+      ],
+      "section": "basics"
+    },
+    {
+      "id": "dj-008",
+      "question": "Was ist ein ORM, und warum nutzt man ihn?",
+      "answer": "Er bildet Tabellen als Python-Klassen und Zeilen als Objekte ab, sodass man Datenbanken ohne handgeschriebenes SQL nutzt.",
+      "explanation": "Statt SELECT * FROM boards WHERE owner_id = 1 schreibt man Board.objects.filter(owner_id=1). Das ist lesbarer, unabhängig von der Datenbank und schützt vor SQL-Injection, weil Django Werte sauber übergibt.",
+      "choices": [
+        "Er übersetzt Python-Code in JavaScript, damit er im Browser läuft, ohne dass man ihn selbst umschreibt.",
+        "Er speichert Anfragen zwischen, damit Daten schneller geladen werden, ohne die Datenbank abzufragen.",
+        "Er prüft eingehende JSON-Daten gegen Regeln, damit gültige Daten die Datenbank erreichen."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dj-orm",
+        "term-dj-model"
+      ],
+      "section": "basics"
+    },
+    {
+      "id": "dj-009",
+      "question": "Was ist das Django Admin?",
+      "answer": "Eine automatisch erzeugte Verwaltungsoberfläche, in der man Daten registrierter Models ansehen, anlegen und ändern kann.",
+      "explanation": "Man registriert ein Model mit admin.site.register(Contact) und meldet sich mit einem Superuser unter /admin/ an. Das Admin ist ein Werkzeug für Entwickler und Redakteure, nicht die Oberfläche der Endnutzer.",
+      "choices": [
+        "Eine Konsole, in der man Migrationen schreibt und Befehle auf der Datenbank des Projekts ausführt.",
+        "Eine Oberfläche für Endnutzer, in der sich Kunden anmelden und die Daten der eigenen Bestellungen ändern.",
+        "Eine Sammlung von Berechtigungen, die festlegt, welche Person welche Endpoints der API aufrufen darf."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dj-admin"
+      ],
+      "section": "basics"
+    },
+    {
+      "id": "dj-010",
+      "question": "Wofür steht die Datei manage.py?",
+      "answer": "Sie ist das Kommandozeilenwerkzeug des Projekts, zum Beispiel für runserver, migrate und startapp.",
+      "explanation": "Mit python manage.py <Befehl> steuert man Django von der Konsole aus. Es gibt eingebaute Befehle, und man kann eigene Befehle ergänzen.",
+      "choices": [
+        "Sie ist die Einstellungsdatei des Projekts, in der Apps, Datenbank und Middleware eingetragen sind.",
+        "Sie ist die Liste der Endpoints des Projekts, in der URL-Muster den Views zugeordnet werden.",
+        "Sie ist die Datei mit den Abhängigkeiten, aus der pip alle Pakete des Projekts installiert."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dj-manage-py"
+      ],
+      "section": "basics"
+    },
+    {
+      "id": "dj-011",
+      "question": "Mit welchem Befehl startet man den Entwicklungsserver?",
+      "answer": "python manage.py runserver",
+      "explanation": "Der Server läuft danach unter http://127.0.0.1:8000/ und lädt sich bei Codeänderungen neu. Beenden kann man ihn mit Strg+C. Er ist nur für die Entwicklung gedacht, nicht für den Betrieb im Netz.",
+      "choices": [
+        "python manage.py startserver",
+        "python manage.py serve",
+        "python manage.py run"
+      ],
+      "typedAnswers": [
+        "python manage.py runserver",
+        "python3 manage.py runserver",
+        "py manage.py runserver"
+      ],
+      "terms": [
+        "term-dj-manage-py"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "dj-012",
+      "question": "Mit welchem Befehl legt man eine neue App namens market_app an?",
+      "answer": "python manage.py startapp market_app",
+      "explanation": "Der Befehl erzeugt den Ordner mit models.py, views.py, admin.py und weiteren Dateien. Danach muss man die App noch in INSTALLED_APPS eintragen, sonst kennt Django sie nicht.",
+      "choices": [
+        "python manage.py createapp market_app",
+        "python manage.py newapp market_app",
+        "python manage.py addapp market_app"
+      ],
+      "typedAnswers": [
+        "python manage.py startapp market_app",
+        "python3 manage.py startapp market_app",
+        "py manage.py startapp market_app",
+        "django-admin startapp market_app",
+        "python -m django startapp market_app"
+      ],
+      "terms": [
+        "term-dj-app",
+        "term-dj-manage-py"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "dj-013",
+      "question": "Mit welchem Befehl legt man ein neues Projekt namens core im aktuellen Ordner an?",
+      "answer": "django-admin startproject core .",
+      "explanation": "Der Punkt am Ende sorgt dafür, dass das Projekt im aktuellen Ordner angelegt wird und kein zusätzlicher Unterordner entsteht. Das Programm django-admin ist nach der Installation von Django verfügbar.",
+      "choices": [
+        "django-admin createproject core .",
+        "django-admin newproject core .",
+        "django-admin initproject core ."
+      ],
+      "typedAnswers": [
+        "django-admin startproject core .",
+        "python -m django startproject core .",
+        "python3 -m django startproject core .",
+        "py -m django startproject core ."
+      ],
+      "terms": [
+        "term-dj-project"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "dj-014",
+      "question": "Welcher Befehl erzeugt Migrationsdateien aus den Änderungen an den Models?",
+      "answer": "python manage.py makemigrations",
+      "explanation": "Der Befehl vergleicht die Models mit dem bisherigen Stand und schreibt die Unterschiede in neue Migrationsdateien. Die Datenbank ändert er noch nicht, das macht erst migrate.",
+      "choices": [
+        "python manage.py migrate",
+        "python manage.py newmigration",
+        "python manage.py syncdb"
+      ],
+      "typedAnswers": [
+        "python manage.py makemigrations",
+        "python3 manage.py makemigrations",
+        "py manage.py makemigrations"
+      ],
+      "terms": [
+        "term-dj-migration"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "dj-015",
+      "question": "Welcher Befehl wendet Migrationen auf die Datenbank an?",
+      "answer": "python manage.py migrate",
+      "explanation": "Er führt alle noch nicht angewendeten Migrationen aus und legt dabei Tabellen an oder ändert sie. Auf einem neuen Rechner nach dem Klonen führt man ihn zuerst aus, bevor man den Server startet.",
+      "choices": [
+        "python manage.py makemigrations",
+        "python manage.py applymigrations",
+        "python manage.py updatedb"
+      ],
+      "typedAnswers": [
+        "python manage.py migrate",
+        "python3 manage.py migrate",
+        "py manage.py migrate"
+      ],
+      "terms": [
+        "term-dj-migration"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "dj-016",
+      "question": "Welcher Befehl legt einen Admin-Account an, mit dem man sich im Django Admin anmelden kann?",
+      "answer": "python manage.py createsuperuser",
+      "explanation": "Der Befehl fragt nach Benutzername, E-Mail und Passwort. Der Superuser hat alle Rechte und kann sich unter /admin/ anmelden.",
+      "choices": [
+        "python manage.py createadmin",
+        "python manage.py addsuperuser",
+        "python manage.py newuser"
+      ],
+      "typedAnswers": [
+        "python manage.py createsuperuser",
+        "python3 manage.py createsuperuser",
+        "py manage.py createsuperuser"
+      ],
+      "terms": [
+        "term-dj-admin"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "dj-017",
+      "question": "Wie legt man in Django eine Datenbanktabelle an?",
+      "answer": "Man schreibt eine Model-Klasse, die von models.Model erbt, und migriert sie danach.",
+      "explanation": "Beispiel: class Contact(models.Model): name = models.CharField(max_length=255). Jedes Attribut wird zu einer Spalte. Danach folgen makemigrations und migrate, erst dann gibt es die Tabelle.",
+      "choices": [
+        "Man schreibt eine SQL-Datei im Ordner der App, die Django beim Start automatisch ausführt.",
+        "Man trägt die Tabelle in settings.py ein und startet danach den Entwicklungsserver neu.",
+        "Man legt die Tabelle im Django Admin an, das die Struktur in die Datenbank schreibt."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dj-model",
+        "term-dj-migration"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "dj-018",
+      "question": "Welche Feldtypen kennt ein Model, und was ist bei CharField Pflicht?",
+      "answer": "Zum Beispiel CharField, TextField, IntegerField und DateTimeField. Bei CharField ist max_length bei den meisten Datenbanken Pflicht.",
+      "explanation": "CharField ist für kurzen Text mit Längengrenze, TextField für langen Text ohne Grenze. BooleanField speichert Wahrheitswerte, EmailField ist ein CharField mit E-Mail-Prüfung. Seit Django 4.2 ist max_length bei PostgreSQL optional, bei den meisten anderen Datenbanken weiterhin Pflicht. Auto-Felder wie die id legt Django von selbst an.",
+      "choices": [
+        "Zum Beispiel CharField, TextField, IntegerField und DateTimeField. Bei CharField ist default Pflicht.",
+        "Zum Beispiel CharField, TextField, IntegerField und DateTimeField. Bei TextField ist max_length Pflicht.",
+        "Zum Beispiel TextInput, NumberInput, CheckboxInput und EmailInput. Bei TextInput ist label Pflicht."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dj-model"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "dj-019",
+      "question": "Was ist eine Migration?",
+      "answer": "Eine Datei, die eine Änderung am Datenbankschema beschreibt, zum Beispiel eine neue Tabelle oder eine neue Spalte.",
+      "explanation": "Migrationen sind wie ein Versionsverlauf für die Datenbankstruktur. Die Dateien gehören ins Git, die Datenbankdatei db.sqlite3 dagegen nicht. Dadurch kann jedes Teammitglied dieselbe Struktur aufbauen.",
+      "choices": [
+        "Eine Datei, die Daten aus der alten in eine neue Datenbank kopiert, wenn man den Server wechselt.",
+        "Eine Datei, die eine Sicherung der Datenbank enthält und bei einem Fehler wiederhergestellt wird.",
+        "Eine Datei, die die Pakete eines Projekts listet und mit pip auf einem anderen Rechner installiert wird."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dj-migration"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "dj-020",
+      "question": "Welche Beziehungsfelder gibt es, und wofür steht jedes?",
+      "answer": "ForeignKey für n:1, ManyToManyField für n:m und OneToOneField für 1:1.",
+      "explanation": "Ein Task gehört zu einem Board: ForeignKey. Ein Task hat mehrere Labels und ein Label mehrere Tasks: ManyToManyField. Ein User hat genau ein Profil: OneToOneField.",
+      "choices": [
+        "ForeignKey für 1:1, ManyToManyField für n:1 und OneToOneField für n:m.",
+        "ForeignKey für n:m, ManyToManyField für 1:1 und OneToOneField für n:1.",
+        "ForeignKey für m:n, ManyToManyField für 1:1 und OneToOneField für n:1."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dj-foreignkey",
+        "term-dj-manytomany"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "dj-021",
+      "question": "Was bedeutet on_delete bei einem ForeignKey?",
+      "answer": "Es legt fest, was mit abhängigen Datensätzen passiert, wenn der verknüpfte Datensatz gelöscht wird, zum Beispiel CASCADE.",
+      "explanation": "Bei CASCADE werden die abhängigen Datensätze mitgelöscht. Bei SET_NULL wird der Verweis auf NULL gesetzt, bei PROTECT verhindert Django das Löschen. Die Angabe ist Pflicht, damit man die Folgen bewusst festlegt.",
+      "choices": [
+        "Es legt fest, nach welcher Zeit ein Datensatz automatisch gelöscht wird, zum Beispiel nach 30 Tagen.",
+        "Es legt fest, welche Person einen Datensatz löschen darf, zum Beispiel der Besitzer des Datensatzes.",
+        "Es legt fest, in welcher Datei die Löschbefehle stehen, zum Beispiel in der Migration der App."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dj-foreignkey"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "dj-022",
+      "question": "Was ist der Unterschied zwischen Model.objects.get(...) und Model.objects.filter(...)?",
+      "answer": "get liefert genau ein Objekt und wirft sonst einen Fehler, filter liefert ein QuerySet mit null oder mehr Treffern.",
+      "explanation": "Bei get entsteht DoesNotExist, wenn nichts gefunden wird, und MultipleObjectsReturned bei mehreren Treffern. filter wirft bei einem leeren Ergebnis keinen Fehler, das QuerySet ist dann einfach leer.",
+      "choices": [
+        "get liefert ein QuerySet mit mehreren Treffern, filter liefert genau ein Objekt und wirft sonst einen Fehler.",
+        "get sucht über den Primärschlüssel in der Datenbank, filter durchsucht bereits geladene Objekte im Speicher.",
+        "get ändert Datensätze in der Datenbank, filter liest sie dagegen aus und verändert dabei nichts."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dj-queryset",
+        "term-dj-orm"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "dj-023",
+      "question": "Wie ordnet man in Django eine URL einer View zu?",
+      "answer": "In einer urls.py mit path(), zum Beispiel path(\"boards/<int:pk>/\", BoardDetailView.as_view()).",
+      "explanation": "Die App hat eine eigene urls.py, die Datei core/urls.py bindet sie mit include() ein. <int:pk> ist ein Platzhalter, dessen Wert die View als Argument bekommt.",
+      "choices": [
+        "In der settings.py mit URLS, zum Beispiel URLS = {\"boards/\": BoardDetailView}.",
+        "In der models.py mit einem Feld, zum Beispiel url = models.URLField(\"boards/<pk>/\").",
+        "In der manage.py mit einem Befehl, zum Beispiel python manage.py route boards BoardDetailView."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dj-urlconf",
+        "term-dj-view"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "dj-024",
+      "question": "Was steht in der settings.py?",
+      "answer": "Die zentralen Einstellungen des Projekts, zum Beispiel INSTALLED_APPS, MIDDLEWARE, DATABASES und der SECRET_KEY.",
+      "explanation": "Auch die DRF-Einstellungen stehen dort im Dictionary REST_FRAMEWORK. Werte, die sich je nach Umgebung unterscheiden oder geheim sind, liest man aus der .env.",
+      "choices": [
+        "Die Endpoints des Projekts, zum Beispiel BOARDS_ROUTE, TASKS_ROUTE und LOGIN_ROUTE.",
+        "Die Datenbanktabellen des Projekts, zum Beispiel BOARDS_TABLE, TASKS_TABLE und USERS_TABLE.",
+        "Die Pakete des Projekts, zum Beispiel Django, djangorestframework und django-cors-headers."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dj-settings"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "dj-025",
+      "question": "Warum muss man eine neue App in INSTALLED_APPS eintragen?",
+      "answer": "Nur eingetragene Apps werden von Django berücksichtigt, sonst fehlen ihre Models, Migrationen und Admin-Einstellungen.",
+      "explanation": "Das gilt auch für Pakete wie rest_framework. Ohne den Eintrag meldet Django oft keinen Fehler, die Tabellen der App werden aber nicht angelegt, und der Fehler fällt erst später auf.",
+      "choices": [
+        "Damit die App eine eigene Seite im Admin bekommt, auf der man ihre Einstellungen ändern kann.",
+        "Damit die App vom Browser aus erreichbar ist und ihre Endpoints unter einer eigenen Adresse laufen.",
+        "Damit die App eine eigene Datenbank bekommt, die von den Tabellen der anderen Apps getrennt ist."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dj-app",
+        "term-dj-settings"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "dj-026",
+      "question": "Was ist der SECRET_KEY, und wo gehört er hin?",
+      "answer": "Ein geheimer Schlüssel, mit dem Django Sessions und Signaturen absichert. Er gehört in die .env und nicht ins Repository.",
+      "explanation": "Wer den Schlüssel kennt, kann Sessions fälschen. Deshalb liest settings.py ihn mit os.getenv aus der .env, die in der .gitignore steht. Ist er einmal auf GitHub gelandet, muss man einen neuen erzeugen.",
+      "choices": [
+        "Ein Passwort für den Superuser, das in settings.py steht und beim ersten Start abgefragt wird.",
+        "Ein Schlüssel für die Datenbank, der in der Datei db.sqlite3 steht und von allen Apps geteilt wird.",
+        "Ein Schlüssel für den Server, der in manage.py steht und beim Aufruf von runserver übergeben wird."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dj-secret-key",
+        "term-dj-env"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "dj-027",
+      "question": "Was macht ein Serializer im DRF?",
+      "answer": "Er wandelt Model-Objekte in JSON-fähige Daten um und umgekehrt, und er validiert eingehende Daten.",
+      "explanation": "Beim Lesen wird aus einem Board-Objekt ein Dictionary, das DRF als JSON ausliefert. Beim Schreiben prüft der Serializer die Daten des Requests mit is_valid(), bevor er etwas speichert.",
+      "choices": [
+        "Er ordnet URLs den Views zu und erzeugt daraus die Endpoints, die das Frontend aufrufen kann.",
+        "Er prüft den Token im Header und entscheidet, ob die anfragende Person angemeldet sein muss.",
+        "Er übersetzt Python-Code in SQL und führt die Abfragen gegen die Datenbank des Projekts aus."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dj-serializer",
+        "term-dj-drf"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "dj-028",
+      "question": "Warum schreibt man in einem ModelSerializer die Felder ausdrücklich auf und nutzt nicht fields = \"__all__\"?",
+      "answer": "Weil man sonst versehentlich Felder preisgeben kann, die nicht in die API gehören, und neue Felder automatisch erscheinen.",
+      "explanation": "Beim User-Model wäre zum Beispiel der Passwort-Hash dabei. Mit einer ausdrücklichen Liste legt man bewusst fest, was die API zeigt, und eine neue Spalte taucht nicht ungewollt in der Antwort auf.",
+      "choices": [
+        "Weil __all__ langsamer läuft, da Django bei jedem Request alle Tabellen der Datenbank durchsucht.",
+        "Weil __all__ seit Django 5 nicht mehr unterstützt wird und beim Start einen Fehler auslöst.",
+        "Weil __all__ bei Models mit einem ForeignKey funktioniert und sonst einen Fehler auslöst."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dj-modelserializer"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "dj-029",
+      "question": "Welchen Statuscode liefert DRF bei einem Validierungsfehler, und welche Codes gelten für erfolgreich, erstellt und nicht gefunden?",
+      "answer": "400 bei Validierungsfehlern, 200 für erfolgreich, 201 für erstellt und 404 für nicht gefunden.",
+      "explanation": "DRF liefert bei fehlerhaften Daten 400 und nicht 422. 204 bedeutet erfolgreich ohne Inhalt, zum Beispiel nach dem Löschen. Die Codes 401 und 403 für Anmeldung und Berechtigung folgen in Level 2.",
+      "choices": [
+        "422 bei Validierungsfehlern, 200 für erfolgreich, 201 für erstellt und 410 für nicht gefunden.",
+        "400 bei Validierungsfehlern, 201 für erfolgreich, 200 für erstellt und 404 für nicht gefunden.",
+        "422 bei Validierungsfehlern, 204 für erfolgreich, 202 für erstellt und 405 für nicht gefunden."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dj-drf",
+        "term-dj-serializer"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "dj-030",
+      "question": "Was ist an einem QuerySet besonders, und wann läuft die Abfrage tatsächlich?",
+      "answer": "QuerySets sind lazy: Die Abfrage läuft erst, wenn man die Daten braucht, zum Beispiel beim Durchlaufen oder bei list().",
+      "explanation": "Deshalb kann man filter, exclude und order_by verketten, ohne dass die Datenbank etwas merkt. Erst beim Durchlaufen mit for oder bei len, list und bool geht eine einzige Abfrage los.",
+      "choices": [
+        "QuerySets sind eager: Die Abfrage läuft sofort bei jedem Methodenaufruf, zum Beispiel schon bei filter().",
+        "QuerySets sind statisch: Die Abfrage läuft einmal beim Start des Servers und ihr Ergebnis wird zwischengespeichert.",
+        "QuerySets sind asynchron: Die Abfrage läuft in einem eigenen Prozess, und das Ergebnis liegt später bereit."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dj-queryset"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "dj-031",
+      "question": "Wann nutzt man Generic Views, und wann ein ModelViewSet?",
+      "answer": "Ein ModelViewSet, wenn man alle CRUD-Aktionen braucht, sonst Generic Views wie ListCreateAPIView, die nur die gewünschten Aktionen bieten.",
+      "explanation": "Ein ModelViewSet bietet alle Aktionen, auch solche, die man gar nicht will, für reines Lesen gibt es ReadOnlyModelViewSet. Generic Views sind genauer: Man wählt nur die Klassen, die man braucht, und setzt queryset und serializer_class. Für Sonderfälle nimmt man APIView.",
+      "choices": [
+        "Ein ModelViewSet bei Ressourcen mit Beziehungen, sonst Generic Views wie ListCreateAPIView bei Ressourcen mit Unterressourcen.",
+        "Generic Views bei Ressourcen mit Datenbank, sonst ein ModelViewSet für alle Ressourcen ohne Datenbank.",
+        "Ein ModelViewSet für jede Ressource, weil Generic Views seit DRF 3 nicht mehr empfohlen werden."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dj-generic-view",
+        "term-dj-viewset"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "dj-032",
+      "question": "Was macht ein Router bei einem ViewSet?",
+      "answer": "Er erzeugt aus dem ViewSet automatisch die URL-Muster, zum Beispiel für Liste, Detail, Anlegen und Löschen.",
+      "explanation": "Mit router = DefaultRouter() und router.register(\"boards\", BoardViewSet) entstehen Adressen wie /boards/ und /boards/42/. Zusätzlich legt der DefaultRouter eine API-Startseite an.",
+      "choices": [
+        "Er prüft vor jeder Anfrage, ob die anfragende Person angemeldet ist und das ViewSet nutzen darf.",
+        "Er wandelt die Objekte des ViewSets in JSON um, damit das Frontend sie als Antwort bekommt.",
+        "Er ordnet die Datenbanktabellen dem ViewSet zu, damit dessen Felder zu den Spalten passen."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dj-router",
+        "term-dj-viewset"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "dj-033",
+      "question": "Wofür überschreibt man get_queryset()?",
+      "answer": "Um das QuerySet dynamisch zu bestimmen, zum Beispiel nur die Objekte der angemeldeten Person.",
+      "explanation": "Beispiel: return Board.objects.filter(owner=self.request.user). Ein festes Attribut queryset kennt den Request nicht. Mit get_queryset sieht jede Person nur ihre eigenen Daten.",
+      "choices": [
+        "Um die Daten vor dem Senden in JSON umzuwandeln, zum Beispiel mit den Feldern des Serializers.",
+        "Um die Datenbank vor dem Start zu migrieren, zum Beispiel mit den neuesten Migrationen der App.",
+        "Um die URL der View zu bestimmen, zum Beispiel mit einem Muster, das den Primärschlüssel enthält."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dj-queryset",
+        "term-dj-generic-view"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "dj-034",
+      "question": "Was ist der Unterschied zwischen Authentifizierung und Permission, und welche Statuscodes gehören dazu?",
+      "answer": "Authentifizierung klärt, wer anfragt, die Permission, was die Person darf. Bei Token-Authentifizierung kommt bei fehlender Anmeldung 401, bei fehlender Berechtigung 403.",
+      "explanation": "Ein ungültiger Token liefert 401. Ohne Token kommt 401 nur, wenn TokenAuthentication als erste Klasse steht, bei SessionAuthentication kommt dann 403. Mit gültigem Token, aber ohne Berechtigung, zum Beispiel beim Löschen fremder Daten, antwortet DRF mit 403.",
+      "choices": [
+        "Authentifizierung klärt, was die Person darf, die Permission, wer anfragt. Bei Token-Authentifizierung kommt bei fehlender Anmeldung 403, bei fehlender Berechtigung 401.",
+        "Authentifizierung klärt, wer anfragt, die Permission, welches Format die Anfrage hat. Bei Token-Authentifizierung kommt bei fehlender Anmeldung 401, bei falschem Format 403.",
+        "Authentifizierung klärt, welches Format die Daten haben, die Permission, wie viele Anfragen erlaubt sind. Bei fehlender Anmeldung und bei Überschreitung kommt 400."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dj-authentication",
+        "term-dj-permission"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "dj-035",
+      "question": "Wie setzt man Permissions in DRF, und was sind typische Klassen?",
+      "answer": "Über permission_classes in der View oder als Standard in REST_FRAMEWORK, zum Beispiel IsAuthenticated, AllowAny und IsAdminUser.",
+      "explanation": "Ohne Angabe gilt standardmäßig AllowAny, also jeder darf. Setzt man IsAuthenticated als Standard und gibt offenen Endpoints wie Login und Registrierung ausdrücklich AllowAny, ist alles andere automatisch geschützt.",
+      "choices": [
+        "Über authentication_classes in der View oder als Standard in REST_FRAMEWORK, zum Beispiel mit IsAuthenticated und AllowAny.",
+        "Über eine eigene Middleware, die jeden Request prüft, zum Beispiel mit den Klassen IsOwner und IsMember.",
+        "Über das Feld permission in jedem Serializer, zum Beispiel permission = \"IsAuthenticated\"."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dj-permission"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "dj-036",
+      "question": "Wie schickt der Client bei der Token-Authentifizierung seinen Token mit?",
+      "answer": "Im HTTP-Header Authorization mit dem Wort Token davor, also Authorization: Token <schlüssel>.",
+      "explanation": "Das Wort davor ist bei der Token-Authentifizierung von DRF Token, bei JWT meist Bearer (mehr dazu in Level 3). Den Token bekommt der Client bei Login oder Registrierung, danach schickt er ihn mit jedem Request.",
+      "choices": [
+        "Als Query-Parameter in der URL der Anfrage, also /boards/?token=<schlüssel>.",
+        "Als Feld im JSON-Body jeder Anfrage, also {\"token\": \"<schlüssel>\"}.",
+        "Als Cookie mit dem Namen sessionid, das der Browser automatisch bei jeder Anfrage sendet."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dj-token",
+        "term-dj-authentication"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "dj-037",
+      "question": "Wie ergänzt man in einem Serializer eine eigene Validierung?",
+      "answer": "Mit einer Methode validate_<feldname> für ein einzelnes Feld oder mit validate für mehrere Felder zusammen.",
+      "explanation": "Beispiel: def validate_email(self, value): ... löst bei Problemen einen ValidationError aus. validate(self, data) prüft Zusammenhänge, zum Beispiel ob zwei Passwörter übereinstimmen. DRF antwortet bei Fehlern mit 400.",
+      "choices": [
+        "Mit einer Methode clean_<feldname> für ein einzelnes Feld oder mit clean für mehrere Felder zusammen.",
+        "Mit einem Dekorator @validate_field über der View für ein Feld oder mit @validate_all für mehrere Felder zusammen.",
+        "Mit einer Methode is_valid_<feldname> im Model für ein Feld oder mit is_valid für mehrere Felder zusammen."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dj-serializer"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "dj-038",
+      "question": "Wie verhindert man, dass ein Passwortfeld in der Antwort der API erscheint?",
+      "answer": "Mit write_only=True, zum Beispiel über extra_kwargs in der Meta-Klasse des Serializers.",
+      "explanation": "Ein write_only-Feld wird beim Anlegen angenommen, aber nie ausgegeben. Das Gegenstück ist read_only, etwa für die id. Gespeichert wird das Passwort mit set_password oder create_user, damit es als Hash abgelegt wird.",
+      "choices": [
+        "Mit hidden=True, zum Beispiel über extra_kwargs in der Meta-Klasse des Serializers.",
+        "Mit private=True, zum Beispiel über extra_kwargs in der Meta-Klasse des Serializers.",
+        "Mit encrypted=True, zum Beispiel über extra_kwargs in der Meta-Klasse des Serializers."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dj-serializer",
+        "term-dj-modelserializer"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "dj-039",
+      "question": "Was ist das N+1-Problem, und wie löst man es?",
+      "answer": "Für eine Liste mit N Einträgen läuft eine Abfrage plus N weitere für verknüpfte Daten. Lösung ist select_related oder prefetch_related.",
+      "explanation": "Gibt eine API 100 Tasks mit Autor aus, entstehen ohne Gegenmaßnahme 101 Abfragen. select_related lädt ForeignKey und OneToOne per JOIN gleich mit, prefetch_related lädt ManyToMany und umgekehrte Beziehungen in einer zweiten Abfrage.",
+      "choices": [
+        "Für eine Liste mit N Einträgen läuft eine Abfrage zu wenig. Lösung ist ein Aufruf von get statt filter.",
+        "Für eine Liste mit N Einträgen läuft die Abfrage N-mal im Hintergrund. Lösung ist ein Wechsel auf SQLite.",
+        "Für eine Liste mit N Einträgen fehlt ein Index. Lösung ist eine Migration, die einen Index ergänzt."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dj-n-plus-one",
+        "term-dj-select-related",
+        "term-dj-prefetch-related"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "dj-040",
+      "question": "Was bedeuten Lookups wie name__icontains und alter__gte?",
+      "answer": "Es sind Zusätze mit doppeltem Unterstrich im Filter: icontains sucht Text ohne Beachtung der Großschreibung, gte heißt größer oder gleich.",
+      "explanation": "Beispiel: Contact.objects.filter(name__icontains=\"an\", alter__gte=18). Weitere Lookups sind exact, startswith, lt, in und isnull.",
+      "choices": [
+        "Es sind Verweise auf andere Models: icontains verweist auf die Tabelle Contact, gte auf das Feld alter.",
+        "Es sind Zusätze mit doppeltem Punkt im Filter: icontains sucht Zahlen im Text, gte heißt gleich oder kleiner.",
+        "Es sind Angaben zur Sortierung im Filter: icontains sortiert absteigend, gte sortiert aufsteigend."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dj-lookup",
+        "term-dj-queryset"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "dj-041",
+      "question": "Wofür dient related_name bei einem ForeignKey?",
+      "answer": "Er legt fest, unter welchem Namen man von der anderen Seite auf die verknüpften Objekte zugreift, zum Beispiel board.tasks.all().",
+      "explanation": "Ohne Angabe heißt der Zugriff task_set. Mit related_name=\"tasks\" im ForeignKey des Task-Models liest sich der Code besser. Bei mehreren Beziehungen zum selben Model ist er außerdem nötig, damit die Namen nicht kollidieren.",
+      "choices": [
+        "Er legt fest, wie die Spalte in der Datenbank heißt, zum Beispiel board_tasks statt board_id.",
+        "Er legt fest, wie das Feld im Admin heißt, zum Beispiel „Tasks“ statt „Board“ in der Übersicht.",
+        "Er legt fest, wie der Endpoint heißt, zum Beispiel /api/tasks/ statt /api/board/ in den URLs."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dj-related-name",
+        "term-dj-foreignkey"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "dj-042",
+      "question": "Wofür braucht man eine Middleware, und was gilt bei CorsMiddleware?",
+      "answer": "Sie bearbeitet jeden Request und jede Response, zum Beispiel für Sicherheit und CORS. CorsMiddleware steht vor CommonMiddleware.",
+      "explanation": "Middlewares laufen in der Reihenfolge von MIDDLEWARE, bei der Antwort rückwärts. CorsMiddleware muss vor CommonMiddleware stehen, damit die CORS-Header auch bei Antworten gesetzt werden, die CommonMiddleware erzeugt.",
+      "choices": [
+        "Sie bearbeitet Requests mit einem Token, zum Beispiel für Anmeldung. CorsMiddleware steht vor allen Apps.",
+        "Sie bearbeitet jeden Request für Entwickler, zum Beispiel beim Debuggen. CorsMiddleware steht am Ende der Liste.",
+        "Sie bearbeitet jede Datenbankabfrage, zum Beispiel für Zwischenspeicherung. CorsMiddleware steht in INSTALLED_APPS."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dj-middleware",
+        "term-dj-cors"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "dj-043",
+      "question": "Wie löst man CORS-Fehler zwischen einem Angular-Frontend und einer Django-API?",
+      "answer": "Mit django-cors-headers: Paket und Middleware eintragen und die Adresse des Frontends in CORS_ALLOWED_ORIGINS aufnehmen.",
+      "explanation": "In CORS_ALLOWED_ORIGINS gehört die Adresse des Frontends, zum Beispiel http://localhost:4200, nicht die des Django-Servers. Der Browser erzwingt CORS, nicht der Server, deshalb fällt der Fehler nur im Browser auf.",
+      "choices": [
+        "Mit django-cors-headers: Paket eintragen und die Adresse der Django-API in CORS_ALLOWED_ORIGINS aufnehmen.",
+        "Mit der Middleware CsrfViewMiddleware: Sie erlaubt Anfragen anderer Adressen, sobald sie in INSTALLED_APPS steht.",
+        "Mit einem Header X-Allow-Origin im Angular-HttpClient: Der Browser akzeptiert die Antwort dann ohne Zustimmung des Servers."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dj-cors"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "dj-044",
+      "question": "Warum braucht man bei Token-Authentifizierung in DRF keinen CSRF-Schutz?",
+      "answer": "Ein Token wird nicht automatisch vom Browser gesendet, sondern vom Client bewusst im Header mitgegeben.",
+      "explanation": "CSRF nutzt aus, dass Browser Cookies selbst mitschicken. Bei SessionAuthentication erzwingt DRF deshalb CSRF-Prüfung. Bei TokenAuthentication bleibt die CSRF-Middleware aktiv, man muss sie nicht auskommentieren.",
+      "choices": [
+        "Ein Token läuft nach wenigen Minuten ab, deshalb bleibt für einen Angreifer keine Zeit für einen Angriff.",
+        "Ein Token ist verschlüsselt, deshalb kann ein Angreifer den Inhalt der Anfrage nicht lesen und fälschen.",
+        "Ein Token wird über HTTPS gesendet, deshalb kann kein Angreifer den Weg der Anfrage mitverfolgen."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dj-csrf",
+        "term-dj-token"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "dj-045",
+      "question": "Wann muss ein Custom User Model angelegt werden?",
+      "answer": "Vor dem ersten migrate, sobald man nicht das Standard-User-Model nutzen will, zum Beispiel bei Login per E-Mail.",
+      "explanation": "Üblich ist eine Klasse, die von AbstractUser erbt, und der Eintrag AUTH_USER_MODEL in der settings.py. Ein späterer Wechsel ist mühsam, weil andere Tabellen schon auf das alte Model verweisen. Die Django-Dokumentation empfiehlt, bei neuen Projekten immer ein Custom User Model anzulegen, auch wenn das Standardmodell zunächst reicht.",
+      "choices": [
+        "Nach dem ersten migrate, sobald die Datenbank gefüllt ist, zum Beispiel wenn die ersten Personen registriert sind.",
+        "Beim ersten Aufruf des Admins, sobald man sich zum ersten Mal mit einem Superuser anmelden will.",
+        "Erst beim Deployment, sobald das Projekt auf einen Server geladen und dort eingerichtet wird."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dj-custom-user"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "dj-046",
+      "question": "Wie richtet man Pagination in DRF ein?",
+      "answer": "In REST_FRAMEWORK eine Pagination-Klasse und PAGE_SIZE eintragen, zum Beispiel PageNumberPagination mit 20.",
+      "explanation": "Standardmäßig gibt es keine Pagination, die API liefert die ganze Liste. Die Antwort enthält dann count, next, previous und die Ergebnisliste results. Das Frontend ruft Seiten mit ?page=2 ab. So liefert die API bei großen Tabellen nicht alles auf einmal.",
+      "choices": [
+        "In REST_FRAMEWORK den Eintrag PAGINATE_BY = 20 setzen, der die Seitengröße für alle Views festlegt.",
+        "In jedem Serializer die Option many=True mit page_size=20 setzen, damit er die Liste in Gruppen teilt.",
+        "In der urls.py ein Muster mit <int:page> ergänzen, das die Seite als festen Teil der Adresse nutzt."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dj-pagination",
+        "term-dj-drf"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "dj-047",
+      "question": "Was gehört in eine .env, und warum liegt eine .env.template im Repository?",
+      "answer": "Geheime und umgebungsabhängige Werte wie der SECRET_KEY. Die Vorlage zeigt, welche Werte nötig sind, ohne echte Geheimnisse zu enthalten.",
+      "explanation": "Die .env steht in der .gitignore. Wer das Projekt klont, kopiert die Vorlage mit cp .env.template .env und trägt eigene Werte ein. Gelesen werden sie mit python-dotenv und os.getenv.",
+      "choices": [
+        "Alle Einstellungen des Projekts samt Apps und Middleware. Die Vorlage dient dem Vergleich mit der settings.py.",
+        "Die Pakete des Projekts samt Versionen. Die Vorlage zeigt, welche Pakete beim Deployment erneuert werden.",
+        "Die Migrationen des Projekts samt Reihenfolge. Die Vorlage zeigt, welche Migrationen noch angewendet werden."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dj-env",
+        "term-dj-secret-key"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "dj-048",
+      "question": "Was ist der Unterschied zwischen null=True und blank=True bei einem Feld?",
+      "answer": "null=True erlaubt NULL in der Datenbank, blank=True erlaubt bei der Validierung ein leeres Feld.",
+      "explanation": "Bei Textfeldern nutzt man in der Regel blank=True ohne null=True, damit es nicht zwei Arten von „leer“ gibt, nämlich NULL und einen leeren String. Bei Zahlen und Datumsfeldern braucht ein optionales Feld beides. Eine Ausnahme ist ein CharField mit unique=True und blank=True, dieses Feld braucht dann null=True.",
+      "choices": [
+        "null=True erlaubt bei der Validierung ein leeres Feld, blank=True erlaubt NULL in der Datenbank.",
+        "null=True gilt für Textfelder und blank=True für Zahlenfelder, beide lassen sich nicht kombinieren.",
+        "null=True löscht den Wert beim Speichern, blank=True setzt ihn auf den Standardwert zurück."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dj-null-blank"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "dj-049",
+      "question": "Wie richtet man die Token-Authentifizierung ein, und wie bekommt ein Client seinen Token?",
+      "answer": "rest_framework.authtoken in INSTALLED_APPS eintragen, migrieren und TokenAuthentication als Standard setzen. Den Token liefert ein Login-Endpoint, zum Beispiel obtain_auth_token.",
+      "explanation": "Pro Person gibt es einen Eintrag in der Token-Tabelle, zum Beispiel über Token.objects.get_or_create(user=user). Bei Registrierung oder Login schickt die View den Schlüssel zurück, der Client sendet ihn danach im Header Authorization: Token ... mit.",
+      "choices": [
+        "rest_framework.authtoken in MIDDLEWARE eintragen, migrieren und SessionAuthentication als Standard setzen. Den Token liefert der Django Admin beim Anmelden.",
+        "django.contrib.tokens in INSTALLED_APPS eintragen, migrieren und BasicAuthentication als Standard setzen. Den Token liefert die settings.py beim Start.",
+        "rest_framework.authtoken in INSTALLED_APPS eintragen, die Migration auslassen und CORS als Standard setzen. Den Token liefert der Browser als Cookie."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dj-token",
+        "term-dj-authentication"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "dj-050",
+      "question": "Was unterscheidet Session- von Token-Authentifizierung, und wann nutzt man welche?",
+      "answer": "Eine Session liegt auf dem Server und läuft über ein Cookie, einen Token schickt der Client im Header. Für getrennte Frontends und mobile Apps ist der Token üblich.",
+      "explanation": "Das Cookie sendet der Browser von selbst, deshalb braucht die Session CSRF-Schutz. Ein Angular-Frontend auf einer anderen Adresse nutzt meist Tokens, klassische Seiten mit Django-Templates meist Sessions.",
+      "choices": [
+        "Eine Session liegt auf dem Server und läuft über einen Header, einen Token sendet der Browser als Cookie. Für mobile Apps ist die Session üblich.",
+        "Eine Session liegt im Browser und läuft über das Cookie, einen Token speichert der Server in der Sitzung. Für getrennte Frontends ist die Session üblich.",
+        "Eine Session gilt für Formulare, ein Token für JSON, beide speichert der Browser im Cookie. Für mobile Apps ist die Session üblich."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dj-token",
+        "term-dj-authentication",
+        "term-dj-csrf"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "dj-051",
+      "question": "Was ist der Unterschied zwischen has_permission und has_object_permission in einer eigenen Permission-Klasse?",
+      "answer": "has_permission prüft den Zugriff auf die View insgesamt, has_object_permission prüft zusätzlich ein einzelnes Objekt, zum Beispiel ob die Person Besitzer ist.",
+      "explanation": "Eigene Klassen erben von BasePermission. has_object_permission läuft nur bei Detail-Views über get_object(), nicht bei Listen. Für Listen schränkt man deshalb zusätzlich get_queryset ein.",
+      "choices": [
+        "has_permission prüft ein einzelnes Objekt, has_object_permission prüft den Zugriff auf die View insgesamt, zum Beispiel ob die Person angemeldet ist.",
+        "has_permission prüft den Zugriff beim Lesen, has_object_permission prüft den Zugriff beim Schreiben, zum Beispiel ob die Person Besitzer ist.",
+        "has_permission prüft den Zugriff auf die Datenbank, has_object_permission prüft den Zugriff auf eine Datei, zum Beispiel ob die Person Admin ist."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dj-permission"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "dj-052",
+      "question": "Wie unterscheiden sich PUT und PATCH in DRF, und was liefert DELETE?",
+      "answer": "PUT ersetzt das Objekt vollständig, PATCH ändert nur die mitgeschickten Felder. DELETE liefert bei Erfolg 204.",
+      "explanation": "Intern ruft PATCH update mit partial=True auf, deshalb sind Pflichtfelder bei PATCH nicht nötig. Bei einem ModelViewSet heißen die Aktionen update und partial_update.",
+      "choices": [
+        "PUT ändert nur die mitgeschickten Felder, PATCH ersetzt das Objekt vollständig. DELETE liefert bei Erfolg 204.",
+        "PUT ändert ein Objekt, PATCH legt ein neues an. DELETE liefert bei Erfolg 200 mit dem gelöschten Objekt.",
+        "PUT ersetzt das Objekt vollständig, PATCH löscht die mitgeschickten Felder. DELETE liefert bei Erfolg 204."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dj-drf",
+        "term-dj-serializer"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "dj-053",
+      "question": "Welche Standardwerte hat DRF ohne eigene Einstellungen für Permissions, Pagination und Throttling?",
+      "answer": "Jeder darf zugreifen (AllowAny), Listen kommen komplett ohne Pagination, und es gibt kein Throttling.",
+      "explanation": "Deshalb setzt man in REST_FRAMEWORK meist selbst IsAuthenticated als Standard und eine Pagination-Klasse. Schaltet man Pagination erst später ein, ändert sich das Format: Statt einer Liste kommt ein Objekt mit count und results.",
+      "choices": [
+        "Angemeldete Personen dürfen zugreifen (IsAuthenticated), Listen kommen mit 10 Einträgen pro Seite, und es gibt ein Limit pro Tag.",
+        "Admins dürfen zugreifen (IsAdminUser), Listen kommen komplett ohne Pagination, und es gibt ein Limit pro Minute.",
+        "Jeder darf zugreifen (AllowAny), Listen kommen mit 100 Einträgen pro Seite, und es gibt kein Throttling."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dj-permission",
+        "term-dj-pagination"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "dj-054",
+      "question": "Wie baut man in einer DRF-Liste Filter, Suche und Sortierung ein?",
+      "answer": "Mit request.query_params in get_queryset oder mit den DRF-Klassen SearchFilter und OrderingFilter sowie dem Zusatzpaket django-filter.",
+      "explanation": "Beispiel: /tasks/?status=open&search=bug&ordering=-created. Mit query_params liest man die Werte aus der Adresse und filtert das QuerySet selbst, die Filterklassen nehmen einem diese Arbeit ab. Selbst filtert man zum Beispiel mit Lookups: queryset.filter(title__icontains=suchtext).",
+      "choices": [
+        "Mit request.body in get_queryset oder mit den Serializer-Klassen SearchField und OrderField sowie dem Zusatzpaket django-sorting.",
+        "Mit request.data in get_queryset oder mit dem Zusatzpaket django-cors-headers und der Klasse CorsFilter.",
+        "Mit request.session in get_queryset oder mit dem Paket rest_framework.authtoken und den Klassen TokenSearch und TokenOrder."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dj-queryset",
+        "term-dj-lookup"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "dj-055",
+      "question": "Wie speichert man bei der Registrierung ein Passwort richtig?",
+      "answer": "Mit create_user oder set_password, damit Django das Passwort als Hash ablegt und nicht im Klartext.",
+      "explanation": "User.objects.create(password=...) würde den Text unverändert speichern. Im Serializer ist das Feld write_only, und validate prüft, ob Passwort und Wiederholung übereinstimmen. Danach schickt die View Token und Daten zurück.",
+      "choices": [
+        "Mit User.objects.create und dem Passwort als Feld, damit Django es beim Speichern automatisch verschlüsselt.",
+        "Mit einem eigenen Feld password_hash, das der Serializer mit hashlib.md5 füllt, damit niemand das Passwort lesen kann.",
+        "Mit dem Klartext im Feld password, weil Django das Passwort beim Login automatisch hasht und vergleicht."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dj-serializer",
+        "term-dj-modelserializer"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "dj-056",
+      "question": "Wofür überschreibt man perform_create in einer View?",
+      "answer": "Um beim Anlegen zusätzliche Werte zu setzen, die nicht aus dem Request stammen, zum Beispiel serializer.save(owner=self.request.user).",
+      "explanation": "Der Client schickt keinen Besitzer mit, die View ergänzt ihn aus dem angemeldeten User. Das ist sicherer, als dem Client das Feld zu überlassen, weil niemand Objekte für fremde Personen anlegen kann.",
+      "choices": [
+        "Um die URL des neuen Objekts festzulegen, zum Beispiel mit einer Adresse, die den Primärschlüssel enthält.",
+        "Um nach dem Anlegen eine Antwort zu bauen, zum Beispiel mit dem Statuscode 201 und einer Nachricht.",
+        "Um die Felder des Serializers festzulegen, zum Beispiel mit einer Liste der erlaubten Namen."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dj-generic-view",
+        "term-dj-serializer"
+      ],
+      "section": "level3"
+    },
+    {
+      "id": "dj-057",
+      "question": "Wofür nutzt man ein SerializerMethodField?",
+      "answer": "Für ein berechnetes, schreibgeschütztes Feld, dessen Wert eine Methode get_<feldname> liefert.",
+      "explanation": "Beispiel: task_count = serializers.SerializerMethodField() mit def get_task_count(self, obj): return obj.tasks.count(). Das Feld erscheint in der Antwort, existiert aber nicht in der Datenbank.",
+      "choices": [
+        "Für ein Feld, das aus einer anderen Tabelle stammt und beim Anlegen im Request mitgeschickt werden muss.",
+        "Für ein Feld, das mehrere Werte als Liste speichert und beim Lesen in einzelne Felder aufteilt.",
+        "Für ein Feld, das im Admin erscheint und für die API komplett ausgeblendet wird."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dj-serializer"
+      ],
+      "section": "level3"
+    },
+    {
+      "id": "dj-058",
+      "question": "Wie geht DRF mit verschachtelten Serializern um, zum Beispiel Tasks innerhalb eines Boards?",
+      "answer": "Beim Lesen funktioniert es direkt, beim Schreiben muss man create und update selbst ergänzen.",
+      "explanation": "Ein verschachtelter Serializer wie tasks = TaskSerializer(many=True) liefert Tasks im Board. DRF speichert verschachtelte Daten aber nicht von selbst. Oft sind getrennte Endpoints für Tasks die einfachere Lösung.",
+      "choices": [
+        "Beim Lesen muss man alles selbst bauen, beim Schreiben speichert DRF verschachtelte Daten automatisch.",
+        "Es funktioniert in beiden Richtungen von selbst, sobald many=True gesetzt ist und das Feld einen Namen hat.",
+        "Es funktioniert bei ManyToMany-Feldern, bei ForeignKey sind verschachtelte Serializer nicht möglich."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dj-serializer"
+      ],
+      "section": "level3"
+    },
+    {
+      "id": "dj-059",
+      "question": "Wie baut man in einem Filter eine ODER-Bedingung?",
+      "answer": "Mit Q-Objekten, zum Beispiel Task.objects.filter(Q(status=\"open\") | Q(owner=user)).",
+      "explanation": "Mehrere Argumente in filter() werden mit UND verknüpft. Für ODER nutzt man Q mit dem Zeichen |, für UND & und für Verneinung ~. Q-Objekte lassen sich beliebig verschachteln.",
+      "choices": [
+        "Mit Or-Objekten, zum Beispiel Task.objects.filter(Or(status=\"open\", owner=user)).",
+        "Mit einem Komma, zum Beispiel Task.objects.filter(status=\"open\", owner=user).",
+        "Mit zwei Aufrufen, zum Beispiel Task.objects.filter(status=\"open\").get(owner=user)."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dj-q-object"
+      ],
+      "section": "level3"
+    },
+    {
+      "id": "dj-060",
+      "question": "Warum schreibt man update(zaehler=F(\"zaehler\") + 1) statt den Wert zu lesen und wieder zu speichern?",
+      "answer": "Weil die Rechnung dann atomar in der Datenbank läuft und bei gleichzeitigen Anfragen keine Zähler verloren gehen.",
+      "explanation": "Beim Lesen und Speichern in Python können zwei Requests denselben alten Wert lesen und beide dasselbe Ergebnis schreiben. Ein F-Ausdruck übersetzt Django in eine einzige SQL-Anweisung der Datenbank.",
+      "choices": [
+        "Weil Django die Rechnung dann im Speicher des Servers ausführt und dadurch weniger Zeit braucht.",
+        "Weil die Rechnung dann im Browser des Clients läuft und die Datenbank dadurch entlastet wird.",
+        "Weil Python Zahlen aus der Datenbank sonst als Text liest und deshalb nicht rechnen kann."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dj-f-expression"
+      ],
+      "section": "level3"
+    },
+    {
+      "id": "dj-061",
+      "question": "Wofür nutzt man transaction.atomic?",
+      "answer": "Um mehrere Datenbankänderungen zusammenzufassen: Entweder gelingen alle oder bei einem Fehler wird keine übernommen.",
+      "explanation": "Beispiel: Beim Anlegen eines Boards werden Board und Mitgliedschaft gespeichert. Schlägt der zweite Schritt fehl, würde ohne atomic ein halbes Board in der Datenbank bleiben. Mit atomic wird alles zurückgerollt.",
+      "choices": [
+        "Um Datenbankabfragen zu beschleunigen: Sie werden gesammelt und gemeinsam an die Datenbank geschickt.",
+        "Um Datensätze vor Änderungen zu schützen: Sie werden gesperrt, bis die Person sich wieder abmeldet.",
+        "Um Änderungen zeitverzögert auszuführen: Sie laufen später im Hintergrund, ohne den Request zu blockieren."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dj-atomic"
+      ],
+      "section": "level3"
+    },
+    {
+      "id": "dj-062",
+      "question": "Was sind Signals, und welchen Nachteil haben sie?",
+      "answer": "Mit Signals reagiert Code auf Ereignisse, zum Beispiel post_save, ohne dass der Auslöser davon weiß. Der Ablauf ist schwerer nachzuvollziehen.",
+      "explanation": "Typisch ist, nach dem Anlegen eines Users automatisch ein Token zu erzeugen. Der Nachteil: Wer die Methode save liest, sieht den Nebeneffekt nicht. Bei einfachen Fällen ist ein expliziter Aufruf oft übersichtlicher.",
+      "choices": [
+        "Mit Signals schickt der Server Nachrichten an den Browser, zum Beispiel per WebSocket. Der Nachteil ist die Last.",
+        "Mit Signals werden Fehler im Code gemeldet, zum Beispiel per E-Mail. Der Nachteil ist, dass sie Fehler verbergen.",
+        "Mit Signals startet man Aufgaben nach Zeitplan, zum Beispiel jede Nacht. Der Nachteil ist, dass sie Cron brauchen."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dj-signal"
+      ],
+      "section": "level3"
+    },
+    {
+      "id": "dj-063",
+      "question": "Wofür nutzt man Throttling in DRF?",
+      "answer": "Um zu begrenzen, wie oft ein Client die API aufrufen darf, zum Beispiel 100 Anfragen pro Tag.",
+      "explanation": "Standardmäßig ist kein Throttling aktiv. Man stellt es über DEFAULT_THROTTLE_CLASSES und DEFAULT_THROTTLE_RATES ein. Es schützt vor Missbrauch, etwa vor dem Durchprobieren von Passwörtern am Login. Bei Überschreitung antwortet die API mit 429.",
+      "choices": [
+        "Um zu begrenzen, wie groß eine Antwort der API sein darf, zum Beispiel 100 Einträge pro Seite.",
+        "Um zu begrenzen, wie lange eine Anfrage dauern darf, zum Beispiel 100 Millisekunden pro Aufruf.",
+        "Um zu begrenzen, wie viele Datensätze eine Person anlegen darf, zum Beispiel 100 Boards insgesamt."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dj-throttling"
+      ],
+      "section": "level3"
+    },
+    {
+      "id": "dj-064",
+      "question": "Wie testet man eine DRF-API?",
+      "answer": "Mit APITestCase und APIClient. Django legt dafür eine eigene Testdatenbank an und löscht sie danach wieder.",
+      "explanation": "Der APIClient schickt Requests an die Endpoints, mit force_authenticate meldet man eine Person an. Die echte Datenbank bleibt unberührt, gestartet wird mit python manage.py test.",
+      "choices": [
+        "Mit APITestCase und APIClient. Die Tests laufen gegen die echte Datenbank, damit die Daten realistisch sind.",
+        "Mit dem Entwicklungsserver und einem Datei-Watcher. Django führt die Anfragen automatisch aus und vergleicht die Antworten mit den Models.",
+        "Mit dem Admin und seinen Testseiten. Django prüft darüber, ob die Endpoints die erwarteten Statuscodes liefern."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dj-drf"
+      ],
+      "section": "level3"
+    },
+    {
+      "id": "dj-065",
+      "question": "Was unterscheidet die Token-Authentifizierung von DRF von JWT?",
+      "answer": "Der DRF-Token liegt in der Datenbank und wird bei jedem Request nachgeschlagen, ein JWT ist signiert und enthält seine Daten selbst.",
+      "explanation": "Ein DRF-Token lässt sich durch Löschen sofort widerrufen, läuft aber nicht von selbst ab und gehört genau einer Person. Bei einem JWT lässt sich die Signatur ohne Datenbankabfrage prüfen, er ist aber schwerer zu widerrufen, deshalb läuft er meist kurz ab. JWT ist in DRF nicht eingebaut, sondern kommt über ein Zusatzpaket.",
+      "choices": [
+        "Der DRF-Token ist signiert und enthält seine Daten selbst, ein JWT liegt in der Datenbank und wird nachgeschlagen.",
+        "Der DRF-Token gilt für den Browser und läuft beim Schließen ab, ein JWT liegt in einer Sitzungsdatei auf dem Server.",
+        "Der DRF-Token wird im Cookie gesendet und braucht CSRF-Schutz, ein JWT steht im Body jeder Anfrage."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dj-token",
+        "term-dj-jwt"
+      ],
+      "section": "level3"
+    },
+    {
+      "id": "dj-066",
+      "question": "Warum benutzt man in der Produktion nicht runserver?",
+      "answer": "Weil er für die Entwicklung gedacht und nicht auf Sicherheit und Last ausgelegt ist. In der Produktion läuft ein WSGI- oder ASGI-Server wie Gunicorn oder Uvicorn davor.",
+      "explanation": "Dazu kommt DEBUG=False, passende ALLOWED_HOSTS und collectstatic für statische Dateien. Meist steht noch ein Webserver wie Nginx davor, der HTTPS und statische Dateien übernimmt.",
+      "choices": [
+        "Weil er keine statischen Dateien ausliefern kann. In der Produktion übernimmt das Django selbst über collectstatic.",
+        "Weil er keine Migrationen ausführen kann. In der Produktion läuft migrate nach jedem Request automatisch.",
+        "Weil er je Start eine Datenbank nutzen kann. In der Produktion braucht jede Anfrage ihre eigene Datenbank."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dj-wsgi"
+      ],
+      "section": "level3"
+    },
+    {
+      "id": "dj-067",
+      "question": "Was ist der Unterschied zwischen annotate und aggregate?",
+      "answer": "annotate ergänzt jedes Objekt um einen berechneten Wert, aggregate liefert ein Ergebnis über das gesamte QuerySet, zum Beispiel einen Durchschnitt.",
+      "explanation": "Board.objects.annotate(task_count=Count(\"tasks\")) gibt jedem Board eine Zahl. Task.objects.aggregate(Avg(\"points\")) liefert ein Dictionary mit einem Durchschnitt über alle Tasks. annotate passt zu Listen-Endpoints, weil die Zahl in derselben Abfrage mitkommt.",
+      "choices": [
+        "annotate liefert ein Ergebnis über das gesamte QuerySet, aggregate ergänzt jedes Objekt um einen berechneten Wert.",
+        "annotate speichert den berechneten Wert in der Datenbank, aggregate berechnet ihn bei jedem Aufruf neu im Speicher.",
+        "annotate gilt für Zahlen wie Count und Sum, aggregate gilt für Text wie Concat und Upper in einem Feld."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dj-queryset",
+        "term-dj-orm"
+      ],
+      "section": "level3"
+    }
+  ],
+  "terms": [
+    {
+      "id": "term-dj-django",
+      "term": "Django",
+      "definition": "Python-Webframework mit vielen eingebauten Bausteinen: ORM, Admin, Authentifizierung, Formulare und Templates. Es gibt eine feste Struktur vor.",
+      "section": "basics"
+    },
+    {
+      "id": "term-dj-drf",
+      "term": "Django REST Framework (DRF)",
+      "definition": "Erweiterung für Django, mit der man Web-APIs baut. Sie bringt Serializer, API-Views, Authentifizierung, Permissions und eine im Browser bedienbare API-Oberfläche mit.",
+      "section": "basics"
+    },
+    {
+      "id": "term-dj-mvt",
+      "term": "MVT",
+      "definition": "Model, View, Template: das Architekturmuster von Django. Das Model beschreibt die Daten, die View enthält die Logik, das Template die Darstellung.",
+      "section": "basics"
+    },
+    {
+      "id": "term-dj-orm",
+      "term": "ORM",
+      "definition": "Object-Relational Mapper. Er bildet Tabellen als Python-Klassen und Zeilen als Objekte ab, sodass man Datenbanken ohne handgeschriebenes SQL nutzt.",
+      "section": "basics"
+    },
+    {
+      "id": "term-dj-project",
+      "term": "Projekt",
+      "definition": "Das Gesamtpaket einer Django-Anwendung mit Einstellungen (settings.py) und zentraler URL-Konfiguration. Es besteht aus einer oder mehreren Apps.",
+      "section": "basics"
+    },
+    {
+      "id": "term-dj-app",
+      "term": "App",
+      "definition": "Ein in sich geschlossener Teil eines Projekts mit eigenen Models, Views und URLs, zum Beispiel auth_app oder boards_app.",
+      "section": "basics"
+    },
+    {
+      "id": "term-dj-admin",
+      "term": "Django Admin",
+      "definition": "Automatisch erzeugte Verwaltungsoberfläche, über die man die Daten registrierter Models ansehen, anlegen und ändern kann.",
+      "section": "basics"
+    },
+    {
+      "id": "term-dj-manage-py",
+      "term": "manage.py",
+      "definition": "Kommandozeilenwerkzeug im Projektordner, zum Beispiel für runserver, makemigrations, migrate, startapp und createsuperuser.",
+      "section": "basics"
+    },
+    {
+      "id": "term-dj-model",
+      "term": "Model",
+      "definition": "Python-Klasse, die von models.Model erbt und eine Datenbanktabelle beschreibt. Jedes Attribut ist ein Feld der Tabelle.",
+      "section": "basics"
+    },
+    {
+      "id": "term-dj-migration",
+      "term": "Migration",
+      "definition": "Datei, die eine Änderung am Datenbankschema beschreibt. makemigrations erzeugt sie aus den Model-Änderungen, migrate wendet sie an.",
+      "section": "level1"
+    },
+    {
+      "id": "term-dj-view",
+      "term": "View",
+      "definition": "Funktion oder Klasse, die einen Request entgegennimmt und eine Response zurückgibt. Hier liegt die Logik der API.",
+      "section": "basics"
+    },
+    {
+      "id": "term-dj-urlconf",
+      "term": "URL-Konfiguration",
+      "definition": "Die Zuordnung von URL-Mustern zu Views in der Datei urls.py. Mit include() bindet das Projekt die urls.py der Apps ein.",
+      "section": "basics"
+    },
+    {
+      "id": "term-dj-settings",
+      "term": "settings.py",
+      "definition": "Zentrale Einstellungsdatei des Projekts, zum Beispiel INSTALLED_APPS, MIDDLEWARE, DATABASES und SECRET_KEY.",
+      "section": "level1"
+    },
+    {
+      "id": "term-dj-secret-key",
+      "term": "SECRET_KEY",
+      "definition": "Geheimer Schlüssel, mit dem Django unter anderem Sessions und Signaturen absichert. Er gehört in die .env und nie ins Repository.",
+      "section": "level1"
+    },
+    {
+      "id": "term-dj-queryset",
+      "term": "QuerySet",
+      "definition": "Das Ergebnis einer Datenbankabfrage über den ORM, zum Beispiel Model.objects.filter(...). Es wird erst ausgeführt, wenn man die Daten braucht (Lazy Evaluation).",
+      "section": "level1"
+    },
+    {
+      "id": "term-dj-foreignkey",
+      "term": "ForeignKey",
+      "definition": "Feld, das einen Datensatz mit genau einem Datensatz eines anderen Models verknüpft (n:1). Dazu gehört die Angabe on_delete.",
+      "section": "level1"
+    },
+    {
+      "id": "term-dj-serializer",
+      "term": "Serializer",
+      "definition": "Wandelt Model-Objekte in JSON-fähige Daten um und umgekehrt. Dabei validiert er auch eingehende Daten.",
+      "section": "basics"
+    },
+    {
+      "id": "term-dj-modelserializer",
+      "term": "ModelSerializer",
+      "definition": "Serializer, der seine Felder aus einem Model ableitet. Die Felder werden in Meta.fields ausdrücklich aufgelistet.",
+      "section": "level1"
+    },
+    {
+      "id": "term-dj-related-name",
+      "term": "related_name",
+      "definition": "Name, unter dem man von der anderen Seite einer Beziehung auf die verknüpften Objekte zugreift, zum Beispiel board.tasks.all().",
+      "section": "level2"
+    },
+    {
+      "id": "term-dj-manytomany",
+      "term": "ManyToManyField",
+      "definition": "Feld für eine n:m-Beziehung. Django legt dafür automatisch eine Zwischentabelle an.",
+      "section": "level1"
+    },
+    {
+      "id": "term-dj-generic-view",
+      "term": "Generic View",
+      "definition": "Fertige DRF-View-Klasse für eine typische Aufgabe, zum Beispiel ListCreateAPIView oder RetrieveUpdateDestroyAPIView. Man ergänzt nur queryset und serializer_class.",
+      "section": "level2"
+    },
+    {
+      "id": "term-dj-viewset",
+      "term": "ViewSet",
+      "definition": "DRF-Klasse, die mehrere Aktionen einer Ressource bündelt (list, create, retrieve, update, destroy). Ein Router erzeugt die zugehörigen URLs.",
+      "section": "level2"
+    },
+    {
+      "id": "term-dj-router",
+      "term": "Router",
+      "definition": "DRF-Klasse, die aus einem ViewSet die URL-Muster erzeugt, zum Beispiel DefaultRouter().",
+      "section": "level2"
+    },
+    {
+      "id": "term-dj-authentication",
+      "term": "Authentifizierung",
+      "definition": "Klärt, wer anfragt, zum Beispiel über einen Token im Header. Ohne gültige Angaben antwortet die API bei Token-Authentifizierung als erster Klasse mit 401.",
+      "section": "level2"
+    },
+    {
+      "id": "term-dj-permission",
+      "term": "Permission",
+      "definition": "Klärt, ob die angemeldete Person etwas darf. Die Prüfung läuft über permission_classes, bei fehlender Berechtigung antwortet die API mit 403.",
+      "section": "level2"
+    },
+    {
+      "id": "term-dj-token",
+      "term": "Token",
+      "definition": "Zufälliger Schlüssel, der einer Person zugeordnet ist. Der Client schickt ihn im Header Authorization: Token ... mit jedem Request.",
+      "section": "level2"
+    },
+    {
+      "id": "term-dj-middleware",
+      "term": "Middleware",
+      "definition": "Schicht, die jeden Request vor der View und jede Response nach der View bearbeitet, zum Beispiel für Sicherheit, Sessions oder CORS.",
+      "section": "level2"
+    },
+    {
+      "id": "term-dj-cors",
+      "term": "CORS (Cross-Origin Resource Sharing)",
+      "definition": "Browser-Mechanismus, der Anfragen an eine fremde Herkunft nur erlaubt, wenn der Server zustimmt. In Django löst man es mit django-cors-headers.",
+      "section": "level2"
+    },
+    {
+      "id": "term-dj-csrf",
+      "term": "CSRF (Cross-Site Request Forgery)",
+      "definition": "Angriff, bei dem eine fremde Seite im Namen einer angemeldeten Person Anfragen auslöst. Django schützt über ein CSRF-Token, bei Token-Authentifizierung in DRF ist das nicht nötig.",
+      "section": "level2"
+    },
+    {
+      "id": "term-dj-lookup",
+      "term": "Field Lookup",
+      "definition": "Zusatz im Filter mit doppeltem Unterstrich, zum Beispiel name__icontains, alter__gte oder datum__year.",
+      "section": "level2"
+    },
+    {
+      "id": "term-dj-select-related",
+      "term": "select_related",
+      "definition": "Lädt verknüpfte Objekte einer ForeignKey- oder OneToOne-Beziehung gleich per JOIN mit und spart dadurch viele Einzelabfragen.",
+      "section": "level2"
+    },
+    {
+      "id": "term-dj-prefetch-related",
+      "term": "prefetch_related",
+      "definition": "Lädt verknüpfte Objekte in einer zweiten Abfrage vor, zum Beispiel bei ManyToMany und umgekehrten ForeignKey-Beziehungen.",
+      "section": "level2"
+    },
+    {
+      "id": "term-dj-n-plus-one",
+      "term": "N+1-Problem",
+      "definition": "Für eine Liste mit N Einträgen läuft eine Abfrage plus N weitere für verknüpfte Daten. Man behebt es mit select_related oder prefetch_related.",
+      "section": "level2"
+    },
+    {
+      "id": "term-dj-custom-user",
+      "term": "Custom User Model",
+      "definition": "Eigenes User-Model, meist von AbstractUser abgeleitet und über AUTH_USER_MODEL eingetragen. Es muss vor dem ersten migrate angelegt werden.",
+      "section": "level2"
+    },
+    {
+      "id": "term-dj-pagination",
+      "term": "Pagination",
+      "definition": "Aufteilung langer Listen in Seiten. In DRF stellt man sie über eine Pagination-Klasse und PAGE_SIZE ein.",
+      "section": "level2"
+    },
+    {
+      "id": "term-dj-env",
+      "term": ".env",
+      "definition": "Datei mit geheimen oder umgebungsabhängigen Werten wie SECRET_KEY. Sie steht in der .gitignore, eine .env.template dient als Vorlage.",
+      "section": "level1"
+    },
+    {
+      "id": "term-dj-null-blank",
+      "term": "null und blank",
+      "definition": "null=True erlaubt NULL in der Datenbank, blank=True erlaubt ein leeres Feld bei der Validierung. Bei Textfeldern nutzt man in der Regel blank=True ohne null=True.",
+      "section": "level2"
+    },
+    {
+      "id": "term-dj-q-object",
+      "term": "Q-Objekt",
+      "definition": "Erlaubt Filter mit ODER und Verneinung, zum Beispiel Q(a=1) | Q(b=2).",
+      "section": "level3"
+    },
+    {
+      "id": "term-dj-f-expression",
+      "term": "F-Ausdruck",
+      "definition": "Verweist in einer Abfrage auf den Wert eines Feldes in der Datenbank, zum Beispiel update(zaehler=F(\"zaehler\") + 1). Die Rechnung läuft atomar in der Datenbank.",
+      "section": "level3"
+    },
+    {
+      "id": "term-dj-atomic",
+      "term": "transaction.atomic",
+      "definition": "Fasst mehrere Datenbankänderungen zusammen: Entweder gelingen alle oder bei einem Fehler wird keine übernommen.",
+      "section": "level3"
+    },
+    {
+      "id": "term-dj-signal",
+      "term": "Signal",
+      "definition": "Mechanismus, bei dem Code auf Ereignisse reagiert, zum Beispiel post_save nach dem Speichern eines Models. Er entkoppelt Code, macht den Ablauf aber schwerer nachvollziehbar.",
+      "section": "level3"
+    },
+    {
+      "id": "term-dj-throttling",
+      "term": "Throttling",
+      "definition": "Begrenzt in DRF, wie oft ein Client die API aufrufen darf, zum Beispiel 100 Anfragen pro Tag.",
+      "section": "level3"
+    },
+    {
+      "id": "term-dj-jwt",
+      "term": "JWT",
+      "definition": "JSON Web Token: ein signierter Token, der seine Daten selbst enthält. Der Server kann die Signatur ohne Datenbankabfrage prüfen. In DRF kommt JWT über ein Zusatzpaket wie djangorestframework-simplejwt.",
+      "section": "level3"
+    },
+    {
+      "id": "term-dj-wsgi",
+      "term": "WSGI und ASGI (Web Server Gateway Interface, Asynchronous Server Gateway Interface)",
+      "definition": "Schnittstellen zwischen Webserver und Django-Anwendung. In der Produktion laufen Programme wie Gunicorn (WSGI) oder Uvicorn (ASGI) davor, nicht runserver.",
+      "section": "level3"
+    }
+  ]
+}
