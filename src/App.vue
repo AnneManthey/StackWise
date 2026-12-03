@@ -23,6 +23,13 @@ function skipToContent(): void {
   <main id="main" ref="main" tabindex="-1">
     <RouterView />
   </main>
+  <footer class="app-footer">
+    <p class="copyright">© 2026 Anne Manthey</p>
+    <nav aria-label="Rechtliches">
+      <RouterLink to="/impressum">Impressum</RouterLink>
+      <RouterLink to="/datenschutz">Datenschutz</RouterLink>
+    </nav>
+  </footer>
 </template>
 
 <style scoped>
@@ -45,6 +52,34 @@ function skipToContent(): void {
   font-size: var(--text-xl);
   font-weight: 700;
   letter-spacing: -0.01em;
+}
+
+.app-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs) var(--space-lg);
+  padding: var(--space-md) 0 0;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-ink-muted);
+  font-size: var(--text-sm);
+}
+
+.copyright {
+  margin: 0;
+}
+
+.app-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-lg);
+}
+
+.app-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-size);
 }
 
 .tagline {

@@ -40,3 +40,5 @@ __screenshots__/
 
 # Placeholder decks for design work, loaded only in development with ?demo
 /public/decks-demo/
+
+.impeccable/

@@ -41,6 +41,7 @@ function toggle(): void {
     class="theme-toggle"
     :aria-pressed="isDark"
     aria-label="Dunkelmodus"
+    title="Dunkelmodus"
     @click="toggle"
   >
     <svg v-if="isDark" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
@@ -61,13 +62,13 @@ function toggle(): void {
         stroke-linecap="round"
       />
     </svg>
-    <span>Dunkelmodus</span>
   </button>
 </template>
 
 <style scoped>
+/* Icon only: a square button at the minimum touch size. The name sits in aria-label. */
 .theme-toggle {
-  gap: var(--space-sm);
-  padding: 0 var(--space-md);
+  width: var(--target-size);
+  padding: 0;
 }
 </style>

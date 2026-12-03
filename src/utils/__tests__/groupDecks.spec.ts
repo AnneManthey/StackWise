@@ -24,7 +24,7 @@ describe('groupDecks', () => {
   it('groups decks by category in index order', () => {
     const groups = groupDecks(index)
     expect(groups.map((g) => g.category.id)).toEqual(['stack', 'ai'])
-    expect(groups[0].decks.map((d) => d.id)).toEqual(['git', 'css'])
+    expect(groups[0]?.decks.map((d) => d.id)).toEqual(['git', 'css'])
   })
 
   it('leaves out categories without decks', () => {
