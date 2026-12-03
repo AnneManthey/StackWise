@@ -18,7 +18,7 @@ import {
   unitKey,
   type PlannedUnit,
 } from '@/services/session'
-import type { Card } from '@/types/deck'
+import type { Card, Section } from '@/types/deck'
 import type { LearnMode, ProgressData, UnitProgress } from '@/types/progress'
 
 // Falls back to memory where IndexedDB is missing, e.g. in tests.
@@ -53,9 +53,13 @@ export const useSessionStore = defineStore('session', () => {
   )
 
   /** Loads the decks, then continues the saved runs or begins new ones. */
-  async function start(deckFiles: string[], mode: LearnMode): Promise<void> {
+  async function start(
+    deckFiles: string[],
+    mode: LearnMode,
+    sections: readonly Section[],
+  ): Promise<void> {
     const decks = await Promise.all(deckFiles.map(loadDeck))
-    plan.value = planUnits(decks, mode)
+    plan.value = planUnits(decks, mode, sections)
     data.value = startRun(await loadProgress(), plan.value)
     missedIds.value = []
     currentId.value = pickNext(units.value)

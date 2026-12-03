@@ -1,16 +1,17 @@
 <script setup lang="ts">
-import { onMounted, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import BackupPanel from '@/components/BackupPanel.vue'
 import ProgressOverview from '@/components/ProgressOverview.vue'
 import { loadDeck, loadDeckIndex } from '@/services/deckService'
 import { overviewOfDecks, type DeckOverview } from '@/services/overview'
 import { useSessionStore } from '@/stores/session'
+import { SECTIONS, type Section } from '@/types/deck'
 import { LEARN_MODES, type LearnMode } from '@/types/progress'
 import { groupDecks, type DeckGroup } from '@/utils/groupDecks'
 import { buildLearnQuery } from '@/utils/learnQuery'
 import { loadOpenGroups, saveOpenGroups } from '@/utils/openGroups'
-import { MODE_HELP, MODE_LABELS } from '@/utils/labels'
+import { MODE_HELP, MODE_LABELS, SECTION_LABELS } from '@/utils/labels'
 
 const router = useRouter()
 const store = useSessionStore()
@@ -19,6 +20,8 @@ const overview = ref<DeckOverview[]>([])
 const selected = ref<string[]>([])
 // "My stack" is the group used most, so it is the only one open on a first visit.
 const openGroups = ref<string[]>(loadOpenGroups(['stack']))
+// Basics first: the usual start is the overview, harder levels are added on purpose.
+const sections = ref<Section[]>(['basics'])
 const mode = ref<LearnMode>('flashcard')
 const error = ref('')
 const loading = ref(true)
@@ -64,9 +67,12 @@ function onToggle(id: string, event: Event): void {
   saveOpenGroups(openGroups.value)
 }
 
+/** Learning needs at least one deck and one section. */
+const canStart = computed(() => selected.value.length > 0 && sections.value.length > 0)
+
 /** Opens the learn page with the chosen decks and mode. */
 function start(): void {
-  router.push({ name: 'learn', query: buildLearnQuery(selected.value, mode.value) })
+  router.push({ name: 'learn', query: buildLearnQuery(selected.value, mode.value, sections.value) })
 }
 
 onMounted(loadDecks)
@@ -112,6 +118,18 @@ onMounted(loadDecks)
           </details>
         </fieldset>
         <fieldset>
+          <legend>Schwierigkeit</legend>
+          <div class="sections">
+            <label v-for="section in SECTIONS" :key="section" class="chip">
+              <input v-model="sections" type="checkbox" :value="section" class="visually-hidden" />
+              <span>{{ SECTION_LABELS[section] }}</span>
+            </label>
+          </div>
+          <p class="mode-help">
+            Gilt für alle gewählten Decks. Fehlt eine Stufe in einem Deck, wird sie übersprungen.
+          </p>
+        </fieldset>
+        <fieldset>
           <legend>Lernform</legend>
           <div class="segments">
             <label v-for="option in LEARN_MODES" :key="option" class="segment">
@@ -128,10 +146,9 @@ onMounted(loadDecks)
           <p class="mode-help">{{ MODE_HELP[mode] }}</p>
         </fieldset>
         <div class="start">
-          <button type="submit" class="btn-primary" :disabled="selected.length === 0">
-            Lernen starten
-          </button>
+          <button type="submit" class="btn-primary" :disabled="!canStart">Lernen starten</button>
           <p v-if="selected.length === 0" class="hint">Wähle mindestens ein Deck.</p>
+          <p v-else-if="sections.length === 0" class="hint">Wähle mindestens eine Schwierigkeit.</p>
         </div>
       </form>
     </section>
@@ -322,6 +339,50 @@ small {
 
 :root[data-theme='dark'] .tile-status {
   color: var(--color-teal);
+}
+
+.sections {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+.chip {
+  cursor: pointer;
+}
+
+.chip span {
+  display: flex;
+  align-items: center;
+  min-height: var(--target-size);
+  padding: 0 var(--space-md);
+  border: 1px solid var(--color-edge);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  font-weight: 600;
+  transition:
+    border-color var(--duration) ease,
+    background-color var(--duration) ease;
+}
+
+.chip:hover span {
+  border-color: var(--color-teal);
+}
+
+.chip input:checked + span {
+  border-color: var(--color-teal);
+  background: var(--color-teal-tint);
+}
+
+/* A tick next to the colour, so the state does not rely on colour alone. */
+.chip input:checked + span::before {
+  margin-right: var(--space-xs);
+  content: '✓';
+}
+
+.chip input:focus-visible + span {
+  outline: 2px solid var(--color-teal-strong);
+  outline-offset: 2px;
 }
 
 .segment span {

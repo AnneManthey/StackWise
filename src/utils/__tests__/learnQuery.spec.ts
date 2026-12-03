@@ -19,6 +19,26 @@ describe('learn query', () => {
     expect(selection?.mode).toBe('typed')
   })
 
+  it('keeps the address short when all sections are chosen', () => {
+    expect(buildLearnQuery(['git'], 'typed')).toEqual({ decks: 'git', mode: 'typed' })
+    expect(parseLearnQuery({ decks: 'git', mode: 'typed' }, index)?.sections).toEqual([
+      'basics',
+      'level1',
+      'level2',
+      'level3',
+    ])
+  })
+
+  it('reads back the chosen sections in learning order', () => {
+    const query = buildLearnQuery(['git'], 'flashcard', ['level1', 'basics'])
+    expect(parseLearnQuery(query, index)?.sections).toEqual(['basics', 'level1'])
+  })
+
+  it('falls back to all sections when none is valid', () => {
+    const selection = parseLearnQuery({ decks: 'git', mode: 'flashcard', sections: 'x' }, index)
+    expect(selection?.sections).toHaveLength(4)
+  })
+
   it('ignores unknown deck ids', () => {
     const selection = parseLearnQuery({ decks: 'git,nope', mode: 'flashcard' }, index)
     expect(selection?.decks.map((d) => d.id)).toEqual(['git'])

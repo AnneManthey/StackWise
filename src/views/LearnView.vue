@@ -35,7 +35,7 @@ async function startSession(): Promise<void> {
     if (!selection) return
     mode.value = selection.mode
     const files = selection.decks.map((deck) => deck.file)
-    await store.start(files, selection.mode)
+    await store.start(files, selection.mode, selection.sections)
     ready.value = true
   } catch (e) {
     error.value = e instanceof Error ? e.message : 'Unbekannter Fehler'

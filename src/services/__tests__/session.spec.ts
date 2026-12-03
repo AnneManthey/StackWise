@@ -57,6 +57,14 @@ describe('planUnits', () => {
   })
 })
 
+describe('planUnits with a section filter', () => {
+  it('keeps only the chosen sections', () => {
+    const deckOf = deck('git', [card('a', 'basics'), card('b', 'level1'), card('c', 'level2')])
+    const plan = planUnits([deckOf], 'flashcard', ['basics', 'level2'])
+    expect(plan.map((u) => u.key.section)).toEqual(['basics', 'level2'])
+  })
+})
+
 describe('planUnits with terms', () => {
   const term: Term = {
     id: 'term-a',

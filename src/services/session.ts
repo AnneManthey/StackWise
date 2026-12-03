@@ -1,4 +1,4 @@
-import { SECTIONS, type Card, type Deck, type Term } from '@/types/deck'
+import { SECTIONS, type Card, type Deck, type Section, type Term } from '@/types/deck'
 import {
   PROGRESS_FORMAT_VERSION,
   type LearnMode,
@@ -59,13 +59,20 @@ function itemsOfSection(deck: Deck, section: Card['section'], mode: LearnMode): 
 /**
  * Splits the decks into units, one per deck and section, in learning order.
  * Items that do not fit the mode are left out, and so are empty units.
+ * `sections` limits the plan, e.g. to the basics only.
  */
-export function planUnits(decks: Deck[], mode: LearnMode): PlannedUnit[] {
+export function planUnits(
+  decks: Deck[],
+  mode: LearnMode,
+  sections: readonly Section[] = SECTIONS,
+): PlannedUnit[] {
   return decks.flatMap((deck) =>
-    SECTIONS.map((section) => ({
-      key: { deckId: deck.id, section, mode },
-      cards: itemsOfSection(deck, section, mode),
-    })).filter((unit) => unit.cards.length > 0),
+    sections
+      .map((section) => ({
+        key: { deckId: deck.id, section, mode },
+        cards: itemsOfSection(deck, section, mode),
+      }))
+      .filter((unit) => unit.cards.length > 0),
   )
 }
 
