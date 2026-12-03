@@ -57,6 +57,16 @@ The app validates decks when it loads them and shows an error if a file does not
 - `/impressum` and `/datenschutz` hold the legal notice and the privacy policy (German, linked in the footer). They contain the operator's contact details and name the hosting provider, so check them before deploying elsewhere.
 - Design system and the build prompt used for the interface are in `design-system/stackwise/` and `docs/build-prompt.md`.
 
+## Deployment
+
+The build is a static site, so any web server works.
+
+1. Run `npm run build`. The result is in `dist/` (the placeholder decks from `public/decks-demo/` are removed automatically).
+2. Upload the contents of `dist/` to the web root of the (sub)domain, including the hidden `.htaccess`.
+3. `public/.htaccess` is copied into `dist/`. For Apache it redirects to HTTPS and serves `index.html` for paths such as `/learn`, so reloading a page works. Other servers need an equivalent rule.
+
+The app expects to run at the root of its domain, not in a sub-folder.
+
 ## Tests
 
 ```sh
