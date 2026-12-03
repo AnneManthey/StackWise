@@ -87,7 +87,7 @@ export const useSessionStore = defineStore('session', () => {
       await progressStore.save(data.value)
       saveError.value = ''
     } catch {
-      saveError.value = 'Progress could not be saved.'
+      saveError.value = 'Der Fortschritt konnte nicht gespeichert werden.'
     }
   }
 
@@ -112,7 +112,7 @@ export const useSessionStore = defineStore('session', () => {
    */
   async function importBackup(text: string): Promise<void> {
     const [imported] = parseBackup(text)
-    if (!imported) throw new BackupError('The backup contains no progress.')
+    if (!imported) throw new BackupError('Das Backup enthält keinen Fortschritt.')
     await progressStore.save({ ...imported, profileId: DEFAULT_PROFILE_ID })
     plan.value = []
     currentId.value = undefined

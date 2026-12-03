@@ -18,7 +18,7 @@ describe('TypedAnswer', () => {
   it('reports a correct answer', async () => {
     const wrapper = mount(TypedAnswer, { props })
     await answer(wrapper, 'git status')
-    expect(wrapper.text()).toContain('Correct!')
+    expect(wrapper.text()).toContain('Richtig!')
     await wrapper.get('button').trigger('click')
     expect(wrapper.emitted('grade')).toEqual([[true]])
   })
@@ -26,12 +26,12 @@ describe('TypedAnswer', () => {
   it('shows the solution after a wrong answer', async () => {
     const wrapper = mount(TypedAnswer, { props })
     await answer(wrapper, 'git log')
-    expect(wrapper.text()).toContain('Solution: git status')
+    expect(wrapper.text()).toContain('Lösung: git status')
   })
 
   it('ignores empty input', async () => {
     const wrapper = mount(TypedAnswer, { props })
     await answer(wrapper, '   ')
-    expect(wrapper.text()).not.toContain('Not quite.')
+    expect(wrapper.text()).not.toContain('Nicht ganz.')
   })
 })

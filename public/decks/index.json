@@ -1,11 +1,11 @@
 {
   "version": 2,
   "categories": [
-    { "id": "stack", "title": "My stack" },
-    { "id": "fundamentals", "title": "Fundamentals" },
-    { "id": "ai", "title": "AI and automation" },
-    { "id": "beyond", "title": "Beyond tech" },
-    { "id": "projects", "title": "Projects" }
+    { "id": "stack", "title": "Mein Stack" },
+    { "id": "fundamentals", "title": "Grundlagen" },
+    { "id": "ai", "title": "KI und Automation" },
+    { "id": "beyond", "title": "Außerhalb der Technik" },
+    { "id": "projects", "title": "Projekte" }
   ],
   "decks": [
     {

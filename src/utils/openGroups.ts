@@ -1,13 +1,18 @@
 const KEY = 'stackwise.openGroups'
 
-/** Ids of the deck groups the user left open. Groups start closed. */
-export function loadOpenGroups(): string[] {
+/**
+ * Ids of the deck groups the user left open. Before the first choice (nothing
+ * stored) the fallback applies, so a saved "all closed" stays closed.
+ */
+export function loadOpenGroups(fallback: string[]): string[] {
   try {
-    const parsed: unknown = JSON.parse(localStorage.getItem(KEY) ?? '[]')
-    return Array.isArray(parsed) ? parsed.filter((id) => typeof id === 'string') : []
+    const stored = localStorage.getItem(KEY)
+    if (stored === null) return fallback
+    const parsed: unknown = JSON.parse(stored)
+    return Array.isArray(parsed) ? parsed.filter((id) => typeof id === 'string') : fallback
   } catch {
-    // Storage can be blocked or hold junk; the page still works with all groups closed.
-    return []
+    // Storage can be blocked or hold junk; the defaults still make the page usable.
+    return fallback
   }
 }
 

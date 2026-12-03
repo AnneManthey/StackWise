@@ -30,7 +30,7 @@ describe('loadDeckIndex', () => {
   it('rejects a deck with an unknown category', async () => {
     const deck = { id: 'git', title: 'Git', description: '', file: 'git.json', category: 'x' }
     mockFetch({ version: 2, categories: [{ id: 'stack', title: 'My stack' }], decks: [deck] })
-    await expect(loadDeckIndex()).rejects.toThrow('"git" has no valid category')
+    await expect(loadDeckIndex()).rejects.toThrow('"git" hat keine gültige Kategorie')
   })
 })
 
@@ -48,17 +48,19 @@ describe('loadDeck', () => {
 
   it('rejects a deck in the old format version', async () => {
     mockFetch({ version: 1, id: 'git', cards: [], terms: [] })
-    await expect(loadDeck('git.json')).rejects.toThrow('unsupported version 1')
+    await expect(loadDeck('git.json')).rejects.toThrow('nicht unterstützte Version 1')
   })
 
   it('rejects a deck without cards', async () => {
     mockFetch({ version: 2, id: 'git', terms: [] })
-    await expect(loadDeck('git.json')).rejects.toThrow('missing the list "cards"')
+    await expect(loadDeck('git.json')).rejects.toThrow('Die Liste "cards" fehlt')
   })
 
   it('rejects a card without a valid section', async () => {
     mockFetch({ version: 2, id: 'git', cards: [{ id: 'git-001', section: 'level9' }], terms: [] })
-    await expect(loadDeck('git.json')).rejects.toThrow('"git-001" in "cards" has no valid section')
+    await expect(loadDeck('git.json')).rejects.toThrow(
+      '"git-001" in "cards" hat keinen gültigen Abschnitt',
+    )
   })
 
   it('rejects a term without a section', async () => {

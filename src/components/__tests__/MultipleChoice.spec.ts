@@ -26,7 +26,7 @@ async function choose(wrapper: ReturnType<typeof mount>, text: string): Promise<
 
 /** Clicks the "Next" button. */
 async function next(wrapper: ReturnType<typeof mount>): Promise<void> {
-  await choose(wrapper, 'Next')
+  await choose(wrapper, 'Weiter')
 }
 
 describe('MultipleChoice', () => {
@@ -38,7 +38,7 @@ describe('MultipleChoice', () => {
   it('reports a correct answer', async () => {
     const wrapper = mount(MultipleChoice, { props })
     await choose(wrapper, 'git status')
-    expect(wrapper.text()).toContain('Correct!')
+    expect(wrapper.text()).toContain('Richtig!')
     await next(wrapper)
     expect(wrapper.emitted('grade')).toEqual([[true]])
   })
@@ -47,7 +47,7 @@ describe('MultipleChoice', () => {
     const wrapper = mount(MultipleChoice, { props, attachTo: document.body })
     window.dispatchEvent(new KeyboardEvent('keydown', { key: '1' }))
     await wrapper.vm.$nextTick()
-    expect(wrapper.text()).toMatch(/Correct!|Not quite\./)
+    expect(wrapper.text()).toMatch(/Richtig!|Nicht ganz\./)
     ;(document.activeElement as HTMLElement | null)?.blur()
     document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }))
     expect(wrapper.emitted('grade')).toHaveLength(1)
@@ -58,7 +58,7 @@ describe('MultipleChoice', () => {
     const wrapper = mount(MultipleChoice, { props, attachTo: document.body })
     await choose(wrapper, 'git log')
     await wrapper.vm.$nextTick()
-    expect(document.activeElement?.textContent?.trim()).toBe('Next')
+    expect(document.activeElement?.textContent?.trim()).toBe('Weiter')
     wrapper.unmount()
   })
 

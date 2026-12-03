@@ -45,14 +45,14 @@ export function parseBackup(text: string): ProgressData[] {
   try {
     data = JSON.parse(text)
   } catch {
-    throw new BackupError('The file is not valid JSON.')
+    throw new BackupError('Die Datei ist kein gültiges JSON.')
   }
-  if (data.app !== BACKUP_APP) throw new BackupError('The file is not a StackWise backup.')
+  if (data.app !== BACKUP_APP) throw new BackupError('Die Datei ist kein StackWise-Backup.')
   if (data.version !== PROGRESS_FORMAT_VERSION) {
-    throw new BackupError(`Backup version ${String(data.version)} is not supported.`)
+    throw new BackupError(`Backup-Version ${String(data.version)} wird nicht unterstützt.`)
   }
   if (!Array.isArray(data.profiles) || !data.profiles.every(isProgressData)) {
-    throw new BackupError('The backup contains no valid progress.')
+    throw new BackupError('Das Backup enthält keinen gültigen Fortschritt.')
   }
   return data.profiles
 }

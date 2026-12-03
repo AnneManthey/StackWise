@@ -15,16 +15,16 @@ describe('backup', () => {
   })
 
   it('rejects invalid JSON', () => {
-    expect(() => parseBackup('not json')).toThrow('not valid JSON')
+    expect(() => parseBackup('not json')).toThrow('kein gültiges JSON')
   })
 
   it('rejects an unsupported version, such as the old session backups', () => {
-    expect(() => parseBackup('{"app":"stackwise","version":1,"sessions":[]}')).toThrow('version 1')
+    expect(() => parseBackup('{"app":"stackwise","version":1,"sessions":[]}')).toThrow('Version 1')
   })
 
   it('rejects entries without units', () => {
     expect(() => parseBackup('{"app":"stackwise","version":2,"profiles":[{}]}')).toThrow(
-      'no valid progress',
+      'keinen gültigen Fortschritt',
     )
   })
 

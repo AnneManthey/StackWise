@@ -35,13 +35,13 @@ async function fetchJson(url: string): Promise<unknown> {
   try {
     response = await fetch(url)
   } catch {
-    throw new DeckError(`Could not reach ${url}`)
+    throw new DeckError(`${url} ist nicht erreichbar`)
   }
-  if (!response.ok) throw new DeckError(`Could not load ${url} (${response.status})`)
+  if (!response.ok) throw new DeckError(`${url} konnte nicht geladen werden (${response.status})`)
   try {
     return await response.json()
   } catch {
-    throw new DeckError(`${url} is not valid JSON`)
+    throw new DeckError(`${url} ist kein gültiges JSON`)
   }
 }
 
@@ -55,11 +55,11 @@ function assertVersion(
   name: string,
 ): asserts data is Record<string, unknown> {
   if (typeof data !== 'object' || data === null) {
-    throw new DeckError(`${name} is not an object`)
+    throw new DeckError(`${name} ist kein Objekt`)
   }
   const version = (data as Record<string, unknown>).version
   if (version !== expected) {
-    throw new DeckError(`${name} has unsupported version ${String(version)}`)
+    throw new DeckError(`${name} hat eine nicht unterstützte Version ${String(version)}`)
   }
 }
 
@@ -70,7 +70,7 @@ function assertVersion(
 function assertArrays(data: Record<string, unknown>, fields: string[], name: string): void {
   for (const field of fields) {
     if (!Array.isArray(data[field])) {
-      throw new DeckError(`${name} is missing the list "${field}"`)
+      throw new DeckError(`${name}: Die Liste "${field}" fehlt`)
     }
   }
 }
@@ -83,7 +83,7 @@ function assertSections(entries: unknown[], list: string, name: string): void {
   for (const entry of entries) {
     const { id, section } = entry as { id?: unknown; section?: unknown }
     if (!SECTIONS.includes(section as (typeof SECTIONS)[number])) {
-      throw new DeckError(`${name}: "${String(id)}" in "${list}" has no valid section`)
+      throw new DeckError(`${name}: "${String(id)}" in "${list}" hat keinen gültigen Abschnitt`)
     }
   }
 }
@@ -96,7 +96,7 @@ function assertCategories(data: Record<string, unknown>): void {
   const ids = (data.categories as { id?: unknown }[]).map((c) => c.id)
   for (const deck of data.decks as { id?: unknown; category?: unknown }[]) {
     if (!ids.includes(deck.category)) {
-      throw new DeckError(`Deck index: "${String(deck.id)}" has no valid category`)
+      throw new DeckError(`Deck-Index: "${String(deck.id)}" hat keine gültige Kategorie`)
     }
   }
 }

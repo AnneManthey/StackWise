@@ -23,7 +23,8 @@ const stackDepth = computed(() => Math.max(0, Math.min(2, store.total - store.kn
 /** Reads the decks and mode chosen on the start page, or sets an error. */
 async function readSelection(): Promise<LearnSelection | null> {
   const selection = parseLearnQuery(route.query, await loadDeckIndex())
-  if (!selection) error.value = 'No decks chosen. Pick decks and a learn mode on the start page.'
+  if (!selection)
+    error.value = 'Keine Decks gewählt. Wähle auf der Startseite Decks und eine Lernform.'
   return selection
 }
 
@@ -37,7 +38,7 @@ async function startSession(): Promise<void> {
     await store.start(files, selection.mode)
     ready.value = true
   } catch (e) {
-    error.value = e instanceof Error ? e.message : 'Unknown error'
+    error.value = e instanceof Error ? e.message : 'Unbekannter Fehler'
   }
 }
 
@@ -52,28 +53,28 @@ watch(
 
 <template>
   <section class="learn">
-    <RouterLink to="/" class="back">Back to start</RouterLink>
+    <RouterLink to="/" class="back">Zurück zum Start</RouterLink>
     <h1>{{ MODE_LABELS[mode] }}</h1>
-    <p v-if="!ready && !error" role="status">Loading cards…</p>
+    <p v-if="!ready && !error" role="status">Karten werden geladen …</p>
     <p v-if="error" role="alert" class="notice">{{ error }}</p>
     <p v-if="store.saveError" role="alert" class="notice">{{ store.saveError }}</p>
     <p v-if="ready && !store.total" class="notice">
-      There are no cards for this mode in the chosen decks. Pick another learn mode on the start
-      page.
+      In den gewählten Decks gibt es für diese Lernform keine Karten. Wähle auf der Startseite eine
+      andere Lernform.
     </p>
     <template v-if="store.current">
       <div class="status">
         <progress
           :value="store.knownCount"
           :max="store.total"
-          aria-label="Cards known in this run"
+          aria-label="Gewusste Karten in diesem Durchgang"
         />
-        <p>{{ store.knownCount }} of {{ store.total }} known</p>
+        <p>{{ store.knownCount }} von {{ store.total }} gewusst</p>
         <p v-if="store.currentIsRepeat" class="again">
-          You missed this card before. Take another look.
+          Diese Karte hattest du schon falsch. Schau sie dir noch einmal an.
         </p>
         <p v-else-if="store.missedCards.length > 0" class="again">
-          Cards you miss come back later.
+          Karten, die du verfehlst, kommen später wieder.
         </p>
       </div>
       <div class="stack" :data-depth="stackDepth">

@@ -3,16 +3,16 @@ import type { LearnMode } from '@/types/progress'
 
 /** Names of the learn modes as shown in the interface. */
 export const MODE_LABELS: Record<LearnMode, string> = {
-  flashcard: 'Flashcards',
-  multipleChoice: 'Multiple choice',
-  typed: 'Typed answer',
+  flashcard: 'Karteikarten',
+  multipleChoice: 'Multiple Choice',
+  typed: 'Eingabe',
 }
 
 /** One line that says what each learn mode does. */
 export const MODE_HELP: Record<LearnMode, string> = {
-  flashcard: 'Flip the card, then say whether you knew the answer.',
-  multipleChoice: 'Pick the right answer from several options.',
-  typed: 'Type the answer yourself, for example a command.',
+  flashcard: 'Karte umdrehen und selbst bewerten, ob du die Antwort wusstest.',
+  multipleChoice: 'Die richtige Antwort aus mehreren Optionen wählen.',
+  typed: 'Die Antwort selbst eintippen, zum Beispiel einen Befehl.',
 }
 
 /** Names of the deck sections as shown in the interface. */
@@ -23,19 +23,19 @@ export const SECTION_LABELS: Record<Section, string> = {
   level3: 'Level 3',
 }
 
-const DATE_FORMAT = new Intl.DateTimeFormat('en-GB', {
+const DATE_FORMAT = new Intl.DateTimeFormat('de-DE', {
   day: 'numeric',
   month: 'short',
   year: 'numeric',
   timeZone: 'UTC',
 })
 
-/** The day of an ISO date and time in plain words, e.g. 2 Dec 2026. */
+/** The day of an ISO date and time in plain words, e.g. 2. Dez. 2026. */
 export function formatDate(iso: string): string {
   return DATE_FORMAT.format(new Date(`${iso.slice(0, 10)}T00:00:00Z`))
 }
 
-/** "once", "2 times", ... for counting completed runs. */
+/** "einmal", "2-mal", ... for counting completed runs. */
 export function formatTimes(count: number): string {
-  return count === 1 ? 'once' : `${count} times`
+  return count === 1 ? 'einmal' : `${count}-mal`
 }

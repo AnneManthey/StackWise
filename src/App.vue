@@ -12,11 +12,11 @@ function skipToContent(): void {
 </script>
 
 <template>
-  <a href="#main" class="skip-link" @click.prevent="skipToContent">Skip to content</a>
+  <a href="#main" class="skip-link" @click.prevent="skipToContent">Zum Inhalt springen</a>
   <header class="app-header">
     <RouterLink to="/" class="brand">
       <span class="name" translate="no">StackWise</span>
-      <span class="tagline">Learn terms and fundamentals</span>
+      <span class="tagline">Fachbegriffe und Grundlagen lernen</span>
     </RouterLink>
     <ThemeToggle />
   </header>

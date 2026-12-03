@@ -72,7 +72,7 @@ function grade(known: boolean): void {
     <p class="card-question">{{ front }}</p>
 
     <button v-if="!revealed" ref="showButton" type="button" class="btn-primary" @click="reveal">
-      Show answer
+      Antwort zeigen
     </button>
 
     <template v-else>
@@ -80,10 +80,10 @@ function grade(known: boolean): void {
       <p v-if="note" class="card-note">{{ note }}</p>
       <div class="card-actions">
         <button ref="firstGradeButton" type="button" aria-keyshortcuts="1" @click="grade(false)">
-          Didn’t know <kbd class="key" aria-hidden="true">1</kbd>
+          Nicht gewusst <kbd class="key" aria-hidden="true">1</kbd>
         </button>
         <button type="button" class="btn-primary" aria-keyshortcuts="2" @click="grade(true)">
-          Knew it <kbd class="key" aria-hidden="true">2</kbd>
+          Gewusst <kbd class="key" aria-hidden="true">2</kbd>
         </button>
       </div>
     </template>

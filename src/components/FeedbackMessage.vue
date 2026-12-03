@@ -8,6 +8,6 @@ defineProps<{ correct: boolean }>()
 <template>
   <p role="status" class="feedback" :class="correct ? 'is-right' : 'is-not-yet'">
     <StateIcon :kind="correct ? 'right' : 'not-yet'" />
-    {{ correct ? 'Correct!' : 'Not quite.' }}
+    {{ correct ? 'Richtig!' : 'Nicht ganz.' }}
   </p>
 </template>

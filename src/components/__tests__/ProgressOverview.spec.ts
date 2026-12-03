@@ -29,16 +29,16 @@ function overview(id: string, status: DeckOverview['status']): DeckOverview {
 describe('ProgressOverview', () => {
   it('says so when nothing is done yet', () => {
     const wrapper = mount(ProgressOverview, { props: { decks: [overview('git', 'notStarted')] } })
-    expect(wrapper.text()).toContain('0 of 1 decks completed')
-    expect(wrapper.text()).toContain('Nothing in progress right now.')
-    expect(wrapper.text()).toContain('No deck completed yet.')
+    expect(wrapper.text()).toContain('0 von 1 Decks abgeschlossen')
+    expect(wrapper.text()).toContain('Gerade ist nichts in Arbeit.')
+    expect(wrapper.text()).toContain('Noch kein Deck abgeschlossen.')
   })
 
   it('lists decks in progress with their units', () => {
     const wrapper = mount(ProgressOverview, { props: { decks: [overview('git', 'inProgress')] } })
     expect(wrapper.get('.deck-title').text()).toBe('GIT')
     expect(wrapper.get('.deck-percent').text()).toBe('30 %')
-    expect(wrapper.text()).toContain('Basics, Flashcards: 3 of 10 known')
+    expect(wrapper.text()).toContain('Basics, Karteikarten: 3 von 10 gewusst')
   })
 
   it('draws a progress bar for the deck and one for each unit', () => {
@@ -54,15 +54,15 @@ describe('ProgressOverview', () => {
     deck.units[0]!.completions = ['2026-12-01T09:00:00.000Z']
     const wrapper = mount(ProgressOverview, { props: { decks: [deck] } })
     expect(wrapper.text()).toContain(
-      'Basics, Flashcards: completed once, last on 1 Dec 2026, round 2, 3 of 10 known',
+      'Basics, Karteikarten: einmal abgeschlossen, zuletzt am 1. Dez. 2026, Durchgang 2, 3 von 10 gewusst',
     )
   })
 
   it('lists completed decks with the date and counts them', () => {
     const decks = [overview('git', 'finished'), overview('css', 'notStarted')]
     const wrapper = mount(ProgressOverview, { props: { decks } })
-    expect(wrapper.text()).toContain('1 of 2 decks completed')
+    expect(wrapper.text()).toContain('1 von 2 Decks abgeschlossen')
     expect(wrapper.text()).toContain('GIT')
-    expect(wrapper.text()).toContain('last completed 2 Dec 2026')
+    expect(wrapper.text()).toContain('zuletzt abgeschlossen am 2. Dez. 2026')
   })
 })

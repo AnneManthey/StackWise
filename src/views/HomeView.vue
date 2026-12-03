@@ -17,7 +17,8 @@ const store = useSessionStore()
 const groups = ref<DeckGroup[]>([])
 const overview = ref<DeckOverview[]>([])
 const selected = ref<string[]>([])
-const openGroups = ref<string[]>(loadOpenGroups())
+// "My stack" is the group used most, so it is the only one open on a first visit.
+const openGroups = ref<string[]>(loadOpenGroups(['stack']))
 const mode = ref<LearnMode>('flashcard')
 const error = ref('')
 const loading = ref(true)
@@ -30,7 +31,7 @@ async function loadDecks(): Promise<void> {
     const loaded = await Promise.all(index.decks.map((deck) => loadDeck(deck.file)))
     overview.value = overviewOfDecks(loaded, await store.loadProgress())
   } catch (e) {
-    error.value = e instanceof Error ? e.message : 'The decks could not be loaded.'
+    error.value = e instanceof Error ? e.message : 'Die Decks konnten nicht geladen werden.'
   } finally {
     loading.value = false
   }
@@ -40,19 +41,19 @@ async function loadDecks(): Promise<void> {
 function statusLabel(id: string): string {
   const deck = overview.value.find((d) => d.id === id)
   if (!deck || deck.status === 'notStarted') return ''
-  return deck.status === 'finished' ? 'Completed' : `In progress, ${deck.percent} %`
+  return deck.status === 'finished' ? 'Abgeschlossen' : `In Arbeit, ${deck.percent} %`
 }
 
-/** How many decks of a group are completed, e.g. "2 of 6 completed". */
+/** How many decks of a group are completed, e.g. "2 von 6 abgeschlossen". */
 function groupSummary(group: DeckGroup): string {
-  const done = group.decks.filter((d) => statusLabel(d.id) === 'Completed').length
-  return `${done} of ${group.decks.length} completed`
+  const done = group.decks.filter((d) => statusLabel(d.id) === 'Abgeschlossen').length
+  return `${done} von ${group.decks.length} abgeschlossen`
 }
 
 /** Chosen decks of a group, shown in its heading so a closed group hides nothing. */
 function selectedIn(group: DeckGroup): string {
   const count = group.decks.filter((d) => selected.value.includes(d.id)).length
-  return count ? `${count} selected` : ''
+  return count ? `${count} ausgewählt` : ''
 }
 
 /** Keeps the open groups in sync with the native details element and storage. */
@@ -74,8 +75,8 @@ onMounted(loadDecks)
 <template>
   <div class="home">
     <section class="choose">
-      <h1>What do you want to learn?</h1>
-      <p v-if="loading" role="status">Loading decks…</p>
+      <h1>Was möchtest du lernen?</h1>
+      <p v-if="loading" role="status">Decks werden geladen …</p>
       <p v-if="error" role="alert" class="notice">{{ error }}</p>
       <form @submit.prevent="start">
         <fieldset>
@@ -111,7 +112,7 @@ onMounted(loadDecks)
           </details>
         </fieldset>
         <fieldset>
-          <legend>Learn mode</legend>
+          <legend>Lernform</legend>
           <div class="segments">
             <label v-for="option in LEARN_MODES" :key="option" class="segment">
               <input
@@ -128,9 +129,9 @@ onMounted(loadDecks)
         </fieldset>
         <div class="start">
           <button type="submit" class="btn-primary" :disabled="selected.length === 0">
-            Start learning
+            Lernen starten
           </button>
-          <p v-if="selected.length === 0" class="hint">Choose at least one deck.</p>
+          <p v-if="selected.length === 0" class="hint">Wähle mindestens ein Deck.</p>
         </div>
       </form>
     </section>

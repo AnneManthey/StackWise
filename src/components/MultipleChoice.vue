@@ -105,7 +105,7 @@ function optionClass(option: string): string {
     <template v-if="answered">
       <FeedbackMessage :correct="correct" />
       <p v-if="explanation" class="card-note">{{ explanation }}</p>
-      <button ref="nextButton" type="button" class="btn-primary" @click="next">Next</button>
+      <button ref="nextButton" type="button" class="btn-primary" @click="next">Weiter</button>
     </template>
   </article>
 </template>

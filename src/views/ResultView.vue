@@ -16,36 +16,37 @@ const hidden = computed(() => store.missedCards.length - shown.value.length)
 
 /** One calm sentence about how the run went. */
 const summary = computed(() => {
-  if (store.missedCards.length === 0) return `All ${store.total} cards were right on the first try.`
-  return `${firstTry.value} of ${store.total} cards were right on the first try. The others took a second look, and now you know them.`
+  if (store.missedCards.length === 0)
+    return `Alle ${store.total} Karten waren beim ersten Versuch richtig.`
+  return `${firstTry.value} von ${store.total} Karten waren beim ersten Versuch richtig. Die anderen brauchten einen zweiten Blick, jetzt kennst du sie.`
 })
 </script>
 
 <template>
   <section class="result">
     <div class="study-card">
-      <p class="done"><StateIcon kind="right" /> Run complete</p>
-      <h1>Session complete</h1>
+      <p class="done"><StateIcon kind="right" /> Durchgang abgeschlossen</p>
+      <h1>Geschafft</h1>
       <template v-if="store.total">
-        <p>You know all {{ store.total }} cards in this run.</p>
+        <p>Du kennst alle {{ store.total }} Karten in diesem Durchgang.</p>
         <p class="detail">{{ summary }}</p>
         <template v-if="shown.length">
-          <h2>Worth another look</h2>
+          <h2>Noch einmal anschauen</h2>
           <ul class="missed">
             <li v-for="card in shown" :key="card.id">
               <span class="missed-question">{{ card.question }}</span>
               <span class="missed-answer">{{ card.answer }}</span>
             </li>
           </ul>
-          <p v-if="hidden > 0" class="detail">And {{ hidden }} more.</p>
+          <p v-if="hidden > 0" class="detail">Und {{ hidden }} weitere.</p>
         </template>
       </template>
-      <p v-else>Pick decks on the start page to begin a run.</p>
+      <p v-else>Wähle auf der Startseite Decks, um einen Durchgang zu beginnen.</p>
       <div class="card-actions">
         <RouterLink :to="{ name: 'learn', query: route.query }" class="btn btn-primary">
-          Learn again
+          Noch einmal lernen
         </RouterLink>
-        <RouterLink to="/" class="btn">Back to start</RouterLink>
+        <RouterLink to="/" class="btn">Zurück zum Start</RouterLink>
       </div>
     </div>
   </section>

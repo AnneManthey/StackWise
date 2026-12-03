@@ -21,7 +21,9 @@ function download(text: string): void {
 async function exportProgress(): Promise<void> {
   const text = await store.exportBackup()
   if (text) download(text)
-  message.value = text ? 'Backup downloaded.' : 'There is no saved progress yet.'
+  message.value = text
+    ? 'Backup heruntergeladen.'
+    : 'Es gibt noch keinen gespeicherten Fortschritt.'
 }
 
 /** Reads the chosen file and restores the progress from it. */
@@ -30,15 +32,15 @@ async function importProgress(event: Event): Promise<void> {
   const file = input.files?.[0]
   if (!file) return
   // Importing replaces the saved progress, so ask first.
-  if (!window.confirm('Replace your saved progress with this backup?')) {
+  if (!window.confirm('Gespeicherten Fortschritt durch dieses Backup ersetzen?')) {
     input.value = ''
     return
   }
   try {
     await store.importBackup(await file.text())
-    message.value = 'Backup restored. Start learning to continue.'
+    message.value = 'Backup wiederhergestellt. Starte das Lernen, um weiterzumachen.'
   } catch (e) {
-    message.value = e instanceof Error ? e.message : 'The backup could not be read.'
+    message.value = e instanceof Error ? e.message : 'Das Backup konnte nicht gelesen werden.'
   }
   input.value = ''
 }
@@ -46,12 +48,12 @@ async function importProgress(event: Event): Promise<void> {
 
 <template>
   <details class="backup">
-    <summary>Backup and restore</summary>
-    <p>Your progress is stored in this browser. Download a backup to keep it safe.</p>
+    <summary>Backup und Wiederherstellung</summary>
+    <p>Dein Fortschritt liegt in diesem Browser. Lade ein Backup herunter, um ihn zu sichern.</p>
     <div class="actions">
-      <button type="button" @click="exportProgress">Export progress</button>
+      <button type="button" @click="exportProgress">Fortschritt exportieren</button>
       <label class="btn import">
-        Import progress
+        Fortschritt importieren
         <input
           type="file"
           accept="application/json,.json"

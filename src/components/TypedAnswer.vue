@@ -64,25 +64,25 @@ function submit(): void {
         name="answer"
         autocapitalize="off"
         :disabled="submitted"
-        aria-label="Your answer"
+        aria-label="Deine Antwort"
         autocomplete="off"
         spellcheck="false"
       />
-      <button v-if="!submitted" type="submit" class="btn-primary">Check</button>
+      <button v-if="!submitted" type="submit" class="btn-primary">Prüfen</button>
     </form>
 
     <template v-if="submitted">
       <FeedbackMessage :correct="correct" />
       <p v-if="!correct">
-        Solution: <code>{{ acceptedAnswers[0] }}</code>
+        Lösung: <code>{{ acceptedAnswers[0] }}</code>
       </p>
       <p v-if="acceptedAnswers.length > 1" class="card-note">
-        Also accepted:
+        Ebenfalls richtig:
         <code v-for="answer in acceptedAnswers.slice(1)" :key="answer">{{ answer }}</code>
       </p>
       <p v-if="explanation" class="card-note">{{ explanation }}</p>
       <button ref="nextButton" type="button" class="btn-primary" @click="emit('grade', correct)">
-        Next
+        Weiter
       </button>
     </template>
   </article>

@@ -15,19 +15,19 @@ function touchedUnits(deck: DeckOverview): UnitOverview[] {
   return deck.units.filter((u) => u.status !== 'notStarted')
 }
 
-/** The state of a unit's current run, e.g. "round 2, 3 of 12 known" or "all known". */
+/** The state of a unit's current run, e.g. "Durchgang 2, 3 von 12 gewusst" or "alles gewusst". */
 function describeRun(unit: UnitOverview): string {
-  if (unit.status === 'finished') return 'all known'
-  const round = unit.completions.length > 0 ? `round ${unit.completions.length + 1}, ` : ''
-  return `${round}${unit.known} of ${unit.total} known`
+  if (unit.status === 'finished') return 'alles gewusst'
+  const round = unit.completions.length > 0 ? `Durchgang ${unit.completions.length + 1}, ` : ''
+  return `${round}${unit.known} von ${unit.total} gewusst`
 }
 
-/** One line for a unit, e.g. "Basics, Flashcards: completed once, last on 2 Dec 2026, round 2, 3 of 12 known". */
+/** One line for a unit, e.g. "Basics, Karteikarten: einmal abgeschlossen, zuletzt am 2. Dez. 2026, Durchgang 2, 3 von 12 gewusst". */
 function describeUnit(unit: UnitOverview): string {
   const name = `${SECTION_LABELS[unit.key.section]}, ${MODE_LABELS[unit.key.mode]}`
   const last = unit.completions[unit.completions.length - 1]
   const done = last
-    ? `completed ${formatTimes(unit.completions.length)}, last on ${formatDate(last)}`
+    ? `${formatTimes(unit.completions.length)} abgeschlossen, zuletzt am ${formatDate(last)}`
     : ''
   const parts = unit.status === 'finished' ? [describeRun(unit), done] : [done, describeRun(unit)]
   return `${name}: ${parts.filter(Boolean).join(', ')}`
@@ -36,13 +36,13 @@ function describeUnit(unit: UnitOverview): string {
 
 <template>
   <section class="progress">
-    <h2>Progress</h2>
+    <h2>Fortschritt</h2>
     <p class="summary">
-      <strong>{{ finished.length }} of {{ decks.length }}</strong> decks completed
+      <strong>{{ finished.length }} von {{ decks.length }}</strong> Decks abgeschlossen
     </p>
 
-    <h3>In progress</h3>
-    <p v-if="inProgress.length === 0" class="empty">Nothing in progress right now.</p>
+    <h3>In Arbeit</h3>
+    <p v-if="inProgress.length === 0" class="empty">Gerade ist nichts in Arbeit.</p>
     <ul v-else class="decks">
       <li v-for="(deck, index) in inProgress" :key="deck.id">
         <details class="deck" :open="index === 0">
@@ -54,7 +54,7 @@ function describeUnit(unit: UnitOverview): string {
             <progress
               :value="deck.percent"
               max="100"
-              :aria-label="`${deck.title} overall progress`"
+              :aria-label="`${deck.title} Gesamtfortschritt`"
             />
           </summary>
           <ul class="units">
@@ -72,14 +72,14 @@ function describeUnit(unit: UnitOverview): string {
       </li>
     </ul>
 
-    <h3>Completed</h3>
-    <p v-if="finished.length === 0" class="empty">No deck completed yet.</p>
+    <h3>Abgeschlossen</h3>
+    <p v-if="finished.length === 0" class="empty">Noch kein Deck abgeschlossen.</p>
     <ul v-else class="done">
       <li v-for="deck in finished" :key="deck.id">
         <StateIcon kind="right" />
         <span>{{ deck.title }}</span>
         <small v-if="deck.lastCompletion"
-          >last completed {{ formatDate(deck.lastCompletion) }}</small
+          >zuletzt abgeschlossen am {{ formatDate(deck.lastCompletion) }}</small
         >
       </li>
     </ul>

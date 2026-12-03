@@ -40,7 +40,7 @@ function toggle(): void {
     type="button"
     class="theme-toggle"
     :aria-pressed="isDark"
-    aria-label="Dark mode"
+    aria-label="Dunkelmodus"
     @click="toggle"
   >
     <svg v-if="isDark" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
@@ -61,7 +61,7 @@ function toggle(): void {
         stroke-linecap="round"
       />
     </svg>
-    <span>Dark mode</span>
+    <span>Dunkelmodus</span>
   </button>
 </template>
 
