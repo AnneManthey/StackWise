@@ -9,6 +9,7 @@ import { useSessionStore } from '@/stores/session'
 import { LEARN_MODES, type LearnMode } from '@/types/progress'
 import { groupDecks, type DeckGroup } from '@/utils/groupDecks'
 import { buildLearnQuery } from '@/utils/learnQuery'
+import { loadOpenGroups, saveOpenGroups } from '@/utils/openGroups'
 import { MODE_HELP, MODE_LABELS } from '@/utils/labels'
 
 const router = useRouter()
@@ -16,6 +17,7 @@ const store = useSessionStore()
 const groups = ref<DeckGroup[]>([])
 const overview = ref<DeckOverview[]>([])
 const selected = ref<string[]>([])
+const openGroups = ref<string[]>(loadOpenGroups())
 const mode = ref<LearnMode>('flashcard')
 const error = ref('')
 const loading = ref(true)
@@ -47,6 +49,20 @@ function groupSummary(group: DeckGroup): string {
   return `${done} of ${group.decks.length} completed`
 }
 
+/** Chosen decks of a group, shown in its heading so a closed group hides nothing. */
+function selectedIn(group: DeckGroup): string {
+  const count = group.decks.filter((d) => selected.value.includes(d.id)).length
+  return count ? `${count} selected` : ''
+}
+
+/** Keeps the open groups in sync with the native details element and storage. */
+function onToggle(id: string, event: Event): void {
+  const open = (event.target as HTMLDetailsElement).open
+  const rest = openGroups.value.filter((g) => g !== id)
+  openGroups.value = open ? [...rest, id] : rest
+  saveOpenGroups(openGroups.value)
+}
+
 /** Opens the learn page with the chosen decks and mode. */
 function start(): void {
   router.push({ name: 'learn', query: buildLearnQuery(selected.value, mode.value) })
@@ -64,28 +80,35 @@ onMounted(loadDecks)
       <form @submit.prevent="start">
         <fieldset>
           <legend>Decks</legend>
-          <div
+          <details
             v-for="group in groups"
             :key="group.category.id"
-            role="group"
-            :aria-labelledby="`group-${group.category.id}`"
+            :open="openGroups.includes(group.category.id)"
             class="group"
+            @toggle="onToggle(group.category.id, $event)"
           >
-            <h2 :id="`group-${group.category.id}`" class="group-title">
-              {{ group.category.title }}
-              <small>{{ groupSummary(group) }}</small>
-            </h2>
-            <label v-for="deck in group.decks" :key="deck.id" class="tile">
-              <input v-model="selected" type="checkbox" :value="deck.id" />
-              <span class="tile-text">
-                <strong>{{ deck.title }}</strong>
-                <small>{{ deck.description }}</small>
-                <small v-if="statusLabel(deck.id)" class="tile-status">{{
-                  statusLabel(deck.id)
+            <summary>
+              <h2 class="group-title">
+                {{ group.category.title }}
+                <small>{{ groupSummary(group) }}</small>
+                <small v-if="selectedIn(group)" class="group-selected">{{
+                  selectedIn(group)
                 }}</small>
-              </span>
-            </label>
-          </div>
+              </h2>
+            </summary>
+            <div class="tiles">
+              <label v-for="deck in group.decks" :key="deck.id" class="tile">
+                <input v-model="selected" type="checkbox" :value="deck.id" />
+                <span class="tile-text">
+                  <strong>{{ deck.title }}</strong>
+                  <small class="tile-desc" :title="deck.description">{{ deck.description }}</small>
+                  <small v-if="statusLabel(deck.id)" class="tile-status">{{
+                    statusLabel(deck.id)
+                  }}</small>
+                </span>
+              </label>
+            </div>
+          </details>
         </fieldset>
         <fieldset>
           <legend>Learn mode</legend>
@@ -147,21 +170,77 @@ legend {
   margin-bottom: var(--space-lg);
 }
 
+summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: var(--target-size);
+  cursor: pointer;
+  list-style: none;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Own chevron instead of the browser marker, so it matches the teal system. */
+summary::before {
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  border: solid var(--color-ink-muted);
+  border-width: 0 2px 2px 0;
+  content: '';
+  transform: rotate(-45deg);
+  transition: transform var(--duration) ease;
+}
+
+details[open] > summary::before {
+  transform: rotate(45deg);
+}
+
+summary:focus-visible {
+  outline: 2px solid var(--color-teal-strong);
+  outline-offset: 2px;
+  border-radius: var(--radius-control);
+}
+
 .group-title {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   gap: var(--space-xs) var(--space-md);
-  margin: 0 0 var(--space-sm);
+  margin: 0;
   font-size: var(--text-base);
   font-weight: 600;
+}
+
+.group-selected {
+  color: var(--color-teal-strong);
+  font-weight: 600;
+}
+
+:root[data-theme='dark'] .group-selected {
+  color: var(--color-teal);
+}
+
+.tiles {
+  margin-top: var(--space-sm);
+}
+
+/* auto-fill keeps one column on phones and adds columns as room grows,
+   so 20+ decks need no per-breakpoint rules. */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: var(--space-sm);
 }
 
 .tile {
   display: flex;
   align-items: flex-start;
   gap: var(--space-md);
-  margin-bottom: var(--space-sm);
+  min-width: 0;
   padding: var(--space-md);
   border: 1px solid var(--color-edge);
   border-radius: var(--radius-tile);
@@ -197,6 +276,16 @@ legend {
 .tile-text {
   display: flex;
   flex-direction: column;
+  min-width: 0;
+}
+
+/* Two lines keep the tiles even; the full text stays in the title tooltip. */
+.tile-desc {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 small {
