@@ -2,7 +2,7 @@
 export const DECK_FORMAT_VERSION = 2
 
 /** Current version of the deck index format (decks/index.json). */
-export const INDEX_FORMAT_VERSION = 1
+export const INDEX_FORMAT_VERSION = 2
 
 /** Sections of a deck, ordered from the first to learn to the last. */
 export const SECTIONS = ['basics', 'level1', 'level2', 'level3'] as const
@@ -63,10 +63,20 @@ export interface DeckSummary {
   description: string
   /** Path to the deck file, relative to the decks folder. */
   file: string
+  /** Id of the category the deck belongs to, as listed in the index. */
+  category: string
+}
+
+/** A group of decks on the start page, e.g. "My stack". */
+export interface DeckCategory {
+  id: string
+  title: string
 }
 
 /** Content of decks/index.json. */
 export interface DeckIndex {
   version: number
+  /** The groups of the start page, in display order. */
+  categories: DeckCategory[]
   decks: DeckSummary[]
 }

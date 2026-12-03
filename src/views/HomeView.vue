@@ -6,14 +6,14 @@ import ProgressOverview from '@/components/ProgressOverview.vue'
 import { loadDeck, loadDeckIndex } from '@/services/deckService'
 import { overviewOfDecks, type DeckOverview } from '@/services/overview'
 import { useSessionStore } from '@/stores/session'
-import type { DeckSummary } from '@/types/deck'
 import { LEARN_MODES, type LearnMode } from '@/types/progress'
+import { groupDecks, type DeckGroup } from '@/utils/groupDecks'
 import { buildLearnQuery } from '@/utils/learnQuery'
 import { MODE_HELP, MODE_LABELS } from '@/utils/labels'
 
 const router = useRouter()
 const store = useSessionStore()
-const decks = ref<DeckSummary[]>([])
+const groups = ref<DeckGroup[]>([])
 const overview = ref<DeckOverview[]>([])
 const selected = ref<string[]>([])
 const mode = ref<LearnMode>('flashcard')
@@ -23,8 +23,9 @@ const loading = ref(true)
 /** Loads the decks to choose from and the progress made in them. */
 async function loadDecks(): Promise<void> {
   try {
-    decks.value = (await loadDeckIndex()).decks
-    const loaded = await Promise.all(decks.value.map((deck) => loadDeck(deck.file)))
+    const index = await loadDeckIndex()
+    groups.value = groupDecks(index)
+    const loaded = await Promise.all(index.decks.map((deck) => loadDeck(deck.file)))
     overview.value = overviewOfDecks(loaded, await store.loadProgress())
   } catch (e) {
     error.value = e instanceof Error ? e.message : 'The decks could not be loaded.'
@@ -38,6 +39,12 @@ function statusLabel(id: string): string {
   const deck = overview.value.find((d) => d.id === id)
   if (!deck || deck.status === 'notStarted') return ''
   return deck.status === 'finished' ? 'Completed' : `In progress, ${deck.percent} %`
+}
+
+/** How many decks of a group are completed, e.g. "2 of 6 completed". */
+function groupSummary(group: DeckGroup): string {
+  const done = group.decks.filter((d) => statusLabel(d.id) === 'Completed').length
+  return `${done} of ${group.decks.length} completed`
 }
 
 /** Opens the learn page with the chosen decks and mode. */
@@ -57,16 +64,28 @@ onMounted(loadDecks)
       <form @submit.prevent="start">
         <fieldset>
           <legend>Decks</legend>
-          <label v-for="deck in decks" :key="deck.id" class="tile">
-            <input v-model="selected" type="checkbox" :value="deck.id" />
-            <span class="tile-text">
-              <strong>{{ deck.title }}</strong>
-              <small>{{ deck.description }}</small>
-              <small v-if="statusLabel(deck.id)" class="tile-status">{{
-                statusLabel(deck.id)
-              }}</small>
-            </span>
-          </label>
+          <div
+            v-for="group in groups"
+            :key="group.category.id"
+            role="group"
+            :aria-labelledby="`group-${group.category.id}`"
+            class="group"
+          >
+            <h2 :id="`group-${group.category.id}`" class="group-title">
+              {{ group.category.title }}
+              <small>{{ groupSummary(group) }}</small>
+            </h2>
+            <label v-for="deck in group.decks" :key="deck.id" class="tile">
+              <input v-model="selected" type="checkbox" :value="deck.id" />
+              <span class="tile-text">
+                <strong>{{ deck.title }}</strong>
+                <small>{{ deck.description }}</small>
+                <small v-if="statusLabel(deck.id)" class="tile-status">{{
+                  statusLabel(deck.id)
+                }}</small>
+              </span>
+            </label>
+          </div>
         </fieldset>
         <fieldset>
           <legend>Learn mode</legend>
@@ -121,6 +140,20 @@ legend {
   margin-bottom: var(--space-sm);
   padding: 0;
   font-size: var(--text-lg);
+  font-weight: 600;
+}
+
+.group {
+  margin-bottom: var(--space-lg);
+}
+
+.group-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-xs) var(--space-md);
+  margin: 0 0 var(--space-sm);
+  font-size: var(--text-base);
   font-weight: 600;
 }
 

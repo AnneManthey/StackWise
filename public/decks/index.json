@@ -1,41 +1,54 @@
 {
-  "version": 1,
+  "version": 2,
+  "categories": [
+    { "id": "stack", "title": "My stack" },
+    { "id": "fundamentals", "title": "Fundamentals" },
+    { "id": "ai", "title": "AI and automation" },
+    { "id": "beyond", "title": "Beyond tech" },
+    { "id": "projects", "title": "Projects" }
+  ],
   "decks": [
     {
       "id": "git",
       "title": "Git & GitHub",
       "description": "Grundlagen der Versionsverwaltung mit Git und der Zusammenarbeit über GitHub.",
-      "file": "git.json"
+      "file": "git.json",
+      "category": "stack"
     },
     {
       "id": "html-css",
       "title": "HTML & CSS",
       "description": "Aufbau und Gestaltung von Webseiten: Elemente, Box-Modell, Layout und responsives Design.",
-      "file": "html-css.json"
+      "file": "html-css.json",
+      "category": "stack"
     },
     {
       "id": "javascript",
       "title": "JavaScript",
       "description": "Grundlagen der Sprache: Datentypen, Scope, Events, Array-Methoden, Promises und async/await.",
-      "file": "javascript.json"
+      "file": "javascript.json",
+      "category": "stack"
     },
     {
       "id": "typescript",
       "title": "TypeScript",
       "description": "Typen, Interfaces, Union-Types, Generics und Type Guards: was TypeScript zu JavaScript ergänzt.",
-      "file": "typescript.json"
+      "file": "typescript.json",
+      "category": "stack"
     },
     {
       "id": "angular",
       "title": "Angular",
       "description": "Komponenten, Bindings, Services, Routing, Formulare, Observables und Signals: die Grundlagen von Angular.",
-      "file": "angular.json"
+      "file": "angular.json",
+      "category": "stack"
     },
     {
       "id": "apis-http",
       "title": "APIs & HTTP",
       "description": "Wie Client und Server kommunizieren: HTTP, REST, Statuscodes, Header, CORS und die Arbeit mit JSON.",
-      "file": "apis-http.json"
+      "file": "apis-http.json",
+      "category": "stack"
     }
   ]
 }

@@ -13,13 +13,24 @@ afterEach(() => {
 
 describe('loadDeckIndex', () => {
   it('returns the index when the format is valid', async () => {
-    mockFetch({ version: 1, decks: [] })
-    await expect(loadDeckIndex()).resolves.toEqual({ version: 1, decks: [] })
+    const index = {
+      version: 2,
+      categories: [{ id: 'stack', title: 'My stack' }],
+      decks: [{ id: 'git', title: 'Git', description: '', file: 'git.json', category: 'stack' }],
+    }
+    mockFetch(index)
+    await expect(loadDeckIndex()).resolves.toEqual(index)
   })
 
   it('rejects an unsupported version', async () => {
-    mockFetch({ version: 99, decks: [] })
+    mockFetch({ version: 99, categories: [], decks: [] })
     await expect(loadDeckIndex()).rejects.toThrow(DeckError)
+  })
+
+  it('rejects a deck with an unknown category', async () => {
+    const deck = { id: 'git', title: 'Git', description: '', file: 'git.json', category: 'x' }
+    mockFetch({ version: 2, categories: [{ id: 'stack', title: 'My stack' }], decks: [deck] })
+    await expect(loadDeckIndex()).rejects.toThrow('"git" has no valid category')
   })
 })
 

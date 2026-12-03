@@ -3,10 +3,11 @@ import type { DeckIndex } from '@/types/deck'
 import { buildLearnQuery, parseLearnQuery } from '../learnQuery'
 
 const index: DeckIndex = {
-  version: 1,
+  version: 2,
+  categories: [{ id: 'stack', title: 'My stack' }],
   decks: [
-    { id: 'git', title: 'Git', description: '', file: 'git.json' },
-    { id: 'css', title: 'CSS', description: '', file: 'css.json' },
+    { id: 'git', title: 'Git', description: '', file: 'git.json', category: 'stack' },
+    { id: 'css', title: 'CSS', description: '', file: 'css.json', category: 'stack' },
   ],
 }
 

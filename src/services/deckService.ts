@@ -88,11 +88,25 @@ function assertSections(entries: unknown[], list: string, name: string): void {
   }
 }
 
+/**
+ * Checks that every deck belongs to a category listed in the index.
+ * @throws DeckError naming the first deck with a missing or unknown category.
+ */
+function assertCategories(data: Record<string, unknown>): void {
+  const ids = (data.categories as { id?: unknown }[]).map((c) => c.id)
+  for (const deck of data.decks as { id?: unknown; category?: unknown }[]) {
+    if (!ids.includes(deck.category)) {
+      throw new DeckError(`Deck index: "${String(deck.id)}" has no valid category`)
+    }
+  }
+}
+
 /** Loads the list of all available decks. */
 export async function loadDeckIndex(): Promise<DeckIndex> {
   const data = await fetchJson(`${decksUrl()}index.json`)
   assertVersion(data, INDEX_FORMAT_VERSION, 'Deck index')
-  assertArrays(data, ['decks'], 'Deck index')
+  assertArrays(data, ['categories', 'decks'], 'Deck index')
+  assertCategories(data)
   return data as unknown as DeckIndex
 }
 
