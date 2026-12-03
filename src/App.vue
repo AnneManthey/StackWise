@@ -67,6 +67,8 @@ function skipToContent(): void {
 }
 
 main {
+  flex: 1;
+  width: 100%;
   max-width: 64rem;
   margin: 0 auto;
   padding: var(--space-2xl) var(--space-md) var(--space-3xl);

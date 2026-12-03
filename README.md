@@ -1,6 +1,6 @@
 # StackWise
 
-StackWise is a learning app for technical terms and fundamentals, built to prepare for job interviews. Content comes as JSON decks (Git, HTML & CSS, JavaScript, TypeScript, Angular, APIs & HTTP, Python, Django & DRF, how the web works, web security), each split into Basics and three levels. You learn in three ways: flashcards, multiple choice and typed answers. Cards you get wrong come back until you know them, and your progress is saved per deck, section and mode.
+StackWise is a learning app for technical terms and fundamentals in Web Developement. Content comes as JSON decks (Git, HTML & CSS, JavaScript, TypeScript, Angular, APIs & HTTP, Python, Django & DRF, how the web works, web security), each split into Basics and three levels. You learn in three ways: flashcards, multiple choice and typed answers. Cards you get wrong come back until you know them, and your progress is saved per deck, section and mode.
 
 There is no backend. Decks are static files, progress lives in the browser.
 
@@ -67,7 +67,7 @@ npx vitest run
 
 ## Built with Claude
 
-This project was built together with Claude (Claude Code). The interface follows `docs/build-prompt.md`, which uses these skills in this order: ui-ux-pro-max, frontend-design, impeccable, web-design-guidelines and webapp-testing. This README was written with the readme-writer skill.
+This project was built together with Claude (Claude Code). The interface follows `docs/build-prompt.md`, which uses these skills in this order: ui-ux-pro-max, frontend-design, impeccable, web-design-guidelines and webapp-testing.
 
 ## Author
 
