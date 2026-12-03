@@ -70,6 +70,13 @@
       "description": "Was passiert bei einer URL-Eingabe: DNS, Client und Server, HTTP und HTTPS, Browser-Rendering, Cookies, Caching und Verbindungsaufbau.",
       "file": "web-basics.json",
       "category": "fundamentals"
+    },
+    {
+      "id": "web-security",
+      "title": "Web-Sicherheit",
+      "description": "Schutzziele, XSS, CSRF, SQL-Injection, Passwörter und Hashing, Sessions und Tokens, Security-Header und typische Fehler in Django und Angular.",
+      "file": "web-security.json",
+      "category": "fundamentals"
     }
   ]
 }

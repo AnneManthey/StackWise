@@ -1,0 +1,1263 @@
+{
+  "version": 2,
+  "id": "web-security",
+  "title": "Web-Sicherheit",
+  "description": "Schutzziele, XSS, CSRF, SQL-Injection, Passwörter und Hashing, Sessions und Tokens, Security-Header und typische Fehler in Django und Angular.",
+  "language": "de",
+  "reviewedAt": "2026-12-03",
+  "cards": [
+    {
+      "id": "sec-001",
+      "question": "Warum ist Web-Sicherheit wichtig?",
+      "answer": "Weil Webanwendungen persönliche Daten verarbeiten und von überall erreichbar sind, ein Angriff kann Nutzer und Betreiber schädigen.",
+      "explanation": "Typische Folgen sind Datenlecks, übernommene Konten und Bußgelder nach der DSGVO. Sicherheit gehört deshalb von Anfang an in die Planung und lässt sich später schwer nachrüsten.",
+      "choices": [
+        "Weil Webanwendungen viel Rechenleistung brauchen, deshalb müssen Entwickler sie vor Überlastung durch Nutzer schützen.",
+        "Weil Browser jede Webseite prüfen, deshalb müssen Entwickler Anfragen von unbekannten Browsern ablehnen.",
+        "Weil Gesetze für jede Webseite ein Zertifikat verlangen, deshalb müssen Entwickler vor der Veröffentlichung eine Prüfung bestehen."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-sec-security-goals"
+      ],
+      "section": "basics"
+    },
+    {
+      "id": "sec-002",
+      "question": "Was sind die drei Schutzziele der Informationssicherheit?",
+      "answer": "Vertraulichkeit, Integrität und Verfügbarkeit (CIA).",
+      "explanation": "Vertraulichkeit: Nur Berechtigte sehen die Daten. Integrität: Daten bleiben unverändert und korrekt. Verfügbarkeit: Das System ist erreichbar, wenn man es braucht. Jeder Angriff verletzt mindestens eines davon.",
+      "choices": [
+        "Authentifizierung, Autorisierung und Protokollierung (AAA).",
+        "Verschlüsselung, Hashing und Signierung (EHS).",
+        "Erkennung, Abwehr und Wiederherstellung (EAW)."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-sec-security-goals"
+      ],
+      "section": "basics"
+    },
+    {
+      "id": "sec-003",
+      "question": "Welche Grundregel gilt für alle Daten, die von außen in eine Anwendung kommen?",
+      "answer": "Man vertraut ihnen nicht und prüft sie auf dem Server, bevor man sie nutzt.",
+      "explanation": "Eingaben kommen aus Formularen, URLs, Headern oder Dateien und können manipuliert sein. Die Prüfung im Browser dient der Bedienung, ein Angreifer umgeht sie mit eigenen Anfragen. Aus der Regel folgen Validierung, Escaping und parametrisierte Abfragen.",
+      "choices": [
+        "Man prüft sie bei HTTP-Verbindungen und überspringt die Prüfung bei HTTPS, weil die Verschlüsselung Manipulationen verhindert.",
+        "Man prüft sie im Browser und spart sich die Prüfung auf dem Server, weil Angular die Eingaben bereinigt.",
+        "Man prüft sie bei neuen Nutzern und überspringt die Prüfung bei angemeldeten, weil diese ihre Identität nachgewiesen haben."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-sec-validation"
+      ],
+      "section": "basics"
+    },
+    {
+      "id": "sec-004",
+      "question": "Was ist der Unterschied zwischen Authentifizierung und Autorisierung?",
+      "answer": "Authentifizierung klärt, wer jemand ist, Autorisierung, was die Person darf.",
+      "explanation": "Erst meldet man sich an (Authentifizierung), dann prüft das System bei jeder Aktion, ob sie erlaubt ist (Autorisierung). In DRF sind das Authentication-Klassen und Permissions. Fehlende Autorisierung gehört zu den häufigsten Schwachstellen.",
+      "choices": [
+        "Authentifizierung klärt, was jemand darf, Autorisierung, wer die Person ist.",
+        "Authentifizierung klärt, wie Daten verschlüsselt werden, Autorisierung, wie lange eine Sitzung gilt.",
+        "Authentifizierung gilt für Nutzer, Autorisierung gilt für Server, die sich untereinander ausweisen müssen."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-sec-authn",
+        "term-sec-authz"
+      ],
+      "section": "basics"
+    },
+    {
+      "id": "sec-005",
+      "question": "Was ist der Unterschied zwischen Verschlüsselung und Hashing?",
+      "answer": "Verschlüsselung lässt sich mit einem Schlüssel umkehren, ein Hash ist eine Einwegfunktion.",
+      "explanation": "Daten, die man später wieder lesen muss, verschlüsselt man, zum Beispiel Nachrichten. Passwörter muss man nie zurücklesen, nur vergleichen, deshalb speichert man einen Hash.",
+      "choices": [
+        "Verschlüsselung ist eine Einwegfunktion, ein Hash lässt sich mit einem Schlüssel umkehren.",
+        "Verschlüsselung gilt für Dateien, ein Hash gilt für Datenbanken, beide lassen sich mit einem Schlüssel umkehren.",
+        "Verschlüsselung erzeugt feste Längen, ein Hash verändert die Länge, beide sind nicht umkehrbar."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-sec-encryption",
+        "term-sec-hash"
+      ],
+      "section": "basics"
+    },
+    {
+      "id": "sec-006",
+      "question": "Was ist die OWASP Top 10?",
+      "answer": "Eine regelmäßig aktualisierte Liste der zehn kritischsten Sicherheitsrisiken in Webanwendungen, herausgegeben von OWASP.",
+      "explanation": "Die Ausgabe 2025 führt Broken Access Control auf Platz 1, danach Security Misconfiguration, neu dazu kam Software Supply Chain Failures. Auch Injection (zum Beispiel SQL-Injection) und Cryptographic Failures stehen darin. Die Reihenfolge kann sich mit jeder Ausgabe ändern.",
+      "choices": [
+        "Eine Zertifizierung für Webseiten, die ein Prüfer vergibt, sobald eine Seite zehn Sicherheitstests bestanden hat.",
+        "Eine Sammlung von zehn Sicherheitswerkzeugen für Webanwendungen, die Entwickler vor dem Deployment ausführen.",
+        "Eine Liste der zehn häufigsten Angriffswerkzeuge, die Sicherheitsfirmen jedes Jahr veröffentlichen."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-sec-owasp"
+      ],
+      "section": "basics"
+    },
+    {
+      "id": "sec-007",
+      "question": "Was bedeutet Defense in Depth?",
+      "answer": "Man schützt ein System mit mehreren Schichten, sodass ein einzelner Fehler nicht gleich zum Erfolg eines Angriffs führt.",
+      "explanation": "Beispiel: Eingaben validieren, Ausgaben escapen, Rechte begrenzen, Zugriffe protokollieren und Updates einspielen. Fällt eine Maßnahme aus, fängt eine andere den Angriff ab.",
+      "choices": [
+        "Man schützt ein System mit einer sehr starken Maßnahme, zum Beispiel einer Firewall, sodass weitere Schichten überflüssig sind.",
+        "Man schützt ein System, indem man es nach Fertigstellung aller Funktionen von einem Prüfer testen lässt.",
+        "Man schützt ein System, indem man den Quellcode geheim hält, sodass Angreifer keine Schwachstellen finden."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-sec-defense-depth"
+      ],
+      "section": "basics"
+    },
+    {
+      "id": "sec-008",
+      "question": "Welche Daten gehören nicht in den Frontend-Code einer Angular-App?",
+      "answer": "Geheimnisse wie Passwörter und API-Schlüssel mit Schreibrechten, weil jeder den Code im Browser einsehen kann.",
+      "explanation": "Alles, was zum Browser ausgeliefert wird, kann ein Angreifer lesen, auch minifizierten Code. Geheimnisse gehören ins Backend in die .env, und das Frontend ruft eine API auf, die sie nutzt.",
+      "choices": [
+        "Routen und Komponenten der App, weil Angular sie beim Bauen verschlüsselt und im Bundle für Angreifer unlesbar macht.",
+        "Texte und Bilder der Seite, weil sie im Browser angezeigt werden und dadurch von allen Besuchern kopiert werden können.",
+        "Styles und Schriften der Seite, weil sie vom Browser geladen werden und zwischen mehreren Nutzern geteilt werden."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-sec-security-goals"
+      ],
+      "section": "basics"
+    },
+    {
+      "id": "sec-009",
+      "question": "Was ist Phishing?",
+      "answer": "Ein Betrugsversuch, bei dem Angreifer Nutzer mit gefälschten Nachrichten oder Seiten dazu bringen, Zugangsdaten oder andere Daten preiszugeben.",
+      "explanation": "Gegen Phishing hilft kein technischer Schutz allein, weil der Angriff den Menschen anspricht. Hilfreich sind Zwei-Faktor-Authentifizierung mit Hardware-Schlüsseln, Aufklärung und das Prüfen der Domain vor der Eingabe.",
+      "choices": [
+        "Ein Angriff, bei dem ein Server mit Anfragen überlastet wird, sodass echte Nutzer die Seite nicht mehr erreichen.",
+        "Ein Angriff, bei dem Angreifer Schadcode in eine Datenbank einschleusen, sodass diese Daten preisgibt.",
+        "Ein Angriff, bei dem Angreifer Passwörter durch systematisches Ausprobieren erraten, sodass sie in ein Konto gelangen."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-sec-phishing"
+      ],
+      "section": "basics"
+    },
+    {
+      "id": "sec-010",
+      "question": "Wie schützt man eine Anwendung grundlegend vor XSS?",
+      "answer": "Man behandelt Eingaben als Text und escapet sie bei der Ausgabe, sodass der Browser sie nicht als Code ausführt.",
+      "explanation": "Angular und Django-Templates escapen standardmäßig. Gefährlich wird es, wenn man das umgeht, zum Beispiel mit bypassSecurityTrust, dem direkten Setzen von innerHTML am DOM-Element oder dem Django-Filter safe. Eine Content-Security-Policy kommt als zweites Netz dazu (mehr in Level 2).",
+      "choices": [
+        "Man filtert Eingaben im Browser mit JavaScript, sodass gefährliche Zeichen den Server gar nicht erreichen können.",
+        "Man verschlüsselt die Eingaben mit HTTPS, sodass der eingeschleuste Code auf dem Weg zum Server unlesbar wird.",
+        "Man speichert alle Eingaben in einer Datenbank, sodass der Browser sie nicht mehr selbst ausführen kann."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-sec-xss",
+        "term-sec-escaping"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "sec-011",
+      "question": "Was ist eine SQL-Injection, und wie schützt man sich?",
+      "answer": "Angreifer schleusen SQL-Befehle über Eingaben in eine Abfrage ein. Schutz bieten parametrisierte Abfragen oder der ORM statt selbst gebauter Zeichenketten.",
+      "explanation": "Beispiel: Aus einem Login-Feld wird OR 1=1 Teil der Abfrage und umgeht die Prüfung. Der Django-ORM übergibt Werte getrennt vom SQL. Gefährlich sind selbst gebaute Abfragen mit f-Strings, zum Beispiel in raw().",
+      "choices": [
+        "Angreifer schicken sehr viele SQL-Abfragen an die Datenbank. Schutz bietet ein Limit der Anfragen pro Minute.",
+        "Angreifer lesen SQL-Dateien aus dem Projektordner. Schutz bietet eine .gitignore für Datenbankdateien.",
+        "Angreifer erraten das Passwort der Datenbank. Schutz bietet ein längeres Passwort in den Einstellungen."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-sec-sql-injection"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "sec-012",
+      "question": "Wie speichert man Passwörter richtig?",
+      "answer": "Als Hash mit Salt, berechnet mit einem langsamen Verfahren wie PBKDF2, bcrypt oder Argon2.",
+      "explanation": "Beim Login vergleicht der Server den Hash der Eingabe mit dem gespeicherten. Django macht das mit set_password und create_user automatisch, der Standard ist PBKDF2. Mit PASSWORD_HASHERS lassen sich bcrypt und Argon2 nutzen, Argon2 wird empfohlen.",
+      "choices": [
+        "Als verschlüsselter Text mit einem geheimen Schlüssel, der in der settings.py steht und beim Login entschlüsselt wird.",
+        "Als schneller Hash mit MD5, der sich bei jedem Login in Millisekunden berechnen lässt.",
+        "Als Base64-codierter Text, der sich beim Login zurückübersetzen und mit der Eingabe vergleichen lässt."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-sec-hash",
+        "term-sec-salt"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "sec-013",
+      "question": "Was ist ein Salt, und warum nutzt man es?",
+      "answer": "Ein zufälliger Zusatz pro Passwort vor dem Hashen, damit gleiche Passwörter verschiedene Hashes ergeben und vorab berechnete Tabellen nutzlos werden.",
+      "explanation": "Ohne Salt hätten alle Nutzer mit dem Passwort 123456 denselben Hash, und Angreifer könnten Tabellen mit vorab berechneten Hashes nutzen. Das Salt liegt im Klartext neben dem Hash, es muss nicht geheim sein.",
+      "choices": [
+        "Ein geheimer Schlüssel für alle Passwörter, der in der .env liegt, damit ein Angreifer die Hashes ohne ihn nicht umkehren kann.",
+        "Ein zusätzlicher Hash über die gesamte Datenbank, den man beim Start prüft, damit niemand Datensätze unbemerkt verändert.",
+        "Ein Zeitstempel, der dem Passwort angehängt wird, damit abgelaufene Passwörter beim Login abgelehnt werden."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-sec-salt",
+        "term-sec-hash"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "sec-014",
+      "question": "Was ist ein Brute-Force-Angriff, und was hilft dagegen?",
+      "answer": "Das systematische Ausprobieren von Passwörtern. Dagegen helfen Rate Limiting, gestaffelte Verzögerung nach Fehlversuchen und starke Passwörter.",
+      "explanation": "In DRF begrenzt Throttling die Anfragen am Login. Hartes Sperren nach Fehlversuchen kann Nutzer aussperren, deshalb setzt man eher auf Verzögerung. Zusätzlich hilft Zwei-Faktor-Authentifizierung, weil ein erratenes Passwort allein dann nicht reicht.",
+      "choices": [
+        "Das Überlasten eines Servers mit Anfragen. Dagegen helfen Load Balancer, mehr Server und ein CDN.",
+        "Das Einschleusen von SQL in Formulare. Dagegen helfen parametrisierte Abfragen und der ORM.",
+        "Das Abhören einer Verbindung im WLAN. Dagegen helfen HTTPS und eine VPN-Verbindung."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-sec-brute-force",
+        "term-sec-rate-limiting"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "sec-015",
+      "question": "Wohin gehören Secrets wie der SECRET_KEY und API-Schlüssel, und wohin nicht?",
+      "answer": "In Umgebungsvariablen oder eine .env, die in der .gitignore steht, und nicht in das Repository oder den Frontend-Code.",
+      "explanation": "Ein Schlüssel im Git-Verlauf bleibt dort, auch wenn man ihn später löscht. Dann muss man einen neuen erzeugen. Eine .env.template zeigt, welche Werte nötig sind, ohne echte Werte zu enthalten.",
+      "choices": [
+        "In die settings.py, die im Repository liegt und beim Start gelesen wird, statt in eine zusätzliche Datei.",
+        "In den Quelltext der Angular-App, weil der Browser sie dort sicher vor Angreifern verwahrt und nicht ausgibt.",
+        "In die README, damit jede Person im Team die Werte findet und sie beim Einrichten des Projekts übernimmt."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-sec-secret"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "sec-016",
+      "question": "Warum muss DEBUG in Django in der Produktion auf False stehen?",
+      "answer": "Weil die Debug-Seite sonst bei Fehlern Code, Einstellungen und Umgebung zeigt und Angreifern wertvolle Hinweise liefert.",
+      "explanation": "Dazu gehören Pfade, Teile der settings.py und SQL-Abfragen. Bei DEBUG=False verlangt Django außerdem ALLOWED_HOSTS und liefert eine neutrale Fehlerseite. Der Entwicklungsserver liefert statische Dateien bei DEBUG=False nicht aus.",
+      "choices": [
+        "Weil Django sonst bei jeder Anfrage ein Backup der Datenbank anlegt und den Speicher des Servers füllt.",
+        "Weil Django sonst keine Verbindung zur Datenbank aufbaut und beim ersten Zugriff mit einem Fehler abbricht.",
+        "Weil der Browser Seiten im Debug-Modus nicht per HTTPS lädt und Nutzer deshalb eine Warnung sehen."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-sec-debug"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "sec-017",
+      "question": "Wie schützt Django vor CSRF?",
+      "answer": "Mit der CsrfViewMiddleware: Formulare enthalten ein geheimes Token, das der Server bei unsicheren Anfragen (POST, PUT, PATCH, DELETE) prüft.",
+      "explanation": "Im Template steht dafür der Tag csrf_token. Der Browser schickt das Cookie von selbst mit, das Token im Formular kann eine fremde Seite nicht erraten. Angular mit SessionAuthentication sendet es im Header X-CSRFToken, dafür müssen die Namen von Cookie und Header (csrftoken gegen XSRF-TOKEN) angepasst werden.",
+      "choices": [
+        "Mit der SecurityMiddleware: Sie fügt allen Antworten ein Token hinzu, das der Browser bei jeder Anfrage ohne weiteres Zutun zurückschickt.",
+        "Mit der SessionMiddleware: Der Server vergibt bei jeder Anfrage eine neue Session und verwirft die alte sofort.",
+        "Mit der CorsMiddleware: Der Server erlaubt Anfragen von den Adressen in CORS_ALLOWED_ORIGINS."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-sec-csrf"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "sec-018",
+      "question": "Was ist eine Session, und wie erkennt der Server die Person wieder?",
+      "answer": "Der Server speichert den Zustand der Anmeldung und gibt dem Browser eine Session-ID, die als Cookie bei jeder Anfrage mitkommt.",
+      "explanation": "Die Session-ID muss zufällig und geheim sein, denn sie wirkt wie ein Passwort: Wer sie kennt, ist angemeldet. Deshalb braucht das Cookie die Flags HttpOnly und Secure.",
+      "choices": [
+        "Der Browser speichert den Zustand der Anmeldung und schickt dem Server bei jeder Anfrage Benutzername und Passwort mit.",
+        "Der Server speichert die IP-Adresse der Person und erkennt sie bei jeder Anfrage an dieser Adresse wieder.",
+        "Der Browser speichert eine Kopie der Datenbank und schickt dem Server bei jeder Anfrage die Änderungen mit."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-sec-session"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "sec-019",
+      "question": "Was ist Zwei-Faktor-Authentifizierung, und warum hilft sie?",
+      "answer": "Neben dem Passwort braucht man einen zweiten Nachweis, zum Beispiel einen Code aus einer App. Ein gestohlenes Passwort allein reicht dann nicht.",
+      "explanation": "Faktoren sind Wissen (Passwort), Besitz (Handy, Hardware-Schlüssel) und Merkmal (Fingerabdruck). SMS-Codes sind schwächer als App-Codes oder Hardware-Schlüssel, weil sich SIM-Karten übernehmen lassen.",
+      "choices": [
+        "Man meldet sich mit zwei Passwörtern an, die man getrennt speichert. Ein erratenes Passwort reicht dann nicht.",
+        "Man meldet sich auf zwei Geräten gleichzeitig an, sodass der Server beide Verbindungen vergleichen kann.",
+        "Man bestätigt das Passwort bei jeder Aktion, sodass eine übernommene Sitzung nach kurzer Zeit abläuft."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-sec-mfa"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "sec-020",
+      "question": "Was bedeutet das Prinzip der geringsten Rechte?",
+      "answer": "Jeder Nutzer, jeder Dienst und jedes Programm bekommt nur die Rechte, die für die Aufgabe nötig sind.",
+      "explanation": "Der Datenbankbenutzer der Web-App braucht kein Recht, Tabellen zu löschen. Wird ein Konto übernommen, bleibt der Schaden klein. In DRF setzt man deshalb Permissions pro View.",
+      "choices": [
+        "Jeder Nutzer bekommt zunächst alle Rechte, und man entzieht ihm später die Rechte, die er nicht braucht.",
+        "Jeder Dienst läuft mit dem Konto des Administrators, damit er keine Rechte nachfragen muss.",
+        "Jeder Nutzer teilt sich mit seinem Team ein gemeinsames Konto, damit man weniger Konten verwalten muss."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-sec-least-privilege"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "sec-021",
+      "question": "Wie umgeht ein Angreifer die Prüfung im Frontend, und was folgt daraus?",
+      "answer": "Er schickt die Anfrage direkt mit curl oder den Entwicklertools an die API. Deshalb muss der Server jede Eingabe selbst prüfen.",
+      "explanation": "Das Formular im Browser ist eine Oberfläche, die API ist unabhängig davon erreichbar. In DRF übernehmen Serializer die Prüfung, in Django Formulare und Model-Validatoren.",
+      "choices": [
+        "Er ändert die Prüfregeln im eigenen Browser, und der Server übernimmt die geänderten Regeln dann auch für andere Nutzer.",
+        "Er nutzt eine Browser-Erweiterung, die die Eingaben verschlüsselt, und der Server prüft sie dann mit den gleichen Regeln.",
+        "Er nutzt eine zweite Domain, auf der die Prüfung fehlt, und der Server übernimmt die Daten ohne Prüfung."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-sec-validation"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "sec-022",
+      "question": "Warum hält man Abhängigkeiten aktuell, und wie findet man bekannte Lücken?",
+      "answer": "Weil veraltete Pakete bekannte Schwachstellen enthalten. Werkzeuge wie pip-audit und npm audit melden sie.",
+      "explanation": "Auch gute Eigenentwicklung hilft nicht, wenn ein Paket eine Lücke hat. Man prüft die Meldungen regelmäßig, legt Versionen in requirements.txt fest und aktualisiert bei Sicherheitsfixes zügig.",
+      "choices": [
+        "Weil neue Versionen schneller laufen und weniger Speicher brauchen. Werkzeuge wie pytest und ESLint melden Lücken.",
+        "Weil alte Pakete nach einem Jahr von PyPI gesperrt werden. Werkzeuge wie Black und Prettier melden Lücken.",
+        "Weil Pakete bei jedem Start neu geprüft werden und bei Fehlern ablaufen. Werkzeuge wie venv und pip melden Lücken."
+      ],
+      "typedAnswers": [],
+      "terms": [],
+      "section": "level1"
+    },
+    {
+      "id": "sec-023",
+      "question": "Was macht man, wenn ein Secret versehentlich im Repository gelandet ist?",
+      "answer": "Man widerruft und erneuert es sofort und bereinigt danach den Git-Verlauf. Löschen allein reicht nicht.",
+      "explanation": "Der Schlüssel bleibt im Verlauf und kann längst kopiert sein, auch wenn das Repository privat ist oder der Commit später gelöscht wird. Erst der neue Schlüssel macht den alten unbrauchbar. Danach lohnt sich ein Secret-Scanner.",
+      "choices": [
+        "Man löscht die Datei im nächsten Commit, weil der Schlüssel danach nicht mehr im Repository steht.",
+        "Man macht das Repository privat, weil Fremde den Schlüssel dann nicht mehr lesen können.",
+        "Man schreibt eine Warnung in die README, weil Nutzer dann vorsichtiger mit dem Repository umgehen."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-sec-secret"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "sec-024",
+      "question": "Welchen Wert hat DEBUG in der Produktion?",
+      "answer": "False",
+      "explanation": "Mit DEBUG=True zeigt Django bei Fehlern Code, Einstellungen und SQL-Abfragen. In der Produktion braucht Django bei False außerdem ALLOWED_HOSTS. Der Text False aus einer .env ist in Python wahr, man muss ihn in einen Wahrheitswert umwandeln.",
+      "choices": [
+        "True",
+        "None",
+        "0"
+      ],
+      "typedAnswers": [
+        "False",
+        "DEBUG = False",
+        "DEBUG=False"
+      ],
+      "terms": [
+        "term-sec-debug"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "sec-025",
+      "question": "Welche Methode des User-Objekts speichert ein Passwort als Hash?",
+      "answer": "set_password",
+      "explanation": "set_password speichert den Hash mit Salt statt des Klartexts. create_user ruft sie intern auf. Der Hash wird erst mit save() in der Datenbank abgelegt.",
+      "choices": [
+        "hash_password",
+        "save_password",
+        "encrypt_password"
+      ],
+      "typedAnswers": [
+        "set_password",
+        "set_password()",
+        "user.set_password",
+        "user.set_password()",
+        "user.set_password(password)"
+      ],
+      "terms": [
+        "term-sec-hash"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "sec-026",
+      "question": "Welches Werkzeug der PyPA meldet bekannte Sicherheitslücken in Python-Paketen?",
+      "answer": "pip-audit",
+      "explanation": "pip-audit vergleicht die installierten Pakete mit Datenbanken bekannter Schwachstellen. pip check prüft dagegen Versionskonflikte. Das Gegenstück für JavaScript ist npm audit.",
+      "choices": [
+        "pip check",
+        "pip verify",
+        "pip scan"
+      ],
+      "typedAnswers": [
+        "pip-audit",
+        "pip_audit",
+        "python -m pip_audit"
+      ],
+      "terms": [],
+      "section": "level1"
+    },
+    {
+      "id": "sec-027",
+      "question": "Warum sagt ein Login bei Fehlern „Benutzername oder Passwort falsch“, ohne zu verraten, was davon falsch ist?",
+      "answer": "Damit Angreifer nicht herausfinden, welche Benutzernamen oder E-Mail-Adressen im System existieren.",
+      "explanation": "Das nennt man User Enumeration. Dieselbe Regel gilt beim Passwort-Reset: Die Antwort lautet gleich, egal ob die Adresse existiert. Auch die Antwortzeit sollte ähnlich sein.",
+      "choices": [
+        "Damit die Meldung kürzer bleibt und die Anwendung weniger Text übersetzen und im Frontend anzeigen muss.",
+        "Damit der Server weniger Daten aus der Datenbank liest und die Antwort des Logins schneller ausliefert.",
+        "Damit Nutzer das Passwort mehrfach ausprobieren, ohne dass der Server die Fehlversuche zählen kann."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-sec-user-enumeration"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "sec-028",
+      "question": "Was sind Stored, Reflected und DOM-based XSS?",
+      "answer": "Stored-XSS liegt gespeichert auf dem Server, Reflected-XSS steckt in einer Anfrage und kommt in der Antwort zurück, DOM-based-XSS entsteht erst im Browser durch JavaScript.",
+      "explanation": "Stored betrifft alle, die die Seite ansehen, zum Beispiel ein Kommentar. Reflected braucht einen präparierten Link. DOM-based läuft ganz im Browser, etwa wenn JavaScript Daten aus der URL ungeprüft mit innerHTML einsetzt.",
+      "choices": [
+        "Stored-XSS steckt in einer Anfrage und kommt in der Antwort zurück, Reflected-XSS liegt gespeichert auf dem Server, DOM-based-XSS entsteht erst im Browser.",
+        "Stored-XSS steckt im Cookie, Reflected-XSS in der URL, DOM-based-XSS in der Datenbank, alle drei laufen auf dem Server.",
+        "Stored-XSS gilt für Formulare, Reflected-XSS für Bilder, DOM-based-XSS für Skripte, alle drei unterscheiden sich in der Zielgruppe."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-sec-stored-xss",
+        "term-sec-xss"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "sec-029",
+      "question": "Was ist eine Content-Security-Policy (CSP)?",
+      "answer": "Ein Header, der dem Browser vorgibt, woher Skripte, Styles und andere Inhalte geladen werden dürfen. So lässt sich eingeschleuster Code blockieren.",
+      "explanation": "Beispiel: Content-Security-Policy: script-src 'self' erlaubt Skripte der eigenen Domain. Eine CSP ist ein zweites Netz hinter dem Escaping, sie ersetzt es nicht. Einzelne Inline-Skripte lassen sich mit einem Nonce erlauben (mehr in Level 3). Django hat seit Version 6.0 eine eingebaute CSP mit ContentSecurityPolicyMiddleware und der Einstellung SECURE_CSP.",
+      "choices": [
+        "Ein Header, der dem Browser vorgibt, welche fremden Herkünfte die Antwort der API lesen dürfen. So lassen sich fremde Seiten blockieren.",
+        "Ein Header, der dem Browser vorgibt, ob Cookies an Anfragen angehängt werden. So lassen sich Cookies schützen.",
+        "Ein Header, der dem Browser vorgibt, wie lange Dateien zwischengespeichert werden. So lässt sich die Ladezeit verkürzen."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-sec-csp"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "sec-030",
+      "question": "Wie geht Angular mit Eingaben in Templates um, und wann wird es gefährlich?",
+      "answer": "Angular escapet Werte in Bindings automatisch und bereinigt HTML bei innerHTML. Gefährlich wird es bei bypassSecurityTrust, weil es den Schutz abschaltet.",
+      "explanation": "Mit der Interpolation {{ wert }} ist Text sicher. Bei [innerHTML] entfernt Angular gefährliche Teile. Wer DomSanitizer.bypassSecurityTrustHtml nutzt, sagt Angular, dass es vertrauen soll, das gehört auf eigene, geprüfte Inhalte begrenzt.",
+      "choices": [
+        "Angular escapet Werte nicht, deshalb muss man jede Eingabe selbst bereinigen. Gefährlich wird es bei Templates mit Bindings.",
+        "Angular escapet Werte bei Formularen, deshalb muss man Texte in Templates selbst bereinigen. Gefährlich wird es bei Routen.",
+        "Angular verschlüsselt Werte im Template, deshalb kann der Browser sie nicht ausführen. Gefährlich wird es bei Services."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-sec-xss",
+        "term-sec-escaping"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "sec-031",
+      "question": "Wie schützen Django-Templates vor XSS, und was macht der Filter safe?",
+      "answer": "Templates escapen Variablen automatisch. Der Filter safe oder mark_safe schaltet das für einen Wert ab und ist deshalb riskant.",
+      "explanation": "Aus einem script-Tag wird sichtbarer Text, der Browser führt ihn nicht aus. Nutzt man safe bei Nutzereingaben, entsteht XSS. Bei DRF liefert die API JSON, das Frontend rendert.",
+      "choices": [
+        "Templates escapen Variablen nicht automatisch, deshalb nutzt man safe, um sie vor der Ausgabe zu bereinigen.",
+        "Templates escapen Variablen automatisch. Der Filter safe verschlüsselt den Wert zusätzlich und macht ihn dadurch sicherer.",
+        "Templates escapen Variablen im Debug-Modus. Der Filter safe schaltet dieses Verhalten in der Produktion ein."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-sec-escaping",
+        "term-sec-xss"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "sec-032",
+      "question": "Was ist IDOR (Broken Access Control), und wie verhindert man es in DRF?",
+      "answer": "Man erreicht fremde Objekte, indem man die ID in der URL ändert. In DRF prüft man die Berechtigung pro Objekt und filtert das QuerySet auf die eigenen Daten.",
+      "explanation": "Beispiel: /boards/42/ zeigt das Board einer anderen Person, weil nur geprüft wird, ob man angemeldet ist. Abhilfe: get_queryset auf den Besitzer einschränken oder has_object_permission nutzen. Broken Access Control steht in der OWASP-Ausgabe 2025 auf Platz 1.",
+      "choices": [
+        "Man erreicht fremde Objekte, indem man das Passwort rät. In DRF begrenzt man deshalb die Fehlversuche am Login.",
+        "Man erreicht fremde Objekte, indem man JSON manipuliert. In DRF validiert man deshalb jedes Feld im Serializer.",
+        "Man erreicht fremde Objekte, indem man Cookies stiehlt. In DRF setzt man deshalb HttpOnly und Secure."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-sec-idor",
+        "term-sec-authz",
+        "term-sec-owasp"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "sec-033",
+      "question": "Welche Aussage zu CORS und Serverschutz stimmt?",
+      "answer": "CORS ist eine Browserregel und schützt Nutzer, aber nicht den Server, denn Programme außerhalb des Browsers wie curl oder Server-Skripte ignorieren sie.",
+      "explanation": "CORS entscheidet, ob ein Browser einer Seite die Antwort einer fremden Herkunft lesen lässt. Einfache Anfragen erreichen den Server trotzdem, nur die Antwort wird dem Skript vorenthalten. Den Server schützen Authentifizierung und Permissions. Riskant ist es, beliebige Origins zu spiegeln und dabei Credentials zu erlauben.",
+      "choices": [
+        "CORS blockiert jede Anfrage einer fremden Herkunft schon am Server, bevor Django sie verarbeitet.",
+        "CORS verschlüsselt die Daten zwischen Browser und Server und schützt sie dadurch vor Dritten.",
+        "CORS prüft die Anmeldung der Person und lässt berechtigte Anfragen an die Views durch."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-sec-cors"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "sec-034",
+      "question": "Woraus besteht ein JWT, und ist der Inhalt geheim?",
+      "answer": "Aus Header, Payload und Signatur, getrennt durch Punkte. Der Inhalt eines normalen JWT ist nur Base64URL-codiert, also lesbar, die Signatur schützt vor Veränderung.",
+      "explanation": "Deshalb gehören keine Geheimnisse in die Payload. Der Server prüft die Signatur mit seinem Schlüssel, ändert jemand die Payload, passt sie nicht mehr. Ein JWT lässt sich vor Ablauf schwer widerrufen, deshalb sind kurze Laufzeiten üblich. Verschlüsselte JWTs (JWE) gibt es, sie sind aber selten.",
+      "choices": [
+        "Aus Header, Payload und Passwort, getrennt durch Punkte. Der Inhalt ist verschlüsselt, also nicht lesbar, das Passwort schützt ihn.",
+        "Aus Header, Payload und Signatur, getrennt durch Punkte. Der Inhalt ist gehasht, also nicht lesbar, die Signatur ist ein zweiter Hash.",
+        "Aus Benutzername, Passwort und Zeitstempel, getrennt durch Doppelpunkte. Der Inhalt ist gehasht, also nicht lesbar, der Zeitstempel schützt ihn."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-sec-jwt"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "sec-035",
+      "question": "Was bewirken SameSite=Strict und SameSite=Lax bei Cookies?",
+      "answer": "Strict sendet das Cookie bei Anfragen von fremden Seiten nie, Lax erlaubt es bei einem Seitenwechsel per Link oder Formular mit GET.",
+      "explanation": "Chrome und Edge behandeln Cookies ohne Angabe als Lax, Django setzt Session- und CSRF-Cookie standardmäßig auf Lax. Lax erschwert viele CSRF-Angriffe, schützt aber nicht bei GET-Anfragen mit Seiteneffekten. Strict ist sicherer, kann aber stören, wenn man von einer fremden Seite zur Anwendung klickt und dort abgemeldet erscheint.",
+      "choices": [
+        "Strict sendet das Cookie über HTTPS, Lax über HTTP, beide gelten für Anfragen von allen Seiten.",
+        "Strict sendet das Cookie bei POST-Anfragen, Lax bei GET-Anfragen, beide gelten unabhängig davon, von welcher Seite die Anfrage kommt.",
+        "Strict gilt für Cookies mit HttpOnly, Lax gilt für Cookies mit Secure, beide verhindern den Zugriff durch JavaScript."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-sec-samesite"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "sec-036",
+      "question": "Wo speichert man ein Token im Frontend, und welche Risiken gibt es?",
+      "answer": "Im localStorage kann ein XSS-Angriff es lesen, ein HttpOnly-Cookie kann er nicht stehlen, es braucht aber CSRF-Schutz. Eine perfekte Lösung gibt es nicht.",
+      "explanation": "Ein Angreifer mit Skriptzugriff liest das Token aus dem localStorage. Ein HttpOnly-Cookie kann er nicht stehlen, aber mitbenutzen, denn sein Skript sendet Anfragen im Namen der Person. Das Token nur im Arbeitsspeicher der App zu halten, schränkt das Risiko ein, geht aber beim Neuladen verloren. Viele Projekte nutzen SameSite-Cookies und kurze Laufzeiten.",
+      "choices": [
+        "Im localStorage ist es vor XSS geschützt, ein Cookie kann ein XSS-Angriff lesen, dafür braucht man dort keinen weiteren Schutz.",
+        "Im sessionStorage ist es für XSS unsichtbar und für andere Tabs lesbar, dafür geht es beim Schließen des Tabs verloren.",
+        "In der URL als Parameter ist es für XSS unsichtbar, dafür sieht man es im Browserverlauf und in Logs."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-sec-samesite"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "sec-037",
+      "question": "Was ist Clickjacking, und wie schützt man sich?",
+      "answer": "Eine fremde Seite blendet die eigene Seite unsichtbar in einem iframe ein und verleitet Nutzer zu Klicks. Schutz bieten frame-ancestors in der CSP oder X-Frame-Options.",
+      "explanation": "Django setzt über die XFrameOptionsMiddleware standardmäßig X-Frame-Options: DENY, sodass sich die Seite nicht in fremde Frames laden lässt. Zusätzlich gibt es frame-ancestors in der CSP, das ist die modernere Variante.",
+      "choices": [
+        "Eine fremde Seite liest die Cookies der eigenen Seite über ein Skript aus. Schutz bieten HttpOnly und Secure.",
+        "Eine fremde Seite schickt Formulare im Namen der Person an die eigene Seite. Schutz bieten CSRF-Token und SameSite.",
+        "Eine fremde Seite leitet Nutzer auf eine Fälschung der eigenen Seite um. Schutz bieten HSTS und ein Zertifikat."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-sec-clickjacking"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "sec-038",
+      "question": "Wie gestaltet man einen Passwort-Reset sicher?",
+      "answer": "Mit einem zufälligen, einmal nutzbaren Token, das kurz gültig ist, und mit einer gleichen Antwort, egal ob die E-Mail-Adresse existiert.",
+      "explanation": "Der Link geht nur per E-Mail raus und wird nach der Nutzung ungültig. Das Token behandelt man wie ein Passwort, es gehört nicht in Logs. Django bringt einen sicheren Ablauf mit, den man nicht neu bauen sollte.",
+      "choices": [
+        "Mit dem alten Passwort im Klartext per E-Mail, das der Nutzer beim nächsten Login ändert und das nach einem Tag abläuft.",
+        "Mit einem Link, der die Benutzer-ID enthält und gültig bleibt, sodass der Nutzer ihn mehrfach verwenden kann.",
+        "Mit einer Sicherheitsfrage, die der Server stellt und die jeder beantworten kann, der den Benutzernamen kennt."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-sec-user-enumeration"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "sec-039",
+      "question": "Was ist Mass Assignment, und wie verhindert man es in DRF?",
+      "answer": "Ein Client setzt Felder, die er nicht ändern dürfte, zum Beispiel is_staff. Man listet im Serializer die Felder ausdrücklich auf und markiert Sensibles als read_only.",
+      "explanation": "Mit fields = \"__all__\" wären auch Felder wie is_staff oder owner schreibbar. Eine ausdrückliche Liste legt fest, was die API annimmt. Ein Feld wie owner setzt die View mit perform_create selbst.",
+      "choices": [
+        "Ein Client schickt zu viele Anfragen auf einmal und überlastet den Server. Man begrenzt die Anfragen mit Throttling.",
+        "Ein Client schickt Daten in einem falschen Format und löst Fehler aus. Man prüft das Format mit einer Middleware.",
+        "Ein Client speichert Daten in mehreren Tabellen gleichzeitig. Man umschließt die Änderungen mit transaction.atomic."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-sec-mass-assignment"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "sec-040",
+      "question": "Wofür sind die Header X-Content-Type-Options und Referrer-Policy da?",
+      "answer": "X-Content-Type-Options verhindert, dass der Browser Inhaltstypen errät, und Referrer-Policy begrenzt, wie viel der vorherigen Adresse der Browser im Referer-Header weitergibt.",
+      "explanation": "Dazu kommen Strict-Transport-Security für HTTPS und die CSP für Quellen von Skripten. Django bringt die SecurityMiddleware mit, die HSTS, X-Content-Type-Options und Referrer-Policy per Einstellung setzt. In den Entwicklertools oder mit einem Online-Prüfer sieht man, was beim Browser ankommt.",
+      "choices": [
+        "X-Content-Type-Options verhindert Cookies von fremden Seiten, und Referrer-Policy begrenzt, wie lange der Browser eine Seite zwischenspeichert.",
+        "X-Content-Type-Options verschlüsselt Inhalte beim Senden, und Referrer-Policy verhindert, dass der Browser Seiten in Frames lädt.",
+        "X-Content-Type-Options begrenzt die Dateigröße von Uploads, und Referrer-Policy begrenzt die Zahl der Weiterleitungen."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-sec-security-headers"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "sec-041",
+      "question": "Welche Risiken haben Datei-Uploads, und wie begegnet man ihnen?",
+      "answer": "Angreifer laden Schadcode oder riesige Dateien hoch. Man prüft Typ und Größe auf dem Server, speichert getrennt vom Code und liefert Uploads nicht als ausführbaren Code aus.",
+      "explanation": "Dateiname und Content-Type vom Client sind nicht verlässlich. Man vergibt eigene Dateinamen, begrenzt die Größe und prüft den Inhalt. In Django liegen Uploads in MEDIA_ROOT, getrennt vom Code der Anwendung.",
+      "choices": [
+        "Angreifer laden Dateien hoch, die das Passwort der Datenbank enthalten. Man verschlüsselt den Dateinamen vor dem Speichern.",
+        "Angreifer laden Dateien hoch, die der Browser sofort ausführt. Man blockiert dafür alle Dateien über einem Megabyte.",
+        "Angreifer überschreiben die Datenbank beim Upload. Man legt Uploads in dieselbe Tabelle wie die Nutzerdaten."
+      ],
+      "typedAnswers": [],
+      "terms": [],
+      "section": "level2"
+    },
+    {
+      "id": "sec-042",
+      "question": "Was gehört nicht in Logfiles?",
+      "answer": "Passwörter, Tokens, Session-IDs und vollständige personenbezogene Daten, weil Logs oft breit lesbar sind und lange aufbewahrt werden.",
+      "explanation": "Logs dienen der Fehlersuche und Angriffserkennung. Man protokolliert Ereignisse wie fehlgeschlagene Logins oder verweigerte Zugriffe mit Zeit und Kennung, aber keine geheimen Werte. Stacktraces gehören ins Log, aber nicht in die Antwort an Nutzer.",
+      "choices": [
+        "Zeitstempel, Statuscodes und Anfragepfade, weil sie bei der Fehlersuche kaum helfen und Speicherplatz verbrauchen.",
+        "Ereignisse wie fehlgeschlagene Logins, weil Angreifer sie sonst aus den Logs ablesen und gezielt ausnutzen können.",
+        "Namen der Endpoints und Methoden, weil Angreifer sie sonst aus den Logs ablesen und gezielt aufrufen können."
+      ],
+      "typedAnswers": [],
+      "terms": [],
+      "section": "level2"
+    },
+    {
+      "id": "sec-043",
+      "question": "Wo kann trotz ORM eine SQL-Injection entstehen?",
+      "answer": "Bei raw(), extra() oder cursor.execute mit selbst zusammengesetzten Zeichenketten, weil die Eingabe dann Teil des SQL-Textes wird.",
+      "explanation": "Sicher ist Model.objects.raw mit einem Platzhalter und einer Parameterliste, falsch ein f-String mit der Eingabe. Auch Sortierfelder und Tabellennamen aus Eingaben prüft man gegen eine Liste erlaubter Werte. Schlüssel aus Eingaben übergibt man nicht per **kwargs an filter().",
+      "choices": [
+        "Bei filter(), get() oder exclude() mit Werten aus Formularen, weil der ORM diese Werte direkt in den SQL-Text einsetzt.",
+        "Bei makemigrations und migrate mit eigenen Migrationen, weil Django diese beim Start ohne Prüfung ausführt.",
+        "Bei Serializern mit validate-Methoden, weil Django die Werte dort vor der Prüfung in SQL umwandelt."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-sec-sql-injection"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "sec-044",
+      "question": "Was muss man beim Einsatz der DRF-TokenAuthentication beachten?",
+      "answer": "Das Token läuft nicht ab, deshalb sendet man es nur über HTTPS, speichert es im Frontend möglichst gegen XSS geschützt und löscht es beim Abmelden oder bei Verdacht.",
+      "explanation": "Pro Person gibt es genau ein Token in der Datenbank, ohne Ablaufdatum und ohne Refresh, der Schlüssel liegt dort im Klartext. Einen Logout-Endpoint muss man selbst bauen, das Löschen des Eintrags widerruft das Token sofort. Wer mehr Kontrolle will, nutzt Zusatzpakete wie django-rest-knox oder SimpleJWT.",
+      "choices": [
+        "Das Token läuft nach 24 Stunden ab, deshalb holt das Frontend täglich ein neues und löscht das alte nicht.",
+        "Das Token ist signiert, deshalb prüft der Server es ohne Datenbank und kann es vor Ablauf nicht widerrufen.",
+        "Das Token gilt pro Gerät, deshalb entsteht bei jedem Login ein neues und das alte läuft nach einer Stunde ab."
+      ],
+      "typedAnswers": [],
+      "terms": [],
+      "section": "level2"
+    },
+    {
+      "id": "sec-045",
+      "question": "Welche Django-Einstellungen gehören zu HTTPS und Cookies?",
+      "answer": "SECURE_SSL_REDIRECT, SESSION_COOKIE_SECURE, CSRF_COOKIE_SECURE und SECURE_HSTS_SECONDS.",
+      "explanation": "Sie leiten auf HTTPS um, setzen das Secure-Flag der Cookies und aktivieren HSTS. Hinter einem Reverse Proxy braucht Django zusätzlich SECURE_PROXY_SSL_HEADER. Der Befehl check --deploy meldet fehlende Einstellungen.",
+      "choices": [
+        "ALLOWED_HOSTS, DEBUG, SECRET_KEY und STATIC_URL.",
+        "SSL_REDIRECT, SESSION_SECURE, CSRF_SECURE und HSTS_SECONDS.",
+        "MIDDLEWARE, TEMPLATES, DATABASES und INSTALLED_APPS."
+      ],
+      "typedAnswers": [],
+      "terms": [],
+      "section": "level2"
+    },
+    {
+      "id": "sec-046",
+      "question": "Wie erzwingt Django Regeln für Passwörter?",
+      "answer": "Mit AUTH_PASSWORD_VALIDATORS in der settings.py, zum Beispiel für Mindestlänge, häufige Passwörter und Ähnlichkeit zu Benutzerdaten.",
+      "explanation": "Die Prüfung greift bei createsuperuser, im Admin und in den Passwort-Formularen von Django, nicht aber bei create_user und set_password. In DRF muss man sie im Serializer selbst aufrufen, zum Beispiel mit validate_password.",
+      "choices": [
+        "Mit PASSWORD_RULES in der urls.py, zum Beispiel für Mindestlänge, Sonderzeichen und Ablaufdatum der Passwörter.",
+        "Mit CsrfViewMiddleware in der MIDDLEWARE, zum Beispiel für Mindestlänge, häufige Passwörter und Ähnlichkeit zu Benutzerdaten.",
+        "Mit SECURE_PASSWORD_POLICY in der .env, zum Beispiel für Mindestlänge, Sonderzeichen und Wiederholung von Zeichen."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-sec-hash"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "sec-047",
+      "question": "Wie verhindert man, dass eine API zu viele Felder ausgibt, zum Beispiel den Passwort-Hash?",
+      "answer": "Man listet im Serializer die Felder ausdrücklich auf und markiert Eingabefelder wie das Passwort als write_only.",
+      "explanation": "Mit fields = \"__all__\" würde das Passwort-Feld des Users in der Antwort erscheinen. Je nach Rolle kann man verschiedene Serializer nutzen. Das Gegenstück beim Schreiben ist Mass Assignment.",
+      "choices": [
+        "Man filtert die Felder im Frontend und blendet sie dort aus, weil der Browser die Antwort anzeigt.",
+        "Man verschlüsselt das Passwort-Feld im Model, weil es dann in der Antwort nicht mehr lesbar ist.",
+        "Man markiert das Passwort-Feld im Serializer als read_only, damit die API es nicht mehr verändert und nicht mehr ausgibt."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-sec-mass-assignment"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "sec-048",
+      "question": "Warum betrifft CSRF Cookie-Authentifizierung, aber nicht ein Token im Authorization-Header?",
+      "answer": "Der Browser sendet Cookies automatisch mit, den Authorization-Header setzt das eigene Frontend mit einem Token, das eine fremde Seite nicht kennt.",
+      "explanation": "Eine fremde Seite kann den Browser dazu bringen, eine Anfrage an die API zu schicken, und der Browser hängt das Cookie an. Das Token im Header muss das Frontend selbst setzen, und eine fremde Seite kennt es nicht. Gegen XSS schützt das nicht, denn ein eingeschleustes Skript kann das Token lesen. Deshalb braucht SessionAuthentication in DRF CSRF-Schutz, TokenAuthentication nicht.",
+      "choices": [
+        "Der Browser sendet den Authorization-Header automatisch mit, Cookies setzt das eigene Frontend mit einem Token, das eine fremde Seite nicht kennt.",
+        "Cookies sind unverschlüsselt und lesbar, ein Header ist verschlüsselt, deshalb gilt der Schutz für Header.",
+        "Cookies gelten für eine einzige Domain, ein Header gilt für alle Domains, deshalb gilt der Schutz für Cookies."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-sec-csrf",
+        "term-sec-session"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "sec-049",
+      "question": "Mit welchem Befehl prüft Django ein Projekt vor dem Deployment auf Sicherheitsprobleme?",
+      "answer": "python manage.py check --deploy",
+      "explanation": "Der Befehl meldet fehlende Sicherheitseinstellungen, zum Beispiel DEBUG=True, fehlendes HSTS oder unsichere Cookies. Er ersetzt keine Prüfung des eigenen Codes.",
+      "choices": [
+        "python manage.py audit",
+        "python manage.py secure",
+        "python manage.py check --security"
+      ],
+      "typedAnswers": [
+        "python manage.py check --deploy",
+        "python3 manage.py check --deploy",
+        "py manage.py check --deploy",
+        "manage.py check --deploy",
+        "./manage.py check --deploy",
+        "django-admin check --deploy",
+        "check --deploy"
+      ],
+      "terms": [
+        "term-sec-security-headers"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "sec-050",
+      "question": "Welchen Wert hat X-Frame-Options in Django standardmäßig?",
+      "answer": "DENY",
+      "explanation": "Die XFrameOptionsMiddleware setzt den Header bei jeder Antwort, sodass sich die Seite nicht in fremde Frames laden lässt. SAMEORIGIN erlaubt Frames der eigenen Domain.",
+      "choices": [
+        "SAMEORIGIN",
+        "ALLOW-FROM",
+        "NONE"
+      ],
+      "typedAnswers": [
+        "DENY",
+        "X-Frame-Options: DENY"
+      ],
+      "terms": [
+        "term-sec-clickjacking"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "sec-051",
+      "question": "Warum sind bcrypt und Argon2 besser für Passwörter geeignet als SHA-256?",
+      "answer": "Sie sind absichtlich langsam und einstellbar (Work Factor), sodass Angreifer pro Versuch viel Rechenzeit brauchen.",
+      "explanation": "SHA-256 ist schnell, Grafikkarten probieren Milliarden Werte pro Sekunde. Argon2 braucht zusätzlich viel Speicher, was Spezialhardware erschwert. Den Aufwand erhöht man mit den Jahren.",
+      "choices": [
+        "Sie sind schneller als SHA-256 und lassen sich auf jeder Hardware berechnen, ohne dass ein Salt nötig wäre.",
+        "Sie sind umkehrbar, sodass der Server vergessene Passwörter im Notfall wiederherstellen und mailen kann.",
+        "Sie sind kürzer als SHA-256 und sparen deshalb Speicher in der Datenbank mit den Nutzerkonten."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-sec-work-factor",
+        "term-sec-hash",
+        "term-sec-salt"
+      ],
+      "section": "level3"
+    },
+    {
+      "id": "sec-052",
+      "question": "Was ist ein Timing-Angriff, und wie begegnet man ihm beim Vergleich von Tokens?",
+      "answer": "Angreifer messen kleine Zeitunterschiede der Antwort und erraten so einen Wert Stück für Stück. Man vergleicht in konstanter Zeit, zum Beispiel mit hmac.compare_digest.",
+      "explanation": "Ein normaler Vergleich bricht beim ersten falschen Zeichen ab, das ist messbar. Django nutzt für eigene Vergleiche constant_time_compare aus django.utils.crypto. Über das Netz ist der Angriff schwierig, aber nicht ausgeschlossen.",
+      "choices": [
+        "Angreifer lösen bei einer Anfrage sehr viele Prüfungen aus und überlasten den Server. Man begrenzt Anfragen pro Minute.",
+        "Angreifer ändern die Systemzeit des Servers und lassen Tokens früher ablaufen. Man synchronisiert die Uhr mit NTP.",
+        "Angreifer nutzen abgelaufene Tokens, die noch gespeichert sind. Man löscht Tokens nach einer festen Zeit."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-sec-timing-attack"
+      ],
+      "section": "level3"
+    },
+    {
+      "id": "sec-053",
+      "question": "Was ist OAuth 2.0, und wie unterscheidet es sich von OpenID Connect?",
+      "answer": "OAuth 2.0 regelt die Autorisierung: Eine App bekommt begrenzten Zugriff auf Daten, ohne das Passwort zu kennen. OpenID Connect ergänzt die Authentifizierung.",
+      "explanation": "Beispiel: Bei „Anmelden mit Google“ bekommt die App ein Token mit begrenzten Rechten. OpenID Connect liefert zusätzlich ein ID-Token, das sagt, wer die Person ist. Man nutzt dafür ein erprobtes Paket und baut es nicht selbst.",
+      "choices": [
+        "OAuth 2.0 regelt die Authentifizierung: Eine App prüft das Passwort der Person selbst. OpenID Connect ergänzt die Autorisierung.",
+        "OAuth 2.0 verschlüsselt die Verbindung zwischen App und Server. OpenID Connect ergänzt die Prüfung der Zertifikate.",
+        "OAuth 2.0 speichert Passwörter sicher in der Datenbank. OpenID Connect ergänzt die Erneuerung der Sitzung."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-sec-oauth",
+        "term-sec-authn",
+        "term-sec-authz"
+      ],
+      "section": "level3"
+    },
+    {
+      "id": "sec-054",
+      "question": "Warum nutzt man kurzlebige Access Tokens zusammen mit Refresh Tokens?",
+      "answer": "Ein gestohlenes Access Token ist nur kurz brauchbar, und das Refresh Token liefert bei Bedarf ein neues, lässt sich aber widerrufen.",
+      "explanation": "Das Refresh Token liegt sicherer, zum Beispiel in einem HttpOnly-Cookie, und wird seltener gesendet. Bei Rotation gilt jedes Refresh Token einmal, so fällt eine Wiederverwendung auf.",
+      "choices": [
+        "Das Access Token enthält das Passwort und läuft ab, und das Refresh Token liefert beim Login ein neues Passwort.",
+        "Das Access Token gilt für das Frontend und das Refresh Token für das Backend, beide laufen nach einem Monat ab.",
+        "Das Access Token wird verschlüsselt gesendet und das Refresh Token im Klartext, beide ersetzen die Session."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-sec-refresh-token",
+        "term-sec-jwt"
+      ],
+      "section": "level3"
+    },
+    {
+      "id": "sec-055",
+      "question": "Was ist ein Nonce in der CSP?",
+      "answer": "Ein zufälliger Wert pro Antwort, den erlaubte Inline-Skripte als Attribut tragen und den die CSP freigibt.",
+      "explanation": "So erlaubt man einzelne Inline-Skripte, ohne unsafe-inline zu aktivieren, das den Schutz stark schwächen würde. Der Wert muss bei jeder Antwort neu und unvorhersehbar sein. In Angular setzt man ihn mit ngCspNonce.",
+      "choices": [
+        "Ein fester Wert in der settings.py, den jedes Skript als Attribut tragen muss und den der Browser beim Start prüft.",
+        "Ein Schlüssel, mit dem der Browser die Seite entschlüsselt und bei einem Fehler die Anzeige verweigert.",
+        "Ein Zeitstempel im Header, der festlegt, wie lange die CSP gültig ist und wann sie neu geladen wird."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-sec-nonce",
+        "term-sec-csp"
+      ],
+      "section": "level3"
+    },
+    {
+      "id": "sec-056",
+      "question": "Was ist ein Supply-Chain-Angriff bei Paketen?",
+      "answer": "Angreifer schleusen Schadcode über Abhängigkeiten ein, zum Beispiel mit einem ähnlich benannten Paket (Typosquatting) oder einem übernommenen Paket.",
+      "explanation": "Man schützt sich mit festgelegten Versionen, Lockfiles, Prüfung neuer Abhängigkeiten und Audit-Werkzeugen. Wer pip install requets statt requests tippt, holt sich im schlimmsten Fall Schadcode. Software Supply Chain Failures ist in der OWASP-Ausgabe 2025 eine eigene Kategorie.",
+      "choices": [
+        "Angreifer überlasten den Server eines Paketanbieters, sodass Pakete für alle nicht mehr ladbar sind und Projekte nicht gebaut werden.",
+        "Angreifer lesen die requirements.txt eines Projekts und spielen damit gezielt Fehler in die eigene Anwendung ein.",
+        "Angreifer löschen alte Versionen eines Pakets, sodass der Paketmanager eine neuere Version ohne Prüfung installiert."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-sec-supply-chain"
+      ],
+      "section": "level3"
+    },
+    {
+      "id": "sec-057",
+      "question": "Was ist ein Open Redirect, und warum ist er gefährlich?",
+      "answer": "Die Anwendung leitet auf eine Adresse aus einem Parameter weiter, ohne sie zu prüfen. Angreifer nutzen das für Phishing mit einer vertrauten Domain.",
+      "explanation": "Beispiel: /login?next=https://boese.example. Nach dem Login landet man auf einer Fälschung. Abhilfe: relative Pfade oder eine Liste erlaubter Ziele akzeptieren. Django bietet dafür url_has_allowed_host_and_scheme.",
+      "choices": [
+        "Die Anwendung gibt Weiterleitungen ohne Statuscode zurück. Browser zeigen dann die Fehlerseite statt der Zielseite an.",
+        "Die Anwendung leitet alle Anfragen auf HTTPS um, ohne HSTS zu setzen. Angreifer fangen die erste Anfrage ab.",
+        "Die Anwendung speichert die Ziel-URL im Cookie ohne Secure-Flag. Angreifer lesen sie bei einer Verbindung über HTTP."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-sec-open-redirect",
+        "term-sec-phishing"
+      ],
+      "section": "level3"
+    },
+    {
+      "id": "sec-058",
+      "question": "Warum darf man pickle.loads nicht auf Daten von außen anwenden?",
+      "answer": "Pickle kann beim Laden beliebigen Code ausführen. Fremde Daten liest man deshalb mit einem Format wie JSON.",
+      "explanation": "Das ist ein Fall von unsicherer Deserialisierung. JSON enthält nur Daten, Pickle kann Objekte samt Code rekonstruieren. Bei YAML nutzt man safe_load statt load. Django hat den PickleSerializer für Sessions in Version 5.0 entfernt.",
+      "choices": [
+        "Pickle ist veraltet und wird von Python nicht mehr ausgeliefert. Fremde Daten liest man deshalb mit JSON.",
+        "Pickle gibt beim Laden Fehler aus, wenn die Datei verändert wurde. Fremde Daten liest man deshalb mit JSON.",
+        "Pickle liest Daten in anderer Reihenfolge ein, deshalb ist es ungeeignet. Fremde Daten liest man mit XML."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-sec-deserialization"
+      ],
+      "section": "level3"
+    },
+    {
+      "id": "sec-059",
+      "question": "Wie würdest du eine Angular-und-Django-App absichern?",
+      "answer": "Mit HTTPS und HSTS, Serverprüfung aller Eingaben, Permissions pro Objekt, Secrets in der .env, aktuellen Abhängigkeiten, Security-Headern und Rate Limiting.",
+      "explanation": "Dazu gehören starkes Passwort-Hashing, DEBUG=False, Logging ohne Geheimnisse und kurzlebige Tokens. Bei TokenAuthentication ohne Ablauf löscht man das Token beim Logout oder nutzt ein Paket mit Ablauf. Als Interview-Antwort nennt man die Schichten (Defense in Depth) und begründet jede mit einem Angriff, den sie abwehrt.",
+      "choices": [
+        "Mit Prüfung der Eingaben im Angular-Frontend, SECRET_KEY im Repository, CORS für alle Origins und DEBUG=True zur Fehlersuche.",
+        "Mit HTTP statt HTTPS im internen Netz, einem Admin-Konto für alle Dienste, Passwörtern im Klartext in der Datenbank und Logs mit allen Anfragedaten.",
+        "Mit Rechten für alle angemeldeten Nutzer, Tokens ohne Abmeldung, dem Filter safe für alle Ausgaben und Updates erst nach einem Angriff."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-sec-defense-depth"
+      ],
+      "section": "level3"
+    },
+    {
+      "id": "sec-060",
+      "question": "Welche Funktion der Python-Standardbibliothek vergleicht Werte in konstanter Zeit?",
+      "answer": "hmac.compare_digest",
+      "explanation": "Der Vergleich braucht unabhängig vom Ergebnis gleich lang und verrät so nichts über die Position des ersten Fehlers. Django bietet dafür constant_time_compare.",
+      "choices": [
+        "hmac.compare",
+        "hmac.equal_digest",
+        "hashlib.compare_digest"
+      ],
+      "typedAnswers": [
+        "hmac.compare_digest",
+        "compare_digest",
+        "secrets.compare_digest",
+        "hmac compare_digest"
+      ],
+      "terms": [
+        "term-sec-timing-attack"
+      ],
+      "section": "level3"
+    },
+    {
+      "id": "sec-061",
+      "question": "Wie heißt der Angriff, bei dem auf Tippfehler im Paketnamen gesetzt wird?",
+      "answer": "Typosquatting",
+      "explanation": "Der Angreifer registriert einen Namen wie djangorestframwork und hofft auf Tippfehler. Dagegen helfen geprüfte Abhängigkeiten und Lockfiles.",
+      "choices": [
+        "Typejacking",
+        "Namespoofing",
+        "Pakethijacking"
+      ],
+      "typedAnswers": [
+        "Typosquatting",
+        "typo squatting",
+        "typo-squatting"
+      ],
+      "terms": [
+        "term-sec-supply-chain"
+      ],
+      "section": "level3"
+    }
+  ],
+  "terms": [
+    {
+      "id": "term-sec-security-goals",
+      "term": "Schutzziele (CIA)",
+      "definition": "Vertraulichkeit (nur Berechtigte sehen Daten), Integrität (Daten bleiben unverändert) und Verfügbarkeit (das System ist erreichbar).",
+      "section": "basics"
+    },
+    {
+      "id": "term-sec-owasp",
+      "term": "OWASP Top 10",
+      "definition": "Regelmäßig aktualisierte Liste der kritischsten Sicherheitsrisiken in Webanwendungen, herausgegeben von der Organisation OWASP (Stand 2026: Ausgabe 2025).",
+      "section": "basics"
+    },
+    {
+      "id": "term-sec-authn",
+      "term": "Authentifizierung",
+      "definition": "Klärt, wer jemand ist, zum Beispiel durch Passwort oder Token.",
+      "section": "basics"
+    },
+    {
+      "id": "term-sec-authz",
+      "term": "Autorisierung",
+      "definition": "Klärt, was eine angemeldete Person tun darf, zum Beispiel ein Objekt ändern oder löschen.",
+      "section": "basics"
+    },
+    {
+      "id": "term-sec-hash",
+      "term": "Hash",
+      "definition": "Ergebnis einer Einwegfunktion: Aus einem Wert wird eine feste Zeichenfolge, aus der sich der Ausgangswert nicht zurückrechnen lässt. Passwörter speichert man als Hash.",
+      "section": "basics"
+    },
+    {
+      "id": "term-sec-encryption",
+      "term": "Verschlüsselung",
+      "definition": "Umkehrbare Umwandlung von Daten mit einem Schlüssel. Wer den Schlüssel hat, kann die Daten wieder lesen.",
+      "section": "basics"
+    },
+    {
+      "id": "term-sec-defense-depth",
+      "term": "Defense in Depth",
+      "definition": "Mehrere Schutzschichten, sodass ein einzelner Fehler nicht gleich zum Erfolg eines Angriffs führt.",
+      "section": "basics"
+    },
+    {
+      "id": "term-sec-phishing",
+      "term": "Phishing",
+      "definition": "Betrugsversuch mit gefälschten Nachrichten oder Seiten, mit dem Angreifer Zugangsdaten oder andere Daten abgreifen.",
+      "section": "basics"
+    },
+    {
+      "id": "term-sec-validation",
+      "term": "Eingabevalidierung",
+      "definition": "Prüfung von Eingaben auf Typ, Format und Wertebereich. Sie muss auf dem Server stattfinden, die Prüfung im Browser dient nur der Bedienung.",
+      "section": "basics"
+    },
+    {
+      "id": "term-sec-xss",
+      "term": "XSS",
+      "definition": "Cross-Site Scripting: Angreifer schleusen eigenen Skriptcode in eine Seite ein, der dann im Browser anderer Nutzer läuft.",
+      "section": "level1"
+    },
+    {
+      "id": "term-sec-escaping",
+      "term": "Escaping",
+      "definition": "Sonderzeichen wie < und > werden bei der Ausgabe in harmlose Zeichenfolgen umgewandelt, sodass der Browser sie als Text anzeigt und nicht als Code ausführt.",
+      "section": "level1"
+    },
+    {
+      "id": "term-sec-sql-injection",
+      "term": "SQL-Injection",
+      "definition": "Angreifer schleusen SQL-Befehle über Eingaben in eine Datenbankabfrage ein. Schutz bieten parametrisierte Abfragen und der ORM.",
+      "section": "level1"
+    },
+    {
+      "id": "term-sec-salt",
+      "term": "Salt",
+      "definition": "Zufälliger Zusatz pro Passwort vor dem Hashen. Gleiche Passwörter ergeben dadurch verschiedene Hashes, vorab berechnete Tabellen helfen Angreifern nicht.",
+      "section": "level1"
+    },
+    {
+      "id": "term-sec-brute-force",
+      "term": "Brute Force",
+      "definition": "Systematisches Ausprobieren von Passwörtern oder Schlüsseln, bis eines passt.",
+      "section": "level1"
+    },
+    {
+      "id": "term-sec-rate-limiting",
+      "term": "Rate Limiting",
+      "definition": "Begrenzung der Anfragen pro Zeit und Client, zum Beispiel am Login. In DRF heißt das Throttling.",
+      "section": "level1"
+    },
+    {
+      "id": "term-sec-secret",
+      "term": "Secret",
+      "definition": "Geheimer Wert wie SECRET_KEY, API-Schlüssel oder Datenbankpasswort. Er gehört in die Umgebung oder eine .env, nicht ins Repository.",
+      "section": "basics"
+    },
+    {
+      "id": "term-sec-debug",
+      "term": "DEBUG",
+      "definition": "Django-Einstellung, die bei Fehlern ausführliche Seiten mit Code und Einstellungen zeigt. In der Produktion muss sie auf False stehen.",
+      "section": "level1"
+    },
+    {
+      "id": "term-sec-csrf",
+      "term": "CSRF",
+      "definition": "Cross-Site Request Forgery: Eine fremde Seite löst mit den Cookies einer angemeldeten Person eine ungewollte Anfrage aus. Django schützt mit einem CSRF-Token.",
+      "section": "level1"
+    },
+    {
+      "id": "term-sec-session",
+      "term": "Session",
+      "definition": "Der Server merkt sich den Zustand einer Anmeldung und gibt dem Browser eine Session-ID, die als Cookie bei jeder Anfrage mitkommt.",
+      "section": "level1"
+    },
+    {
+      "id": "term-sec-mfa",
+      "term": "Zwei-Faktor-Authentifizierung",
+      "definition": "Neben dem Passwort braucht man einen zweiten Nachweis, zum Beispiel einen Code aus einer App oder einen Hardware-Schlüssel.",
+      "section": "level1"
+    },
+    {
+      "id": "term-sec-least-privilege",
+      "term": "Prinzip der geringsten Rechte",
+      "definition": "Jeder Nutzer, Dienst und jedes Programm bekommt nur die Rechte, die für die Aufgabe nötig sind.",
+      "section": "level1"
+    },
+    {
+      "id": "term-sec-user-enumeration",
+      "term": "User Enumeration",
+      "definition": "Angreifer finden über unterschiedliche Fehlermeldungen oder Antwortzeiten heraus, welche Benutzernamen oder E-Mail-Adressen existieren.",
+      "section": "level1"
+    },
+    {
+      "id": "term-sec-stored-xss",
+      "term": "Stored, Reflected und DOM-based XSS",
+      "definition": "Stored-XSS liegt gespeichert auf dem Server, Reflected-XSS steckt in einer Anfrage und kommt in der Antwort zurück, DOM-based-XSS entsteht erst im Browser durch JavaScript.",
+      "section": "level2"
+    },
+    {
+      "id": "term-sec-csp",
+      "term": "Content-Security-Policy (CSP)",
+      "definition": "Header, der dem Browser vorgibt, woher Skripte, Styles und andere Inhalte geladen werden dürfen. Er begrenzt den Schaden durch eingeschleusten Code.",
+      "section": "level2"
+    },
+    {
+      "id": "term-sec-idor",
+      "term": "IDOR",
+      "definition": "Insecure Direct Object Reference: Man erreicht fremde Objekte, indem man eine ID in der URL ändert, weil nur die Anmeldung und nicht der Besitz geprüft wird. Teil von Broken Access Control.",
+      "section": "level2"
+    },
+    {
+      "id": "term-sec-jwt",
+      "term": "JWT",
+      "definition": "Das JSON Web Token (JWT) besteht aus Header, Payload und Signatur. Die Payload eines normalen JWT ist nur Base64URL-codiert und damit lesbar, die Signatur schützt vor Veränderung.",
+      "section": "level2"
+    },
+    {
+      "id": "term-sec-clickjacking",
+      "term": "Clickjacking",
+      "definition": "Eine fremde Seite blendet die eigene Seite unsichtbar in einem iframe ein und verleitet Nutzer zu Klicks. Schutz bieten frame-ancestors und X-Frame-Options.",
+      "section": "level2"
+    },
+    {
+      "id": "term-sec-mass-assignment",
+      "term": "Mass Assignment",
+      "definition": "Ein Client setzt Felder, die er nicht ändern dürfte, weil die API alle mitgeschickten Felder übernimmt, zum Beispiel is_staff.",
+      "section": "level2"
+    },
+    {
+      "id": "term-sec-security-headers",
+      "term": "Security-Header",
+      "definition": "HTTP-Header, die Browser zu mehr Schutz anweisen, zum Beispiel Strict-Transport-Security, X-Content-Type-Options, Referrer-Policy und die CSP.",
+      "section": "level2"
+    },
+    {
+      "id": "term-sec-work-factor",
+      "term": "Work Factor",
+      "definition": "Einstellbarer Rechenaufwand eines Passwort-Hashverfahrens. Je höher, desto länger braucht jeder Rateversuch eines Angreifers.",
+      "section": "level3"
+    },
+    {
+      "id": "term-sec-timing-attack",
+      "term": "Timing-Angriff",
+      "definition": "Angreifer messen kleine Unterschiede der Antwortzeit und schließen daraus auf geheime Werte. Gegenmittel sind Vergleiche in konstanter Zeit.",
+      "section": "level3"
+    },
+    {
+      "id": "term-sec-oauth",
+      "term": "OAuth 2.0 und OpenID Connect",
+      "definition": "OAuth 2.0 regelt die Autorisierung: Eine App bekommt begrenzten Zugriff, ohne das Passwort zu kennen. OpenID Connect ergänzt die Authentifizierung mit einem ID-Token.",
+      "section": "level3"
+    },
+    {
+      "id": "term-sec-refresh-token",
+      "term": "Access Token und Refresh Token",
+      "definition": "Das Access Token ist kurzlebig und autorisiert Anfragen. Das Refresh Token ist langlebiger, holt ein neues Access Token und lässt sich widerrufen.",
+      "section": "level3"
+    },
+    {
+      "id": "term-sec-nonce",
+      "term": "Nonce",
+      "definition": "Zufälliger Wert, der nur einmal gilt. In der CSP erlaubt ein Nonce einzelne Inline-Skripte, ohne unsafe-inline zu aktivieren.",
+      "section": "level3"
+    },
+    {
+      "id": "term-sec-supply-chain",
+      "term": "Supply-Chain-Angriff",
+      "definition": "Angreifer schleusen Schadcode über Abhängigkeiten ein, zum Beispiel über ein ähnlich benanntes Paket (Typosquatting) oder ein übernommenes Paket.",
+      "section": "level3"
+    },
+    {
+      "id": "term-sec-open-redirect",
+      "term": "Open Redirect",
+      "definition": "Die Anwendung leitet auf eine Adresse aus einem Parameter weiter, ohne sie zu prüfen. Angreifer nutzen das für Phishing mit einer vertrauten Domain.",
+      "section": "level3"
+    },
+    {
+      "id": "term-sec-deserialization",
+      "term": "Unsichere Deserialisierung",
+      "definition": "Beim Laden von Daten wird Code ausgeführt, zum Beispiel mit pickle.loads auf Fremddaten. Formate wie JSON enthalten nur Daten.",
+      "section": "level3"
+    },
+    {
+      "id": "term-sec-samesite",
+      "term": "SameSite",
+      "definition": "Cookie-Attribut, das festlegt, ob der Browser das Cookie bei Anfragen von fremden Seiten mitschickt. Strict sendet es dann nicht, Lax bei Seitenwechseln (Top-Level-Navigation) mit GET, None bei allen Anfragen und verlangt das Attribut Secure.",
+      "section": "level2"
+    },
+    {
+      "id": "term-sec-cors",
+      "term": "CORS",
+      "definition": "Browserregel, die entscheidet, ob eine Seite die Antwort einer fremden Herkunft lesen darf. Der Server stimmt über Header zu. Mehr dazu im Deck APIs & HTTP.",
+      "section": "level2"
+    }
+  ]
+}
