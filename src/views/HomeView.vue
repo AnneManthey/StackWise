@@ -7,11 +7,14 @@ import { loadDeck, loadDeckIndex } from '@/services/deckService'
 import { overviewOfDecks, type DeckOverview } from '@/services/overview'
 import { useSessionStore } from '@/stores/session'
 import { SECTIONS, type Section } from '@/types/deck'
-import { LEARN_MODES, type LearnMode } from '@/types/progress'
+import { type LearnMode } from '@/types/progress'
 import { groupDecks, type DeckGroup } from '@/utils/groupDecks'
 import { buildLearnQuery } from '@/utils/learnQuery'
 import { loadOpenGroups, saveOpenGroups } from '@/utils/openGroups'
 import { MODE_HELP, MODE_LABELS, SECTION_LABELS } from '@/utils/labels'
+
+// Multiple choice comes first on the page; the shared LEARN_MODES order stays untouched.
+const MODE_ORDER: LearnMode[] = ['multipleChoice', 'flashcard', 'typed']
 
 const router = useRouter()
 const store = useSessionStore()
@@ -70,13 +73,6 @@ function onToggle(id: string, event: Event): void {
 /** Learning needs at least one deck and one section. */
 const canStart = computed(() => selected.value.length > 0 && sections.value.length > 0)
 
-/** Button text with the number of chosen decks, so the choice is visible at the top. */
-const startLabel = computed(() => {
-  const count = selected.value.length
-  if (count === 0) return 'Lernen starten'
-  return `Lernen starten (${count} ${count === 1 ? 'Deck' : 'Decks'})`
-})
-
 /** Opens the learn page with the chosen decks and mode. */
 function start(): void {
   router.push({ name: 'learn', query: buildLearnQuery(selected.value, mode.value, sections.value) })
@@ -93,7 +89,7 @@ onMounted(loadDecks)
           <h1>Was möchtest du lernen?</h1>
           <div class="start">
             <button type="submit" class="btn-primary" :disabled="!canStart">
-              {{ startLabel }}
+              Start
             </button>
             <p v-if="selected.length === 0" class="hint">Wähle mindestens ein Deck.</p>
             <p v-else-if="sections.length === 0" class="hint">
@@ -107,7 +103,7 @@ onMounted(loadDecks)
           <fieldset class="option">
             <legend>Lernform</legend>
             <div class="segments">
-              <label v-for="option in LEARN_MODES" :key="option" class="segment">
+              <label v-for="option in MODE_ORDER" :key="option" class="segment">
                 <input
                   v-model="mode"
                   type="radio"
@@ -493,6 +489,10 @@ small {
 
 .start button {
   min-width: 12rem;
+  min-height: 3.5rem;
+  padding: 0 var(--space-2xl);
+  font-size: var(--text-lg);
+  font-weight: 700;
 }
 
 .hint {
