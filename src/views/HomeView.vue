@@ -70,6 +70,13 @@ function onToggle(id: string, event: Event): void {
 /** Learning needs at least one deck and one section. */
 const canStart = computed(() => selected.value.length > 0 && sections.value.length > 0)
 
+/** Button text with the number of chosen decks, so the choice is visible at the top. */
+const startLabel = computed(() => {
+  const count = selected.value.length
+  if (count === 0) return 'Lernen starten'
+  return `Lernen starten (${count} ${count === 1 ? 'Deck' : 'Decks'})`
+})
+
 /** Opens the learn page with the chosen decks and mode. */
 function start(): void {
   router.push({ name: 'learn', query: buildLearnQuery(selected.value, mode.value, sections.value) })
@@ -81,10 +88,49 @@ onMounted(loadDecks)
 <template>
   <div class="home">
     <section class="choose">
-      <h1>Was möchtest du lernen?</h1>
-      <p v-if="loading" role="status">Decks werden geladen …</p>
-      <p v-if="error" role="alert" class="notice">{{ error }}</p>
       <form @submit.prevent="start">
+        <div class="choose-head">
+          <h1>Was möchtest du lernen?</h1>
+          <div class="start">
+            <button type="submit" class="btn-primary" :disabled="!canStart">
+              {{ startLabel }}
+            </button>
+            <p v-if="selected.length === 0" class="hint">Wähle mindestens ein Deck.</p>
+            <p v-else-if="sections.length === 0" class="hint">
+              Wähle mindestens eine Schwierigkeit.
+            </p>
+          </div>
+        </div>
+        <p v-if="loading" role="status">Decks werden geladen …</p>
+        <p v-if="error" role="alert" class="notice">{{ error }}</p>
+        <div class="options">
+          <fieldset class="option">
+            <legend>Lernform</legend>
+            <div class="segments">
+              <label v-for="option in LEARN_MODES" :key="option" class="segment">
+                <input
+                  v-model="mode"
+                  type="radio"
+                  name="mode"
+                  :value="option"
+                  class="visually-hidden"
+                />
+                <span>{{ MODE_LABELS[option] }}</span>
+              </label>
+            </div>
+            <p class="mode-help">{{ MODE_HELP[mode] }}</p>
+          </fieldset>
+          <fieldset class="option">
+            <legend>Schwierigkeit</legend>
+            <div class="sections">
+              <label v-for="section in SECTIONS" :key="section" class="chip">
+                <input v-model="sections" type="checkbox" :value="section" class="visually-hidden" />
+                <span>{{ SECTION_LABELS[section] }}</span>
+              </label>
+            </div>
+            <p class="mode-help">Gilt für alle Decks, fehlende Stufen werden übersprungen.</p>
+          </fieldset>
+        </div>
         <fieldset>
           <legend>Decks</legend>
           <details
@@ -117,39 +163,6 @@ onMounted(loadDecks)
             </div>
           </details>
         </fieldset>
-        <fieldset>
-          <legend>Schwierigkeit</legend>
-          <div class="sections">
-            <label v-for="section in SECTIONS" :key="section" class="chip">
-              <input v-model="sections" type="checkbox" :value="section" class="visually-hidden" />
-              <span>{{ SECTION_LABELS[section] }}</span>
-            </label>
-          </div>
-          <p class="mode-help">
-            Gilt für alle gewählten Decks. Fehlt eine Stufe in einem Deck, wird sie übersprungen.
-          </p>
-        </fieldset>
-        <fieldset>
-          <legend>Lernform</legend>
-          <div class="segments">
-            <label v-for="option in LEARN_MODES" :key="option" class="segment">
-              <input
-                v-model="mode"
-                type="radio"
-                name="mode"
-                :value="option"
-                class="visually-hidden"
-              />
-              <span>{{ MODE_LABELS[option] }}</span>
-            </label>
-          </div>
-          <p class="mode-help">{{ MODE_HELP[mode] }}</p>
-        </fieldset>
-        <div class="start">
-          <button type="submit" class="btn-primary" :disabled="!canStart">Lernen starten</button>
-          <p v-if="selected.length === 0" class="hint">Wähle mindestens ein Deck.</p>
-          <p v-else-if="sections.length === 0" class="hint">Wähle mindestens eine Schwierigkeit.</p>
-        </div>
       </form>
     </section>
     <ProgressOverview v-if="overview.length" :decks="overview" />
@@ -182,6 +195,58 @@ legend {
   padding: 0;
   font-size: var(--text-lg);
   font-weight: 600;
+}
+
+.choose-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+.choose-head h1 {
+  margin: 0;
+}
+
+/* One panel for both settings, so they read as one compact block above the decks. */
+.options {
+  display: grid;
+  gap: var(--space-md);
+  margin-bottom: var(--space-xl);
+  padding: var(--space-md);
+  border: 1px solid var(--color-edge);
+  border-radius: var(--radius-tile);
+  background: var(--color-surface);
+}
+
+.options .option {
+  margin: 0;
+}
+
+.option legend {
+  margin: 0 0 var(--space-xs);
+  font-size: var(--text-base);
+}
+
+@media (min-width: 40rem) {
+  .option {
+    display: grid;
+    grid-template-columns: 8rem minmax(0, 1fr);
+    align-items: center;
+    column-gap: var(--space-md);
+  }
+
+  /* A floated legend becomes a normal grid item, so label and controls can share a row. */
+  .option legend {
+    float: left;
+    margin: 0;
+  }
+
+  .option .mode-help {
+    grid-column: 2;
+  }
 }
 
 .group {
@@ -321,8 +386,20 @@ small {
   background: var(--color-muted);
 }
 
+/* Flex instead of equal columns: "Multiple Choice" gets the room it needs on one line. */
+.option .segments {
+  display: flex;
+  flex-wrap: wrap;
+}
+
 .segment {
+  flex: 1 1 auto;
   cursor: pointer;
+}
+
+.option .segment span {
+  padding: 0 var(--space-sm);
+  white-space: nowrap;
 }
 
 .mode-help {
