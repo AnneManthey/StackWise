@@ -25,7 +25,7 @@ const selected = ref<string[]>([])
 const openGroups = ref<string[]>(loadOpenGroups(['stack']))
 // Basics first: the usual start is the overview, harder levels are added on purpose.
 const sections = ref<Section[]>(['basics'])
-const mode = ref<LearnMode>('flashcard')
+const mode = ref<LearnMode>('multipleChoice')
 const error = ref('')
 const loading = ref(true)
 

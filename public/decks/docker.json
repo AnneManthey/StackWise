@@ -1,0 +1,1369 @@
+{
+  "version": 2,
+  "id": "docker",
+  "title": "Docker",
+  "description": "Images und Container, Dockerfile, Volumes, Netzwerke und Docker Compose: die Grundlagen, wie sie auf einem VPS gebraucht werden.",
+  "language": "de",
+  "reviewedAt": "2026-12-04",
+  "cards": [
+    {
+      "id": "dk-001",
+      "question": "Wofür wird Docker verwendet?",
+      "answer": "Um eine Anwendung samt allen Abhängigkeiten in einen isolierten Container zu packen, der überall gleich läuft.",
+      "explanation": "Statt Python, Datenbank und Bibliotheken auf jedem Rechner einzeln einzurichten, beschreibt man die Umgebung einmal und startet sie mit einem Befehl. Das gilt für den Entwicklungsrechner genauso wie für den Server.",
+      "choices": [
+        "Um den Quellcode einer Anwendung zu versionieren, damit mehrere Personen gleichzeitig daran arbeiten können.",
+        "Um Webseiten im Browser zu testen, indem verschiedene Bildschirmgrößen und Geräte nachgebildet werden.",
+        "Um Programme in eine andere Sprache zu übersetzen, damit sie auf jedem Betriebssystem ausführbar sind."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dk-container",
+        "term-dk-image"
+      ],
+      "section": "basics"
+    },
+    {
+      "id": "dk-002",
+      "question": "Welche Vorteile hat Docker?",
+      "answer": "Die Umgebung ist überall gleich, Dienste starten schnell und lassen sich sauber wieder entfernen.",
+      "explanation": "Weil alles im Image steckt, entfällt das „bei mir läuft es“-Problem. Ein Dienst wie PostgreSQL oder n8n lässt sich ausprobieren und wieder löschen, ohne das System zu verändern. Images und Volumes bleiben liegen, bis man sie selbst löscht.",
+      "choices": [
+        "Anwendungen laufen deutlich schneller als direkt auf dem System, weil Docker den Code für die Hardware optimiert.",
+        "Fehler im Code werden beim Bauen eines Images erkannt, bevor die Anwendung zum ersten Mal gestartet wird.",
+        "Der Speicherplatz auf dem Server wird nicht mehr belastet, weil Container alle Daten in der Cloud ablegen."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dk-image"
+      ],
+      "section": "basics"
+    },
+    {
+      "id": "dk-003",
+      "question": "Welche Nachteile und Grenzen hat Docker?",
+      "answer": "Es bringt zusätzliche Komplexität und Lernaufwand mit, Daten im Container gehen ohne Volumes verloren, und die Trennung ist schwächer als bei einer VM.",
+      "explanation": "Container teilen sich den Kernel des Hosts. Für eine kleine Seite auf einem Webhosting ist Docker oft zu viel, für mehrere Dienste auf einem VPS lohnt es sich.",
+      "choices": [
+        "Es lässt sich mit mehreren Containern pro Rechner nicht sinnvoll nutzen, weil diese sich gegenseitig die Ports blockieren.",
+        "Container brauchen je ein eigenes Betriebssystem, deshalb ist der Speicherbedarf höher als bei einer VM.",
+        "Anwendungen müssen für Docker in einer eigenen Sprache neu geschrieben werden, da der Code sonst nicht läuft."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dk-volume",
+        "term-dk-kernel"
+      ],
+      "section": "basics"
+    },
+    {
+      "id": "dk-004",
+      "question": "Was ist der Unterschied zwischen einem Image und einem Container?",
+      "answer": "Ein Image ist die unveränderliche Vorlage, ein Container ist eine laufende Instanz davon.",
+      "explanation": "Ein Vergleich: Das Image ist das Rezept samt Zutaten, der Container das Gericht. Aus einem Image lassen sich beliebig viele Container starten, die voneinander isoliert sind.",
+      "choices": [
+        "Ein Image ist ein laufender Prozess, ein Container ist die Datei, aus der man ihn später neu erzeugt.",
+        "Ein Image enthält die Daten der Anwendung, ein Container enthält meist nur ihre Konfigurationsdateien.",
+        "Ein Image läuft auf dem Server, ein Container ist die Kopie, die man auf dem eigenen Rechner nutzt."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dk-image",
+        "term-dk-container"
+      ],
+      "section": "basics"
+    },
+    {
+      "id": "dk-005",
+      "question": "Was ist der Unterschied zwischen einem Container und einer virtuellen Maschine?",
+      "answer": "Container teilen sich den Kernel des Hosts, eine VM bringt ein komplettes eigenes Betriebssystem mit.",
+      "explanation": "Deshalb starten Container in Sekunden und brauchen wenig Speicher. Eine VM ist stärker isoliert, aber schwerer. Auf Windows läuft Docker Desktop selbst in einer kleinen Linux-VM (WSL 2), die Container darin teilen sich deren Kernel.",
+      "choices": [
+        "Container laufen auf der Hardware, VMs laufen im Browser, deshalb sind VMs für Server nicht geeignet.",
+        "Container bringen jeweils einen eigenen Kernel mit, VMs nutzen den Kernel des Hosts gemeinsam mit anderen.",
+        "Container sind virtuelle Rechner mit eigener Hardware, VMs sind nur Ordner mit einer Anwendung darin."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dk-kernel",
+        "term-dk-container"
+      ],
+      "section": "basics"
+    },
+    {
+      "id": "dk-006",
+      "question": "Was ist ein Dockerfile?",
+      "answer": "Eine Textdatei mit Anweisungen, aus der Docker ein Image baut.",
+      "explanation": "Sie beschreibt Schritt für Schritt: welches Basis-Image, welche Dateien hinein, welche Befehle beim Bauen laufen und was beim Start passiert. Gebaut wird sie mit docker build.",
+      "choices": [
+        "Eine Konfigurationsdatei, die beschreibt, wie mehrere Container zusammen gestartet werden.",
+        "Eine Protokolldatei, in der Docker alle Befehle und Fehler eines Containers mitschreibt.",
+        "Eine Übersicht aller Images, die auf dem Rechner liegen, mit Größe und Alter."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dk-dockerfile",
+        "term-dk-image"
+      ],
+      "section": "basics"
+    },
+    {
+      "id": "dk-007",
+      "question": "Was ist Docker Hub?",
+      "answer": "Eine Registry im Internet, aus der man fertige Images lädt und in die man eigene hochladen kann.",
+      "explanation": "Dort liegen offizielle Images wie nginx, postgres oder python. Mit docker pull oder beim ersten docker run holt Docker sie automatisch. Neben Docker Hub gibt es weitere Registries, zum Beispiel die GitHub Container Registry.",
+      "choices": [
+        "Ein Marktplatz, auf dem man fertig laufende Container mieten kann, ohne einen eigenen Server zu betreiben.",
+        "Ein Forum, in dem Entwicklerinnen Fragen zu Docker stellen und Beispiele für Dockerfiles austauschen.",
+        "Ein Werkzeug auf dem eigenen Rechner, das alle laufenden Container überwacht und neu startet."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dk-registry",
+        "term-dk-image"
+      ],
+      "section": "basics"
+    },
+    {
+      "id": "dk-008",
+      "question": "Was ist Docker Compose?",
+      "answer": "Ein Werkzeug, das mehrere Container einer Anwendung in einer YAML-Datei beschreibt und gemeinsam startet.",
+      "explanation": "Eine typische Anwendung besteht aus mehreren Teilen, etwa Backend, Datenbank und Proxy. In der Datei compose.yaml stehen Images, Ports, Volumes und Netzwerke. Mit einem Befehl startet oder stoppt man alles zusammen.",
+      "choices": [
+        "Ein Werkzeug, das ein einzelnes Image verkleinert, indem es nicht benötigte Dateien automatisch entfernt.",
+        "Ein Dienst, der Container über mehrere Server verteilt und bei Ausfällen automatisch ersetzt.",
+        "Ein Editor, in dem man Dockerfiles schreibt und die Syntax vor dem Bauen prüfen lässt."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dk-compose",
+        "term-dk-service"
+      ],
+      "section": "basics"
+    },
+    {
+      "id": "dk-009",
+      "question": "Welcher Befehl zeigt die laufenden Container an?",
+      "answer": "docker ps",
+      "explanation": "ps steht für process status. Mit docker ps -a erscheinen auch gestoppte Container.",
+      "choices": [
+        "docker list",
+        "docker show",
+        "docker status"
+      ],
+      "typedAnswers": [
+        "docker ps",
+        "docker container ps",
+        "docker container ls",
+        "docker container list"
+      ],
+      "terms": [
+        "term-dk-container"
+      ],
+      "section": "basics"
+    },
+    {
+      "id": "dk-010",
+      "question": "Welcher Befehl zeigt laufende und gestoppte Container an?",
+      "answer": "docker ps -a",
+      "explanation": "Der Schalter -a steht für all. Gestoppte Container belegen weiter Speicher und lassen sich mit docker rm löschen.",
+      "choices": [
+        "docker ps -all",
+        "docker ps --stopped",
+        "docker list -a"
+      ],
+      "typedAnswers": [
+        "docker ps -a",
+        "docker ps --all",
+        "docker container ps -a",
+        "docker container ps --all",
+        "docker container ls -a",
+        "docker container ls --all",
+        "docker container list -a",
+        "docker container list --all"
+      ],
+      "terms": [
+        "term-dk-container"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "dk-011",
+      "question": "Welcher Befehl listet die lokal vorhandenen Images auf?",
+      "answer": "docker images",
+      "explanation": "Die Ausgabe zeigt Name, Tag, ID, Alter und Größe. Gleichwertig ist docker image ls.",
+      "choices": [
+        "docker image show",
+        "docker ps images",
+        "docker list images"
+      ],
+      "typedAnswers": [
+        "docker images",
+        "docker image ls",
+        "docker image list"
+      ],
+      "terms": [
+        "term-dk-image",
+        "term-dk-tag"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "dk-012",
+      "question": "Wie baut man aus dem Dockerfile im aktuellen Ordner ein Image mit dem Namen myapp?",
+      "answer": "docker build -t myapp .",
+      "explanation": "-t vergibt den Namen (und optional einen Tag, etwa myapp:1.0). Der Punkt am Ende ist der Build-Kontext: der Ordner, aus dem Docker Dateien für COPY liest.",
+      "choices": [
+        "docker create -n myapp .",
+        "docker make --name myapp",
+        "docker image new myapp ."
+      ],
+      "typedAnswers": [
+        "docker build -t myapp .",
+        "docker build --tag myapp .",
+        "docker build --tag=myapp .",
+        "docker build -t myapp:latest .",
+        "docker build -t myapp ./",
+        "docker build . -t myapp",
+        "docker buildx build -t myapp .",
+        "docker image build -t myapp .",
+        "docker image build --tag myapp .",
+        "docker image build . -t myapp"
+      ],
+      "terms": [
+        "term-dk-build-context",
+        "term-dk-tag"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "dk-013",
+      "question": "Wie startet man nginx im Hintergrund, sodass die Seite auf dem Host unter Port 8080 erreichbar ist?",
+      "answer": "docker run -d -p 8080:80 nginx",
+      "explanation": "-d startet den Container im Hintergrund, -p verbindet Host-Port 8080 mit Container-Port 80, auf dem nginx lauscht. Fehlt das Image lokal, lädt Docker es von Docker Hub.",
+      "choices": [
+        "docker start -d -p 80:8080 nginx",
+        "docker run --background --port 8080 nginx",
+        "docker up -p 8080 nginx"
+      ],
+      "typedAnswers": [
+        "docker run -d -p 8080:80 nginx",
+        "docker run -p 8080:80 -d nginx",
+        "docker run -dp 8080:80 nginx",
+        "docker run --detach --publish 8080:80 nginx",
+        "docker run -d --publish 8080:80 nginx",
+        "docker run --detach -p 8080:80 nginx",
+        "docker run -p 8080:80 --detach nginx",
+        "docker run -d --publish=8080:80 nginx",
+        "docker run -d -p 8080:80 nginx:latest",
+        "docker run -d -p 0.0.0.0:8080:80 nginx",
+        "docker run -d -p 8080:80 --rm nginx",
+        "docker container run -d -p 8080:80 nginx"
+      ],
+      "terms": [
+        "term-dk-port-mapping",
+        "term-dk-detached"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "dk-014",
+      "question": "Was bedeutet -p 8080:80 bei docker run?",
+      "answer": "Port 8080 des Hosts wird mit Port 80 im Container verbunden, die Reihenfolge ist Host:Container.",
+      "explanation": "Der Container lauscht intern auf 80, von außen erreicht man ihn über 8080. Man kann also mehrere Container mit demselben internen Port starten, solange die Host-Ports verschieden sind.",
+      "choices": [
+        "Port 8080 im Container wird mit Port 80 des Hosts verbunden, die Reihenfolge ist Container:Host.",
+        "Der Container darf Ports im Bereich von 80 bis 8080 auf dem Host nutzen, ohne dass Konflikte auftreten.",
+        "Der Container bekommt zwei Ports, 8080 für eingehende und 80 für ausgehende Verbindungen."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dk-port-mapping"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "dk-015",
+      "question": "Wie verfolgt man die Logs des Containers web live mit?",
+      "answer": "docker logs -f web",
+      "explanation": "-f steht für follow, wie bei tail -f. Mit --tail 100 zeigt man nur die letzten 100 Zeilen. Docker sammelt, was die Anwendung nach stdout und stderr schreibt.",
+      "choices": [
+        "docker log --live web",
+        "docker watch web",
+        "docker output -f web"
+      ],
+      "typedAnswers": [
+        "docker logs -f web",
+        "docker logs --follow web",
+        "docker logs web -f",
+        "docker logs web --follow",
+        "docker container logs -f web",
+        "docker container logs --follow web",
+        "docker logs -f --tail 100 web"
+      ],
+      "terms": [
+        "term-dk-container"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "dk-016",
+      "question": "Wie öffnet man eine Shell im laufenden Container web?",
+      "answer": "docker exec -it web sh",
+      "explanation": "exec führt einen Befehl in einem laufenden Container aus. -it verbindet die Eingabe mit dem Terminal (interaktiv). Ist bash installiert, geht auch docker exec -it web bash. Schlanke Images haben oft nur sh.",
+      "choices": [
+        "docker attach web --shell",
+        "docker connect -it web sh",
+        "docker ssh web"
+      ],
+      "typedAnswers": [
+        "docker exec -it web sh",
+        "docker exec -it web bash",
+        "docker exec -ti web sh",
+        "docker exec -ti web bash",
+        "docker exec -it web /bin/sh",
+        "docker exec -it web /bin/bash",
+        "docker exec -i -t web sh",
+        "docker exec -i -t web bash",
+        "docker exec --interactive --tty web sh",
+        "docker exec --interactive --tty web bash",
+        "docker container exec -it web sh",
+        "docker container exec -it web bash"
+      ],
+      "terms": [
+        "term-dk-container"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "dk-017",
+      "question": "Was ist der Unterschied zwischen docker stop und docker rm?",
+      "answer": "docker stop beendet einen laufenden Container, docker rm löscht einen gestoppten Container.",
+      "explanation": "Nach dem Stoppen ist der Container noch da und lässt sich mit docker start wieder starten. Erst docker rm entfernt ihn samt seinem beschreibbaren Dateisystem. Volumes bleiben dabei bestehen.",
+      "choices": [
+        "docker stop löscht den Container samt Daten, docker rm hält ihn an und lässt ihn später fortsetzen.",
+        "docker stop gilt für Images, docker rm gilt für Container, beide entfernen die Dateien vom Rechner.",
+        "docker stop beendet den zuletzt gestarteten Container, docker rm entfernt den ältesten Container des Rechners."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dk-container",
+        "term-dk-volume"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "dk-018",
+      "question": "Was passiert mit den Daten im Dateisystem eines Containers, wenn man ihn löscht?",
+      "answer": "Sie gehen verloren, außer sie liegen außerhalb des Containers, etwa in einem Volume.",
+      "explanation": "Das Dateisystem eines Containers ist flüchtig. Alles, was dauerhaft bleiben soll, etwa die Daten einer Datenbank, gehört deshalb in ein Volume.",
+      "choices": [
+        "Sie bleiben im Image erhalten und stehen beim nächsten Start des Containers wieder zur Verfügung.",
+        "Sie werden von Docker auf der Festplatte des Hosts gesichert und beim Neustart zurückgespielt.",
+        "Sie bleiben in der Registry liegen, bis man sie dort mit einem eigenen Befehl entfernt."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dk-volume",
+        "term-dk-container"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "dk-019",
+      "question": "Was ist ein Volume in Docker?",
+      "answer": "Ein von Docker verwalteter Speicherbereich außerhalb des Containers, der das Löschen des Containers überlebt.",
+      "explanation": "Man hängt ihn an einen Pfad im Container, zum Beispiel /home/node/.n8n bei n8n. Mehrere Container können dasselbe Volume nutzen. Anlegen kann man es mit docker volume create.",
+      "choices": [
+        "Ein Limit für Arbeitsspeicher und Prozessor, das einem Container beim Start zugewiesen wird.",
+        "Ein zusätzlicher Port, über den ein Container Daten an andere Container im Netzwerk weitergibt.",
+        "Ein verschlüsselter Bereich im Image, in dem Passwörter und Schlüssel gespeichert werden."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dk-volume"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "dk-020",
+      "question": "Wie startet man alle Dienste einer compose.yaml im Hintergrund?",
+      "answer": "docker compose up -d",
+      "explanation": "up erstellt und startet die Container, -d hält das Terminal frei. Fehlen die Images, lädt oder baut Compose sie. Ein erneutes up -d startet nur geänderte Dienste neu.",
+      "choices": [
+        "docker compose start -d",
+        "docker compose run --all",
+        "docker compose launch -d"
+      ],
+      "typedAnswers": [
+        "docker compose up -d",
+        "docker compose up --detach",
+        "docker compose up -d --build"
+      ],
+      "terms": [
+        "term-dk-compose"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "dk-021",
+      "question": "Wie stoppt man ein Compose-Projekt und entfernt dabei die Container?",
+      "answer": "docker compose down",
+      "explanation": "down stoppt die Container und löscht sie samt dem Projektnetzwerk. Die Volumes bleiben erhalten. Mit docker compose stop hält man die Container nur an.",
+      "choices": [
+        "docker compose end",
+        "docker compose remove",
+        "docker compose delete"
+      ],
+      "typedAnswers": [
+        "docker compose down",
+        "docker compose down --remove-orphans"
+      ],
+      "terms": [
+        "term-dk-compose",
+        "term-dk-volume"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "dk-022",
+      "question": "Was ist ein Tag bei einem Image?",
+      "answer": "Eine Bezeichnung für die Version eines Images, zum Beispiel postgres:16 oder python:3.13-slim.",
+      "explanation": "Ohne Tag nimmt Docker latest. Der Name hat die Form repository:tag. Derselbe Name kann mit verschiedenen Tags auf verschiedene Versionen zeigen.",
+      "choices": [
+        "Ein Passwort, mit dem man ein privates Image aus der Registry herunterladen darf.",
+        "Eine Zeitmarke, die Docker beim Bauen eines Images einträgt, um den Build zu sortieren.",
+        "Ein Schlüsselwort im Dockerfile, mit dem man Anweisungen einer Gruppe zuordnet."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dk-tag",
+        "term-dk-image"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "dk-023",
+      "question": "Wofür steht FROM im Dockerfile?",
+      "answer": "Es legt das Basis-Image fest, auf dem das neue Image aufbaut, zum Beispiel FROM python:3.13-slim.",
+      "explanation": "FROM steht am Anfang jeder Build-Stufe. Alles Weitere, etwa kopierte Dateien oder installierte Pakete, kommt als neue Schicht darüber.",
+      "choices": [
+        "Es legt den Ordner auf dem Host fest, aus dem Docker die Dateien für das Image einliest.",
+        "Es legt die Registry fest, in die das fertige Image nach dem Bauen hochgeladen wird.",
+        "Es legt den Befehl fest, der beim Start des Containers als Erstes ausgeführt wird."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dk-base-image",
+        "term-dk-dockerfile"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "dk-024",
+      "question": "Was ist der Unterschied zwischen RUN und CMD im Dockerfile?",
+      "answer": "RUN führt einen Befehl beim Bauen des Images aus, CMD legt den Befehl fest, der beim Start des Containers läuft.",
+      "explanation": "Mit RUN pip install -r requirements.txt installiert man Pakete ins Image. CMD [\"python\", \"app.py\"] startet später die Anwendung. Es gilt nur das letzte CMD.",
+      "choices": [
+        "RUN führt einen Befehl beim Start des Containers aus, CMD führt ihn beim Bauen des Images aus.",
+        "RUN gilt für Linux-Befehle im Dockerfile, CMD gilt für Befehle, die man auf dem Host eingibt.",
+        "RUN startet die Anwendung im Vordergrund, CMD startet sie im Hintergrund des Containers."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dk-dockerfile",
+        "term-dk-layer"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "dk-025",
+      "question": "Warum sollte man in Produktion nicht das Tag latest verwenden?",
+      "answer": "Es zeigt auf wechselnde Versionen, ein erneutes Laden kann unbemerkt auf eine neue Hauptversion springen.",
+      "explanation": "Mit einem festen Tag wie postgres:16 weiß man, was läuft, und kann Updates bewusst durchführen. latest ist nur ein Name wie jeder andere und bedeutet nicht „getestet“. Mit postgres:latest springt ein erneutes Laden auf eine neue Hauptversion, und das alte Daten-Volume passt dann nicht mehr dazu.",
+      "choices": [
+        "Es wird von Docker nicht mehr unterstützt, deshalb lässt sich ein solches Image nicht mehr starten.",
+        "Es enthält keine Sicherheitsupdates, weil neue Versionen meist unter festen Tags erscheinen.",
+        "Es ist deutlich größer als andere Tags, weil es alle früheren Versionen des Images mit enthält."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dk-tag"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "dk-026",
+      "question": "Was ist der Unterschied zwischen einem Volume und einem Bind Mount?",
+      "answer": "Ein Volume verwaltet Docker selbst, ein Bind Mount bindet einen bestimmten Ordner des Hosts in den Container ein.",
+      "explanation": "Volumes eignen sich für Daten wie eine Datenbank, weil Docker den Ort verwaltet. Bei Bind Mounts unter Linux gibt es oft Probleme mit Benutzern und Dateirechten. Bind Mounts nutzt man in der Entwicklung, etwa um den Quellcode live in den Container zu spiegeln.",
+      "choices": [
+        "Ein Volume liegt im Arbeitsspeicher und ist schneller, ein Bind Mount liegt auf der Festplatte des Hosts.",
+        "Ein Volume ist schreibgeschützt für den Container, ein Bind Mount darf vom Container verändert werden.",
+        "Ein Volume gehört zu genau einem Container, ein Bind Mount wird zwischen mehreren Hosts geteilt."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dk-volume",
+        "term-dk-bind-mount"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "dk-027",
+      "question": "Wie erreicht ein Container in einem Compose-Projekt einen anderen, zum Beispiel die Datenbank?",
+      "answer": "Über den Namen des Dienstes aus der compose.yaml, zum Beispiel db:5432.",
+      "explanation": "Compose legt ein gemeinsames Netzwerk an und trägt jeden Dienst mit seinem Namen im internen DNS ein. IP-Adressen muss man nicht kennen, sie ändern sich, sobald ein Container neu angelegt wird. Gemeint ist der interne Port (db:5432), nicht der nach außen veröffentlichte.",
+      "choices": [
+        "Über die IP-Adresse, die Docker dem Container beim ersten Start zuweist und die dauerhaft gleich bleibt.",
+        "Über den Namen des Images, aus dem der andere Container gestartet wurde, zum Beispiel postgres:5432.",
+        "Über den Pfad des Volumes, das beide Container teilen, weil Compose darüber die Verbindung aufbaut."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dk-network",
+        "term-dk-service"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "dk-028",
+      "question": "Was bedeutet localhost innerhalb eines Containers?",
+      "answer": "Der Container selbst, nicht der Host und nicht andere Container.",
+      "explanation": "Ein häufiger Fehler: Das Backend im Container verbindet sich mit localhost:5432 und findet die Datenbank nicht, weil diese in einem anderen Container läuft. Dort gehört der Dienstname hin, zum Beispiel db. Den Host erreicht man mit host.docker.internal (Docker Desktop) oder unter Linux mit extra_hosts und host-gateway.",
+      "choices": [
+        "Der Rechner, auf dem Docker läuft, deshalb erreicht man so alle Dienste des Hosts.",
+        "Das gemeinsame Netzwerk des Compose-Projekts, in dem die Container einander über ihre Namen finden.",
+        "Der erste Container, der im Projekt gestartet wurde, über den alle weiteren Verbindungen laufen."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dk-network",
+        "term-dk-container"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "dk-029",
+      "question": "Warum steht im Dockerfile oft erst die requirements.txt und danach der restliche Code?",
+      "answer": "Docker speichert jede Schicht im Cache. Ändert sich nur der Code, bleiben die Schichten mit den installierten Paketen unverändert.",
+      "explanation": "Reihenfolge: erst COPY requirements.txt und RUN pip install, danach COPY . . Das Installieren dauert lange und wiederholt sich nur, wenn sich die requirements.txt ändert. Seltene Änderungen gehören nach oben, häufige nach unten. Bei Angular gilt dasselbe: erst package.json kopieren, dann npm ci, dann COPY . .",
+      "choices": [
+        "Docker liest Dateien in alphabetischer Reihenfolge ein, deshalb muss die requirements.txt zuerst stehen.",
+        "Pakete lassen sich meist erst installieren, wenn die Datei vor dem Anwendungscode im Image liegt.",
+        "Dadurch wird das Image kleiner, weil der Anwendungscode erst beim Start des Containers geladen wird."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dk-layer",
+        "term-dk-build-cache"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "dk-030",
+      "question": "Wofür ist die Datei .dockerignore da?",
+      "answer": "Sie schließt Dateien und Ordner vom Build-Kontext aus, zum Beispiel .git, node_modules und .env.",
+      "explanation": "Dadurch wird der Build schneller und das Image kleiner. Außerdem landen keine Geheimnisse wie die .env-Datei im Image, wo sie jeder auslesen könnte, der das Image hat.",
+      "choices": [
+        "Sie legt fest, welche Container Docker beim Start des Rechners nicht automatisch starten soll.",
+        "Sie listet Images, die Docker beim Aufräumen mit docker system prune nicht löschen darf.",
+        "Sie verbietet bestimmten Nutzern den Zugriff auf das Image, wenn es in einer Registry liegt."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dk-dockerignore",
+        "term-dk-build-context"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "dk-031",
+      "question": "Wie übergibt man Zugangsdaten wie ein Datenbankpasswort an einen Container?",
+      "answer": "Zur Laufzeit über Umgebungsvariablen, zum Beispiel mit env_file in Compose, und nicht fest ins Image.",
+      "explanation": "Was im Image steht, steckt in jeder Kopie und in der Registry. Die .env-Datei gehört in die .gitignore und in die .dockerignore. So bleibt dasselbe Image für Entwicklung und Produktion nutzbar. Beachten: Umgebungsvariablen sind über docker inspect sichtbar. Die .env neben der Compose-Datei füllt Platzhalter in der Datei, env_file reicht Variablen an den Container weiter.",
+      "choices": [
+        "Direkt im Dockerfile mit der Anweisung ENV, weil das Image dann überall mit denselben Werten läuft.",
+        "In einer Datei im Image-Ordner, die beim Bauen mit COPY übernommen und im Repository abgelegt wird.",
+        "Im Namen des Images als Teil des Tags, weil Docker diesen beim Start automatisch auswertet."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dk-env-var",
+        "term-dk-image"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "dk-032",
+      "question": "Wie baut man die Images neu und startet das Compose-Projekt im Hintergrund?",
+      "answer": "docker compose up -d --build",
+      "explanation": "Ohne --build verwendet Compose ein vorhandenes Image weiter, auch wenn sich der Code geändert hat. Typisch für ein Deployment: erst git pull, dann dieser Befehl.",
+      "choices": [
+        "docker compose rebuild -d",
+        "docker compose up -d --new",
+        "docker compose build -d --up"
+      ],
+      "typedAnswers": [
+        "docker compose up -d --build",
+        "docker compose up --build -d",
+        "docker compose up --detach --build"
+      ],
+      "terms": [
+        "term-dk-compose",
+        "term-dk-image"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "dk-033",
+      "question": "Was ist der Unterschied zwischen ENTRYPOINT und CMD?",
+      "answer": "ENTRYPOINT legt das Programm des Containers fest, CMD liefert Standardargumente, die man beim Start leicht überschreiben kann.",
+      "explanation": "Mit ENTRYPOINT [\"python\"] und CMD [\"app.py\"] läuft python app.py. Ein docker run image test.py ersetzt nur das CMD. Ohne ENTRYPOINT ersetzt man mit den Argumenten das gesamte CMD. Das Zusammenspiel gilt in der Exec-Form (JSON-Array). ENTRYPOINT lässt sich mit --entrypoint ebenfalls überschreiben.",
+      "choices": [
+        "ENTRYPOINT läuft beim Bauen des Images, CMD läuft beim Start des Containers.",
+        "ENTRYPOINT gilt für Linux-Images, CMD gilt für Windows-Images, deshalb nutzt man je nach Basis eines davon.",
+        "ENTRYPOINT startet den Container im Hintergrund, CMD startet ihn im Vordergrund mit Terminal."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dk-entrypoint",
+        "term-dk-dockerfile"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "dk-034",
+      "question": "Was ist der Unterschied zwischen COPY und ADD im Dockerfile?",
+      "answer": "COPY kopiert Dateien in das Image, ADD kann zusätzlich URLs laden und Archive entpacken. Bevorzugt wird COPY.",
+      "explanation": "ADD tut mehr, als man auf den ersten Blick erwartet, etwa ein tar-Archiv automatisch entpacken. Das macht den Build schwerer durchschaubar. Deshalb nimmt man COPY, solange man die Zusatzfunktionen nicht braucht.",
+      "choices": [
+        "COPY kopiert Dateien in das Image, ADD kopiert Dateien aus dem Image zurück auf den Host.",
+        "COPY gilt für einzelne Dateien, ADD gilt für ganze Ordner, beide funktionieren sonst gleich.",
+        "COPY legt eine neue Schicht an, ADD verändert die vorhandene Schicht und spart dadurch Speicher."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dk-dockerfile",
+        "term-dk-layer"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "dk-035",
+      "question": "Was bewirkt EXPOSE 8000 im Dockerfile?",
+      "answer": "Es dokumentiert, dass die Anwendung auf Port 8000 lauscht, öffnet den Port aber nicht für den Host.",
+      "explanation": "Nach außen erreichbar wird der Port erst mit -p oder mit ports in der Compose-Datei. EXPOSE dient als Hinweis für Menschen und Werkzeuge. Nur docker run -P veröffentlicht alle EXPOSE-Ports auf zufälligen Host-Ports. Container im selben Netzwerk erreichen jeden lauschenden Port auch ohne EXPOSE.",
+      "choices": [
+        "Es öffnet Port 8000 auf dem Host, sodass der Container aus dem Internet erreichbar ist.",
+        "Es erlaubt dem Container, ausgehende Verbindungen über Port 8000 aufzubauen und zu nutzen.",
+        "Es reserviert Port 8000 auf dem Host, damit kein anderer Container ihn belegen kann."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dk-port-mapping",
+        "term-dk-dockerfile"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "dk-036",
+      "question": "Was bewirkt restart: unless-stopped in einer Compose-Datei?",
+      "answer": "Der Container startet nach einem Absturz oder einem Neustart des Hosts automatisch wieder, außer man hat ihn selbst gestoppt.",
+      "explanation": "Ohne Restart-Policy bleibt ein abgestürzter Container aus. Die Varianten sind no, on-failure (mit optionaler Höchstzahl an Versuchen), always und unless-stopped. Nach einem Neustart des Hosts klappt das nur, wenn der Docker-Dienst beim Boot startet. Bei always startet der Container nach einem Neustart des Docker-Dienstes auch dann, wenn man ihn vorher gestoppt hatte.",
+      "choices": [
+        "Der Container wird nach dem Start automatisch gestoppt und muss von Hand wieder gestartet werden.",
+        "Der Container startet bei einem Update des Images selbstständig neu, ein Absturz wird nicht beachtet.",
+        "Der Container läuft nach dem Stoppen so lange weiter, bis alle laufenden Anfragen abgeschlossen sind."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dk-restart-policy",
+        "term-dk-compose"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "dk-037",
+      "question": "Garantiert depends_on in Compose, dass die Datenbank bereit ist, bevor das Backend startet?",
+      "answer": "Nein, es legt die Startreihenfolge fest. Auf Bereitschaft wartet man mit einem Healthcheck und condition: service_healthy.",
+      "explanation": "Ein Container gilt als gestartet, sobald sein Prozess läuft, auch wenn PostgreSQL noch initialisiert. Mit healthcheck und service_healthy wartet Compose, bis der Check erfolgreich war. Gut ist, wenn die Anwendung Verbindungsversuche zusätzlich selbst wiederholt.",
+      "choices": [
+        "Ja, Compose wartet bei depends_on, bis der Dienst alle Verbindungen annimmt, und startet dann erst den nächsten.",
+        "Nur bei Datenbanken: Compose erkennt PostgreSQL und MySQL selbst und wartet, bis sie Verbindungen annehmen.",
+        "Nein, depends_on gilt für Volumes und legt fest, welcher Container zuerst Zugriff auf die Daten hat."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dk-healthcheck",
+        "term-dk-service"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "dk-038",
+      "question": "Worin unterscheiden sich docker compose und docker-compose?",
+      "answer": "docker compose ist das aktuelle Plugin der Docker-Befehlszeile, docker-compose ist die frühere eigenständige Version, die seit Mitte 2023 nicht mehr unterstützt wird.",
+      "explanation": "In neuen Anleitungen steht docker compose mit Leerzeichen. Das Feld version: am Anfang der Compose-Datei gilt als veraltet und kann weggelassen werden. Als Dateiname ist compose.yaml üblich, docker-compose.yml funktioniert weiter.",
+      "choices": [
+        "docker compose ist die Version für Windows, docker-compose ist die Version für Linux und macOS.",
+        "docker compose startet einen einzelnen Container, docker-compose startet mehrere Container zusammen.",
+        "docker compose gilt für die Entwicklung, docker-compose gilt für den Betrieb auf einem Server."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dk-compose"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "dk-039",
+      "question": "Was bewirkt docker compose down -v zusätzlich zu docker compose down?",
+      "answer": "Es löscht zusätzlich die Volumes des Projekts mit den darin gespeicherten Daten.",
+      "explanation": "Das Datenbank-Volume ist danach leer. Betroffen sind die in der Compose-Datei angelegten Volumes. Deshalb ist -v ein gefährlicher Schalter.",
+      "choices": [
+        "Es zeigt zusätzlich eine ausführliche Ausgabe mit allen Schritten beim Stoppen der Container an.",
+        "Es löscht zusätzlich die Images des Projekts, damit beim nächsten Start alles neu gebaut wird.",
+        "Es sichert zusätzlich die Volumes in ein Archiv, bevor die Container gestoppt und entfernt werden."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dk-volume",
+        "term-dk-compose"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "dk-040",
+      "question": "Mit welchem Befehl sieht man live, wie viel Prozessor und Arbeitsspeicher die Container verbrauchen?",
+      "answer": "docker stats",
+      "explanation": "Die Ausgabe aktualisiert sich laufend und zeigt CPU, Speicher, Netzwerk und Anzahl der Prozesse je Container. Mit Strg+C beendet man sie.",
+      "choices": [
+        "docker usage",
+        "docker top --live",
+        "docker monitor"
+      ],
+      "typedAnswers": [
+        "docker stats",
+        "docker container stats"
+      ],
+      "terms": [
+        "term-dk-container"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "dk-041",
+      "question": "Warum veröffentlicht man einen Port manchmal als 127.0.0.1:5678:5678 statt nur als 5678:5678?",
+      "answer": "Dann erreicht man den Port vom Server selbst, aber nicht von außen.",
+      "explanation": "Ohne die Adresse bindet Docker auf alle Netzwerkschnittstellen, und eine Oberfläche wie die von n8n wäre offen. Läuft der Proxy auf dem Host, erreicht er den Dienst über 127.0.0.1. Läuft er selbst als Container im gemeinsamen Netzwerk, braucht der Dienst gar kein ports.",
+      "choices": [
+        "Dann ist der Port für Container im selben Netzwerk erreichbar, der Host selbst hat keinen Zugriff.",
+        "Dann läuft die Verbindung verschlüsselt über HTTPS, weil Docker die lokale Adresse absichert.",
+        "Dann benutzt Docker für den Container eine feste IP-Adresse, die sich beim Neustart nicht verändert."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dk-port-mapping",
+        "term-dk-reverse-proxy"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "dk-042",
+      "question": "Wofür setzt man einen Reverse Proxy wie Caddy vor die Container?",
+      "answer": "Er nimmt Anfragen auf Port 80 und 443 an, kümmert sich um HTTPS und leitet sie anhand der Domain weiter.",
+      "explanation": "So müssen nicht alle Dienste Ports nach außen öffnen. Caddy holt und erneuert Zertifikate selbst. Im gemeinsamen Netzwerk erreicht er die Container über ihre Namen.",
+      "choices": [
+        "Er speichert die Daten aller Container zentral, damit sie nach einem Neustart wieder zur Verfügung stehen.",
+        "Er startet Container automatisch neu, sobald sie abstürzen, und überwacht dafür ihren Zustand laufend.",
+        "Er baut die Images aus den Dockerfiles, bevor Anfragen an die laufenden Container weitergereicht werden."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dk-reverse-proxy",
+        "term-dk-network"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "dk-043",
+      "question": "Was ist der Build-Kontext bei docker build?",
+      "answer": "Der Ordner, den man am Ende des Befehls angibt, meist der Punkt. Nur daraus kann das Dockerfile mit COPY Dateien lesen.",
+      "explanation": "Docker schickt den Inhalt des Ordners an den Build. Je größer er ist, desto länger dauert der Start des Builds.",
+      "choices": [
+        "Die Datei, die das Dockerfile enthält, sie wird beim Bauen vollständig in das Image kopiert.",
+        "Die Registry, aus der das Basis-Image beim Bauen geladen wird, wenn es lokal noch fehlt.",
+        "Der Name des Images, der beim Bauen mit dem Schalter -t vergeben und im Tag gespeichert wird."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dk-build-context"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "dk-044",
+      "question": "Was ist ein Multi-Stage-Build?",
+      "answer": "Ein Dockerfile mit mehreren FROM-Anweisungen. Man baut in einer Stufe und kopiert nur das Ergebnis in ein kleines Image.",
+      "explanation": "Beispiel Angular: In der ersten Stufe baut Node die App, in der zweiten liegen nur die fertigen Dateien in einem nginx-Image. Compiler und node_modules bleiben draußen, das Image wird kleiner und hat weniger Angriffsfläche.",
+      "choices": [
+        "Ein Build, der auf mehreren Rechnern gleichzeitig läuft, damit große Images schneller fertig werden.",
+        "Ein Build, der das Image nacheinander in mehrere Registries hochlädt und dabei Tags vergibt.",
+        "Ein Build, der denselben Code für mehrere Betriebssysteme übersetzt und in einem Image bündelt."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dk-multi-stage",
+        "term-dk-dockerfile"
+      ],
+      "section": "level3"
+    },
+    {
+      "id": "dk-045",
+      "question": "Warum sollte ein Container nicht als root laufen?",
+      "answer": "Wird die Anwendung kompromittiert, hat der Angreifer root-Rechte im Container. Mit USER läuft sie als normaler Nutzer.",
+      "explanation": "Ein Container ist keine perfekte Grenze. Je weniger Rechte der Prozess hat, desto kleiner ist der Schaden. Viele Images laufen standardmäßig als root, deshalb legt man einen eigenen Nutzer an oder nimmt Varianten wie nginx-unprivileged.",
+      "choices": [
+        "Root-Prozesse sind in Containern langsamer, weil Docker jeden Zugriff einzeln auf Berechtigungen prüft.",
+        "Als root lassen sich keine Ports veröffentlichen, weil der Docker-Dienst diese Nutzerrolle blockiert.",
+        "Root-Rechte im Container gelten auch für andere Container, deshalb stören sie sich gegenseitig."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dk-non-root",
+        "term-dk-container"
+      ],
+      "section": "level3"
+    },
+    {
+      "id": "dk-046",
+      "question": "Womit isoliert Linux Container voneinander?",
+      "answer": "Mit Namespaces, die bestimmen, was ein Prozess sieht, und mit cgroups, die begrenzen, wie viele Ressourcen er nutzen darf.",
+      "explanation": "Namespaces trennen unter anderem Prozesse, Netzwerk und Dateisystem. cgroups legen Grenzen für Arbeitsspeicher und Prozessor fest. Beides sind Funktionen des Linux-Kernels, Docker nutzt sie nur.",
+      "choices": [
+        "Mit einem eigenen Hypervisor je Container, der Hardware nachbildet und die Prozesse dadurch trennt.",
+        "Mit Firewalls, die der Docker-Dienst für jeden Container einzeln anlegt und bei Bedarf anpasst.",
+        "Mit Verschlüsselung des Arbeitsspeichers, die verhindert, dass Container die Daten anderer Container lesen."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dk-namespace",
+        "term-dk-cgroup",
+        "term-dk-kernel"
+      ],
+      "section": "level3"
+    },
+    {
+      "id": "dk-047",
+      "question": "Schützt eine ufw-Firewall auf dem Server automatisch auch veröffentlichte Docker-Ports?",
+      "answer": "Nein, Docker trägt eigene Regeln in die Firewall ein, deshalb kann ein mit -p veröffentlichter Port trotz ufw erreichbar sein.",
+      "explanation": "Deshalb bindet man Ports, die nicht öffentlich sein sollen, an 127.0.0.1 oder veröffentlicht sie gar nicht. Das gilt für Datenbanken genauso wie für Verwaltungsoberflächen. Regeln für Docker-Ports gehören in die Kette DOCKER-USER, oder man nutzt ein Werkzeug wie ufw-docker.",
+      "choices": [
+        "Ja, ufw prüft alle Verbindungen zuerst, deshalb sind veröffentlichte Ports nur nach einer ausdrücklichen Freigabe erreichbar.",
+        "Ja, Docker übernimmt die Regeln von ufw beim Start und blockiert damit die Ports, die dort nicht freigegeben sind.",
+        "Nein, veröffentlichte Ports sind ohnehin geschlossen und öffnen sich erst, wenn man sie in ufw einzeln freigibt."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dk-port-mapping"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "dk-048",
+      "question": "Was macht ein HEALTHCHECK?",
+      "answer": "Docker führt in regelmäßigen Abständen einen Befehl im Container aus und markiert ihn je nach Ergebnis als healthy oder unhealthy.",
+      "explanation": "Beispiel: Ein Aufruf von curl auf einen Status-Endpunkt. Ein laufender Prozess sagt noch nichts darüber aus, ob die Anwendung antwortet. Compose kann mit service_healthy darauf warten. Docker startet einen unhealthy Container nicht von selbst neu, das kann nur Swarm. In schlanken Images fehlt curl oft, dann hilft wget oder ein eigener Befehl. Einstellbar sind interval, timeout, retries und start_period.",
+      "choices": [
+        "Docker prüft beim Bauen, ob das Dockerfile Fehler enthält, und bricht den Build bei Problemen ab.",
+        "Docker startet den Container nach jedem Absturz neu und zählt dabei, wie oft der Neustart nötig war.",
+        "Docker vergleicht das Image mit einer Liste bekannter Schwachstellen und warnt vor unsicheren Paketen."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dk-healthcheck"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "dk-049",
+      "question": "Welchen Vorteil und welchen Nachteil haben alpine- und slim-Basis-Images?",
+      "answer": "Sie sind kleiner und schneller zu laden. Dafür fehlen oft Werkzeuge, und Alpine kann mit musl statt glibc Probleme machen.",
+      "explanation": "slim ist eine abgespeckte Debian-Variante und meist der unkomplizierte Weg, nur Header und Compiler, etwa für psycopg2, muss man selbst nachinstallieren. Alpine spart noch mehr Platz, nutzt aber musl statt glibc. Für viele Pakete gibt es dort inzwischen passende Wheels, Probleme kommen aber noch vor.",
+      "choices": [
+        "Sie enthalten mehr Werkzeuge zur Fehlersuche, brauchen dafür aber mehr Speicherplatz auf dem Host.",
+        "Sie laufen schneller als andere Images, sind dafür aber auf Rechner mit ARM-Prozessor, etwa Raspberry Pi, zugeschnitten.",
+        "Sie werden von Docker Hub verwaltet und automatisch aktualisiert, dafür sind sie nicht für Produktion gedacht."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dk-base-image"
+      ],
+      "section": "level3"
+    },
+    {
+      "id": "dk-050",
+      "question": "Was unterscheidet einen Image-Digest von einem Tag?",
+      "answer": "Ein Tag kann später auf ein anderes Image zeigen, der Digest (sha256) bezeichnet genau einen Inhalt und ist unveränderlich.",
+      "explanation": "Wer mit python@sha256:… arbeitet, bekommt immer exakt dieses Image. Tags sind bequemer zu lesen, dafür kann der Anbieter sie nachträglich verschieben, etwa bei einem Sicherheitsupdate. Wer pinnt, bekommt dafür keine automatischen Updates und braucht ein Werkzeug wie Renovate oder Dependabot.",
+      "choices": [
+        "Ein Digest ist der Name des Images ohne Version, ein Tag ergänzt ihn um die Nummer der Version.",
+        "Ein Digest wird vom Nutzer frei vergeben, ein Tag wird von Docker aus dem Inhalt des Images berechnet.",
+        "Ein Digest gilt nur für lokale Images, ein Tag gilt für Images, die in einer Registry liegen."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dk-digest",
+        "term-dk-tag"
+      ],
+      "section": "level3"
+    },
+    {
+      "id": "dk-051",
+      "question": "Wie sichert man typischerweise den Inhalt eines Volumes?",
+      "answer": "Man startet einen kurzlebigen Container mit eingehängtem Volume und packt den Inhalt als tar-Archiv in einen Ordner des Hosts.",
+      "explanation": "Bei Datenbanken ist es sauberer, die Container vorher anzuhalten oder den Dump der Datenbank zu nutzen, etwa pg_dump. Ein Volume ist kein Backup, solange die Daten nur dort liegen.",
+      "choices": [
+        "Man legt das Volume mit docker commit in ein neues Image, das man danach in der Registry ablegt.",
+        "Man exportiert das Volume mit docker save, das alle Inhalte als Datei auf den Host schreibt.",
+        "Man muss nichts tun, weil Docker Volumes regelmäßig in ein Archiv auf dem Host sichert und bei Bedarf wiederherstellt."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dk-volume"
+      ],
+      "section": "level3"
+    },
+    {
+      "id": "dk-052",
+      "question": "Was bedeutet external: true bei einem Volume in der Compose-Datei?",
+      "answer": "Das Volume gehört nicht zum Projekt, muss vorher mit docker volume create angelegt werden und bleibt auch bei docker compose down -v erhalten.",
+      "explanation": "So sind wichtige Daten, etwa die von n8n oder die Zertifikate von Caddy, vor einem versehentlichen Löschen geschützt. Fehlt das Volume beim Start, meldet Compose einen Fehler. Ein docker volume prune --all löscht dagegen auch benannte Volumes, die kein Container nutzt, externe eingeschlossen.",
+      "choices": [
+        "Das Volume liegt auf einem anderen Server und wird beim Start des Containers über das Netzwerk eingebunden.",
+        "Das Volume ist schreibgeschützt, deshalb können Container Daten darin nutzen, sie aber nicht verändern.",
+        "Das Volume wird beim Start von Compose automatisch angelegt und beim Stoppen des Projekts gelöscht."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dk-volume",
+        "term-dk-compose"
+      ],
+      "section": "level3"
+    },
+    {
+      "id": "dk-053",
+      "question": "Worin unterscheiden sich docker stop und docker kill?",
+      "answer": "docker stop sendet SIGTERM und wartet standardmäßig zehn Sekunden, bevor es SIGKILL schickt. docker kill beendet den Prozess sofort.",
+      "explanation": "SIGTERM gibt der Anwendung Zeit zum Aufräumen, etwa offene Verbindungen zu schließen und Daten zu schreiben. Reagiert sie nicht, erzwingt SIGKILL das Ende. Steht im CMD die Shell-Form, ist die Shell Prozess 1 und gibt SIGTERM nicht weiter, dann dauert docker stop die vollen zehn Sekunden.",
+      "choices": [
+        "docker stop beendet den Container sofort, docker kill wartet zehn Sekunden und beendet ihn dann.",
+        "docker stop gilt für einzelne Container, docker kill gilt für ein ganzes Compose-Projekt.",
+        "docker stop löscht das Dateisystem des Containers, docker kill lässt die Daten für den Neustart stehen."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dk-container"
+      ],
+      "section": "level3"
+    },
+    {
+      "id": "dk-054",
+      "question": "Wie läuft Docker Desktop unter Windows?",
+      "answer": "Es startet eine kleine Linux-VM, meist über WSL 2, und führt die Container darin aus.",
+      "explanation": "Container brauchen einen Linux-Kernel. Unter Windows stellt WSL 2 ihn bereit. Wer auf Windows ein Linux-Image startet, nutzt also den Kernel dieser VM und nicht den von Windows.",
+      "choices": [
+        "Es übersetzt Linux-Programme in Windows-Programme und führt sie direkt im Windows-Kernel aus.",
+        "Es startet für jeden Container eine vollständige Windows-Installation, deshalb braucht jeder viel Speicher.",
+        "Es nutzt den Kernel von Windows, weil Linux-Images auf beiden Systemen denselben Systemaufrufen folgen."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dk-kernel",
+        "term-dk-container"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "dk-055",
+      "question": "Was ist der Unterschied zwischen docker run und docker exec?",
+      "answer": "docker run erzeugt und startet einen neuen Container aus einem Image, docker exec führt einen Befehl in einem bereits laufenden Container aus.",
+      "explanation": "Mit docker run startet man zum Beispiel einen neuen nginx. Mit docker exec -it web sh öffnet man eine Shell in einem schon laufenden Container. Mit docker compose run startet Compose einen einmaligen Container für einen Dienst.",
+      "choices": [
+        "docker run startet einen gestoppten Container wieder, docker exec legt aus einem Container ein neues Image an.",
+        "docker run gilt für einzelne Container, docker exec startet alle Dienste einer Compose-Datei zusammen.",
+        "docker run baut ein Image aus dem Dockerfile, docker exec startet es danach als Container."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dk-container",
+        "term-dk-image"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "dk-056",
+      "question": "Wofür sind COPY und WORKDIR im Dockerfile da?",
+      "answer": "COPY kopiert Dateien aus dem Build-Kontext ins Image, WORKDIR legt das Verzeichnis für die folgenden Anweisungen fest.",
+      "explanation": "Beispiel: WORKDIR /app, danach COPY . . kopiert den Projektordner nach /app. Das Verzeichnis wird angelegt, falls es fehlt. Alle folgenden Anweisungen wie RUN und CMD starten dort.",
+      "choices": [
+        "COPY holt Dateien aus dem Image zurück auf den Host, WORKDIR wählt den Ordner, in dem das Image gespeichert wird.",
+        "COPY lädt Dateien aus der Registry in das Image, WORKDIR legt den Ordner fest, in dem Docker die Layer ablegt.",
+        "COPY legt Dateien im Volume ab, WORKDIR wählt den Ordner des Hosts, den man in den Container einbindet."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dk-dockerfile",
+        "term-dk-build-context"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "dk-057",
+      "question": "Was ist der Unterschied zwischen ENV und ARG im Dockerfile?",
+      "answer": "ARG gilt nur beim Bauen des Images, ENV bleibt als Umgebungsvariable auch im laufenden Container erhalten.",
+      "explanation": "Ein ARG übergibt man mit --build-arg, zum Beispiel eine Versionsnummer. Ein ENV liest die Anwendung zur Laufzeit. Für Geheimnisse taugt beides nicht, denn beide stehen später in der Image-Historie.",
+      "choices": [
+        "ENV gilt nur beim Bauen des Images, ARG bleibt als Umgebungsvariable auch im laufenden Container erhalten.",
+        "ARG setzt Argumente für den Startbefehl, ENV setzt Umgebungsvariablen für das Betriebssystem des Hosts.",
+        "ENV und ARG verhalten sich gleich, beide gelten beim Bauen und im laufenden Container gleichermaßen."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dk-env-var",
+        "term-dk-dockerfile"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "dk-058",
+      "question": "Wie startet man eine Django-App im Container für den Betrieb, statt sie mit runserver zu starten?",
+      "answer": "Mit einem Produktionsserver wie gunicorn statt runserver. Statische Dateien und Migrationen kommen als eigene Schritte dazu.",
+      "explanation": "runserver ist für die Entwicklung gedacht. gunicorn bedient viele Anfragen gleichzeitig. collectstatic sammelt die statischen Dateien, die WhiteNoise oder ein Webserver ausliefert, und migrate läuft beim Start oder per docker compose exec. Hinter dem Proxy braucht Django ALLOWED_HOSTS und CSRF_TRUSTED_ORIGINS mit der Domain, und als Datenbank-Host steht der Dienstname.",
+      "choices": [
+        "Mit python manage.py runserver im CMD, weil der Entwicklungsserver auch dauerhaft viele Anfragen verarbeitet.",
+        "Mit nginx als alleinigem Server, der den Python-Code selbst ausführt und dafür keinen WSGI-Server benötigt.",
+        "Mit python manage.py migrate im CMD, das nach der Migration die Anwendung auf einem Port bereitstellt."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dk-dockerfile",
+        "term-dk-reverse-proxy"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "dk-059",
+      "question": "Warum braucht ein Angular-Container mit nginx meist eine eigene nginx-Konfiguration?",
+      "answer": "Damit Adressen wie /boards/42 auf index.html fallen (try_files), sonst liefert nginx beim Neuladen einen 404.",
+      "explanation": "Angular ist eine Single-Page-Anwendung, das Routing passiert im Browser. Für nginx gibt es aber nur index.html und die Assets. Mit try_files $uri /index.html übernimmt Angular das Routing.",
+      "choices": [
+        "Damit nginx die Angular-Dateien beim Start des Containers kompiliert, weil das Image nur den Quellcode enthält.",
+        "Damit der Container Port 4200 statt Port 80 nutzt, den der Angular-Build für den Betrieb vorschreibt.",
+        "Damit nginx die Sitzungen der Anwendung speichert, die der Browser beim Neuladen der Seite sonst verliert."
+      ],
+      "typedAnswers": [],
+      "terms": [],
+      "section": "level2"
+    },
+    {
+      "id": "dk-060",
+      "question": "Wie holt man auf dem Server neuere Images und startet die Dienste damit neu?",
+      "answer": "docker compose pull und danach docker compose up -d",
+      "explanation": "pull lädt die neuen Images, up -d erzeugt nur die Container neu, deren Image sich geändert hat. Mit docker image prune räumt man die alten Images danach auf. Mit docker system df sieht man, wie viel Platz Images, Container und Volumes belegen.",
+      "choices": [
+        "docker compose update und danach docker compose restart",
+        "docker compose upgrade -d",
+        "docker compose restart --pull"
+      ],
+      "typedAnswers": [
+        "docker compose pull && docker compose up -d",
+        "docker compose pull; docker compose up -d",
+        "docker compose pull und danach docker compose up -d",
+        "docker compose pull und docker compose up -d",
+        "docker compose up -d --pull always",
+        "docker compose up --pull always -d",
+        "docker-compose pull && docker-compose up -d"
+      ],
+      "terms": [
+        "term-dk-compose",
+        "term-dk-image"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "dk-061",
+      "question": "Warum sollte man in der Compose-Datei die Größe der Logs begrenzen?",
+      "answer": "Der Standard-Logtreiber json-file rotiert nicht, die Logdatei wächst weiter und kann die Platte füllen.",
+      "explanation": "Docker sammelt, was die Anwendung nach stdout und stderr schreibt. Auf einem kleinen VPS füllt ein gesprächiger Container so nach Wochen den Speicher. Mit logging: options: max-size: 10m und max-file: 3 bleibt es überschaubar.",
+      "choices": [
+        "docker logs zeigt standardmäßig die letzten 100 Zeilen, ältere Einträge gehen deshalb verloren.",
+        "Docker hält die Logs im Arbeitsspeicher, deshalb verbrauchen große Logs den RAM des Servers.",
+        "Die Anwendung stürzt ab, sobald die Logdatei größer als ein Gigabyte wird, und startet dann nicht neu."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dk-compose",
+        "term-dk-container"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "dk-062",
+      "question": "Wie lädt man ein selbst gebautes Image in eine Registry hoch?",
+      "answer": "Mit docker login anmelden, das Image auf den Registry-Namen taggen (docker tag oder -t beim Build) und mit docker push hochladen.",
+      "explanation": "Der Name enthält die Registry und das Konto, zum Beispiel ghcr.io/anne/stackwise:1.0. Ohne passenden Namen weiß Docker nicht, wohin das Image gehört. Danach lädt der Server es mit docker pull oder docker compose pull.",
+      "choices": [
+        "Mit docker login anmelden, danach docker export und docker import, damit die Registry das Image übernimmt.",
+        "Mit docker commit auf dem Server, damit die Registry das Image aus dem Container baut.",
+        "Mit docker save das Image als Archiv sichern und es mit docker load in der Registry ablegen."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dk-registry",
+        "term-dk-tag",
+        "term-dk-image"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "dk-063",
+      "question": "Warum sind Umgebungsvariablen für echte Geheimnisse nur zweite Wahl?",
+      "answer": "Sie sind über docker inspect sichtbar und landen leicht in Logs. Secrets legen den Wert als Datei im Container ab.",
+      "explanation": "Die Anwendung liest das Secret aus einer Datei, zum Beispiel unter /run/secrets. Für Passwörter in Build-Schritten gibt es Build-Secrets mit RUN --mount=type=secret. Anders als ENV oder ARG im Dockerfile taucht ein Secret nicht in der Image-Historie auf.",
+      "choices": [
+        "Sie lassen sich in Compose nicht verwenden, dort sind nur Secrets als Einstellung vorgesehen.",
+        "Sie werden beim Neustart des Containers gelöscht, deshalb muss man sie nach jedem Start erneut setzen.",
+        "Sie lassen sich nur im Dockerfile setzen, deshalb ist eine Änderung ohne neues Image nicht möglich."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dk-env-var",
+        "term-dk-image"
+      ],
+      "section": "level3"
+    },
+    {
+      "id": "dk-064",
+      "question": "Wie trennt man in Compose die Einstellungen für Entwicklung und Produktion?",
+      "answer": "Mit einer Basisdatei und einer zweiten Datei, etwa compose.override.yaml oder per -f, die einzelne Werte wie Bind Mounts und Ports überschreibt.",
+      "explanation": "Compose lädt compose.yaml und danach automatisch compose.override.yaml. Für Produktion nennt man mit -f die gewünschten Dateien ausdrücklich. In der Entwicklung bindet man den Code als Bind Mount ein, in Produktion steckt er im Image.",
+      "choices": [
+        "Mit zwei Compose-Projekten gleichen Namens, die Docker beim Start zu einem Projekt zusammenführt.",
+        "Mit dem Schlüssel environment: dev, den Compose beim Start mit dem Betriebssystem des Hosts vergleicht.",
+        "Mit dem Schlüssel profile: dev im Dockerfile, den der Build beim Bauen des Images auswertet."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dk-compose",
+        "term-dk-bind-mount"
+      ],
+      "section": "level3"
+    },
+    {
+      "id": "dk-065",
+      "question": "Was passiert, wenn ein Container sein Speicherlimit überschreitet?",
+      "answer": "Docker beendet den Container, weil der Kernel ihn per OOM-Killer stoppt. Ob er neu startet, bestimmt die Restart-Policy.",
+      "explanation": "Das Limit setzt man mit mem_limit oder deploy.resources.limits. Auf einem kleinen VPS ohne Swap kann der OOM-Killer auch Prozesse außerhalb der Container treffen, wenn kein Limit gesetzt ist. docker stats zeigt den Verbrauch.",
+      "choices": [
+        "Docker verlangsamt den Container, bis er das Limit wieder einhält, und lässt ihn danach weiterlaufen.",
+        "Docker friert den Container ein und wartet, bis ein anderer Container Speicher freigibt.",
+        "Docker stellt den Container in eine Warteschlange und startet ihn erneut, sobald wieder Speicher frei ist."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dk-cgroup",
+        "term-dk-restart-policy"
+      ],
+      "section": "level3"
+    },
+    {
+      "id": "dk-066",
+      "question": "Wann reicht Docker Compose, und wann lohnt sich ein Orchestrator wie Kubernetes?",
+      "answer": "Compose reicht für einen Server mit wenigen Diensten. Ein Orchestrator lohnt bei mehreren Servern und Ausfallsicherheit.",
+      "explanation": "Kubernetes verteilt Container auf viele Rechner, ersetzt ausgefallene und skaliert nach Last. Das kostet Einarbeitung und Betrieb. Für private Projekte und kleine Anwendungen auf einem VPS ist Compose die einfachere Wahl.",
+      "choices": [
+        "Compose reicht für Projekte ohne Datenbank, ein Orchestrator wird nötig, sobald ein Dienst Daten speichern soll.",
+        "Compose reicht für die Entwicklung, für den Betrieb auf einem Server braucht man einen Orchestrator.",
+        "Compose reicht für Anwendungen ohne HTTPS, mit Zertifikaten braucht man einen Orchestrator wie Kubernetes."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-dk-compose",
+        "term-dk-container"
+      ],
+      "section": "level3"
+    }
+  ],
+  "terms": [
+    {
+      "id": "term-dk-image",
+      "term": "Image",
+      "definition": "Unveränderliche Vorlage aus Schichten, aus der Container gestartet werden. Es enthält Anwendung, Bibliotheken und Einstellungen.",
+      "section": "basics"
+    },
+    {
+      "id": "term-dk-container",
+      "term": "Container",
+      "definition": "Laufende, isolierte Instanz eines Images. Sein Dateisystem ist flüchtig, Daten bleiben nur in Volumes erhalten.",
+      "section": "basics"
+    },
+    {
+      "id": "term-dk-kernel",
+      "term": "Kernel",
+      "definition": "Kern des Betriebssystems, der Prozesse, Speicher und Hardware verwaltet. Container eines Hosts teilen sich seinen Kernel.",
+      "section": "basics"
+    },
+    {
+      "id": "term-dk-dockerfile",
+      "term": "Dockerfile",
+      "definition": "Textdatei mit den Schritten, aus denen Docker ein Image baut: Basis-Image, Dateien, Befehle, Startkommando.",
+      "section": "basics"
+    },
+    {
+      "id": "term-dk-registry",
+      "term": "Registry",
+      "definition": "Server, auf dem Images liegen und von dem man sie lädt. Bekannte Beispiele sind Docker Hub und die GitHub Container Registry.",
+      "section": "basics"
+    },
+    {
+      "id": "term-dk-compose",
+      "term": "Docker Compose",
+      "definition": "Werkzeug, das mehrere Container samt Netzwerken und Volumes aus einer YAML-Datei startet und verwaltet.",
+      "section": "basics"
+    },
+    {
+      "id": "term-dk-service",
+      "term": "Dienst (Service)",
+      "definition": "Eintrag in der Compose-Datei, der einen Container beschreibt, zum Beispiel db oder web. Der Name dient auch als Adresse im Netzwerk.",
+      "section": "basics"
+    },
+    {
+      "id": "term-dk-volume",
+      "term": "Volume",
+      "definition": "Von Docker verwalteter Speicher außerhalb des Containers. Er überlebt das Löschen des Containers und eignet sich für Datenbanken.",
+      "section": "basics"
+    },
+    {
+      "id": "term-dk-tag",
+      "term": "Tag",
+      "definition": "Versionsbezeichnung eines Images im Format name:tag, etwa postgres:16. Ohne Angabe gilt latest.",
+      "section": "level1"
+    },
+    {
+      "id": "term-dk-port-mapping",
+      "term": "Port-Weiterleitung",
+      "definition": "Verbindung eines Host-Ports mit einem Container-Port, geschrieben als Host:Container, zum Beispiel 8080:80.",
+      "section": "level1"
+    },
+    {
+      "id": "term-dk-detached",
+      "term": "Detached-Modus",
+      "definition": "Der Container läuft im Hintergrund, das Terminal bleibt frei. Aktiviert mit -d bei docker run oder docker compose up.",
+      "section": "level1"
+    },
+    {
+      "id": "term-dk-build-context",
+      "term": "Build-Kontext",
+      "definition": "Ordner, den docker build an den Build übergibt. Nur daraus kann COPY Dateien in das Image holen.",
+      "section": "level1"
+    },
+    {
+      "id": "term-dk-base-image",
+      "term": "Basis-Image",
+      "definition": "Image in der FROM-Zeile, auf dem das neue Image aufbaut, zum Beispiel python:3.13-slim.",
+      "section": "level1"
+    },
+    {
+      "id": "term-dk-layer",
+      "term": "Schicht (Layer)",
+      "definition": "Ergebnis einer Dockerfile-Anweisung. Images bestehen aus Schichten, die Docker zwischenspeichert und wiederverwendet.",
+      "section": "level1"
+    },
+    {
+      "id": "term-dk-bind-mount",
+      "term": "Bind Mount",
+      "definition": "Ein Ordner oder eine Datei des Hosts, die direkt in den Container eingebunden wird. Praktisch in der Entwicklung.",
+      "section": "level2"
+    },
+    {
+      "id": "term-dk-network",
+      "term": "Netzwerk",
+      "definition": "Verbindung zwischen Containern. Im gleichen Netzwerk finden sie sich über Dienstnamen. Compose legt pro Projekt eines an.",
+      "section": "level2"
+    },
+    {
+      "id": "term-dk-build-cache",
+      "term": "Build-Cache",
+      "definition": "Docker bewahrt Schichten früherer Builds auf. Ändert sich eine Anweisung, werden sie und alle folgenden neu gebaut.",
+      "section": "level2"
+    },
+    {
+      "id": "term-dk-dockerignore",
+      "term": ".dockerignore",
+      "definition": "Datei, die festlegt, was nicht in den Build-Kontext gelangt, etwa .git, node_modules und .env.",
+      "section": "level2"
+    },
+    {
+      "id": "term-dk-env-var",
+      "term": "Umgebungsvariable",
+      "definition": "Wert, den man einem Container beim Start mitgibt, zum Beispiel ein Passwort oder eine Adresse. Anwendungen lesen ihn aus der Umgebung.",
+      "section": "level1"
+    },
+    {
+      "id": "term-dk-entrypoint",
+      "term": "ENTRYPOINT",
+      "definition": "Dockerfile-Anweisung für das feste Programm eines Containers. Argumente aus CMD oder docker run werden daran angehängt.",
+      "section": "level2"
+    },
+    {
+      "id": "term-dk-restart-policy",
+      "term": "Restart-Policy",
+      "definition": "Regel, wann Docker einen beendeten Container neu startet: no, on-failure, always oder unless-stopped.",
+      "section": "level2"
+    },
+    {
+      "id": "term-dk-reverse-proxy",
+      "term": "Reverse Proxy",
+      "definition": "Dienst, der Anfragen von außen annimmt und an den passenden internen Dienst weiterleitet. Er übernimmt oft auch HTTPS.",
+      "section": "level2"
+    },
+    {
+      "id": "term-dk-healthcheck",
+      "term": "Healthcheck",
+      "definition": "Befehl, den Docker regelmäßig im Container ausführt. Das Ergebnis macht aus einem laufenden Container einen gesunden oder ungesunden.",
+      "section": "level2"
+    },
+    {
+      "id": "term-dk-multi-stage",
+      "term": "Multi-Stage-Build",
+      "definition": "Dockerfile mit mehreren FROM-Stufen. Gebaut wird in einer Stufe, ins Endergebnis kommt nur, was man gezielt kopiert.",
+      "section": "level3"
+    },
+    {
+      "id": "term-dk-non-root",
+      "term": "Nicht als root laufen",
+      "definition": "Der Prozess im Container läuft als normaler Nutzer, gesetzt mit USER. So hat er weniger Rechte, falls die Anwendung angegriffen wird.",
+      "section": "level3"
+    },
+    {
+      "id": "term-dk-namespace",
+      "term": "Namespace",
+      "definition": "Linux-Funktion, die bestimmt, welche Prozesse, Netzwerke und Dateien ein Prozess sieht. Grundlage der Isolation von Containern.",
+      "section": "level3"
+    },
+    {
+      "id": "term-dk-cgroup",
+      "term": "cgroup",
+      "definition": "Linux-Funktion, die Ressourcen wie Prozessor und Arbeitsspeicher für eine Gruppe von Prozessen begrenzt und zählt.",
+      "section": "level3"
+    },
+    {
+      "id": "term-dk-digest",
+      "term": "Digest",
+      "definition": "Eindeutiger sha256-Hash eines Images. Anders als ein Tag lässt er sich nicht auf anderen Inhalt verschieben.",
+      "section": "level3"
+    }
+  ]
+}

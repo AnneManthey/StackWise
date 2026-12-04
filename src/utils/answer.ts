@@ -4,7 +4,8 @@ const LOOSE_SPACING = /\s*([:;,(){}<>=])\s*/g
 /**
  * Normalizes typed input so small differences don't count as wrong:
  * case, surrounding and repeated spaces, single vs. double quotes, spaces
- * around punctuation such as `:` and `;`, and a semicolon at the very end.
+ * around punctuation such as `:` and `;`, a semicolon at the very end and a
+ * leading `sudo`, which does not change what a command does for the question.
  */
 export function normalizeAnswer(input: string): string {
   return input
@@ -14,6 +15,7 @@ export function normalizeAnswer(input: string): string {
     .toLowerCase()
     .replace(LOOSE_SPACING, '$1')
     .replace(/;$/, '')
+    .replace(/^sudo /, '')
 }
 
 /** Checks whether the input matches one of the accepted answers. */

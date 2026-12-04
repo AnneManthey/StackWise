@@ -39,6 +39,12 @@ describe('isAcceptedAnswer', () => {
     expect(isAcceptedAnswer('git add.', ['git add .'])).toBe(false)
   })
 
+  it('ignores a leading sudo', () => {
+    expect(isAcceptedAnswer('sudo docker ps', ['docker ps'])).toBe(true)
+    expect(isAcceptedAnswer('docker ps', ['sudo docker ps'])).toBe(true)
+    expect(isAcceptedAnswer('docker sudo ps', ['docker ps'])).toBe(false)
+  })
+
   it('rejects a different command', () => {
     expect(isAcceptedAnswer('git branch feature', accepted)).toBe(false)
   })

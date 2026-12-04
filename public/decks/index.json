@@ -65,6 +65,13 @@
       "category": "stack"
     },
     {
+      "id": "docker",
+      "title": "Docker",
+      "description": "Images und Container, Dockerfile, Volumes, Netzwerke und Docker Compose: die Grundlagen, wie sie auf einem VPS gebraucht werden.",
+      "file": "docker.json",
+      "category": "stack"
+    },
+    {
       "id": "web-basics",
       "title": "Wie das Web funktioniert",
       "description": "Was passiert bei einer URL-Eingabe: DNS, Client und Server, HTTP und HTTPS, Browser-Rendering, Cookies, Caching und Verbindungsaufbau.",
