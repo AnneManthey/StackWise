@@ -1,0 +1,1243 @@
+{
+  "version": 2,
+  "id": "n8n",
+  "title": "n8n & Automation",
+  "description": "Workflows, Trigger, Webhooks, Fehlerbehandlung und Betrieb von n8n, dazu Grundbegriffe der Automation und der Vergleich mit Zapier und Make.",
+  "language": "de",
+  "reviewedAt": "2026-12-07",
+  "cards": [
+    {
+      "id": "n8-001",
+      "question": "Wofür wird n8n verwendet?",
+      "answer": "Um Abläufe zwischen Diensten zu automatisieren, indem man Schritte visuell miteinander verbindet.",
+      "explanation": "Ein typisches Beispiel: Kommt eine Bewerbungsantwort per E-Mail, wird sie ausgelesen, in eine Tabelle eingetragen und gemeldet. Eigener Code ist möglich, aber oft nicht nötig.",
+      "choices": [
+        "Um Webseiten zu gestalten, indem man Elemente per Maus auf einer freien Arbeitsfläche frei anordnet und stylt.",
+        "Um Anwendungen in Container zu verpacken, damit sie auf jedem Server gleich laufen.",
+        "Um den Quellcode eines Projekts zu versionieren und Änderungen im Team zusammenzuführen."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-n8-workflow"
+      ],
+      "section": "basics"
+    },
+    {
+      "id": "n8-002",
+      "question": "Welche Vorteile hat n8n?",
+      "answer": "Viele fertige Anbindungen, bei Bedarf eigener Code und die Möglichkeit, es selbst zu hosten.",
+      "explanation": "Beim Self-Hosting bleiben Workflows und Zugangsdaten auf dem eigenen Server, und in der kostenlosen Community Edition wird die Zahl der Läufe nicht abgerechnet. Die Daten gehen trotzdem an die Dienste, die der Workflow anspricht.",
+      "choices": [
+        "Die Anbindungen passen sich bei API-Änderungen automatisch an, sodass Workflows kaum Pflege brauchen.",
+        "Beim Self-Hosting übernimmt der Hersteller Updates und Backups, während die Daten bei einem selbst liegen.",
+        "Läufe sind auch in der Cloud kostenlos, bezahlt wird erst für zusätzliche Anbindungen."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-n8-selfhost"
+      ],
+      "section": "basics"
+    },
+    {
+      "id": "n8-003",
+      "question": "Welche Nachteile und Grenzen hat n8n?",
+      "answer": "Beim Self-Hosting trägt man Updates und Backups selbst, und große Workflows werden unübersichtlich.",
+      "explanation": "Dazu kommt: APIs ändern sich, dann bricht ein Workflow. Für komplexe Logik mit Tests und Versionsverwaltung ist eigener Code oft die bessere Wahl.",
+      "choices": [
+        "Selbst gehostet fehlen die Webhooks, für Ereignisse braucht man die Cloud des Herstellers.",
+        "Eigener Code ist ausgeschlossen, deshalb sind Abläufe auf die fertigen Bausteine beschränkt.",
+        "Es kann Daten lesen, aber nicht in andere Dienste schreiben, dafür braucht es ein Zusatzprogramm."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-n8-selfhost",
+        "term-n8-api"
+      ],
+      "section": "basics"
+    },
+    {
+      "id": "n8-004",
+      "question": "Wie ist ein Workflow in n8n aufgebaut?",
+      "answer": "Aus Nodes, die durch Verbindungen verknüpft sind. Ein Trigger-Node startet den Ablauf.",
+      "explanation": "Die Daten fließen entlang der Verbindungen von einem Node zum nächsten. Jeder Node bekommt eine Eingabe und liefert eine Ausgabe.",
+      "choices": [
+        "Aus Dateien in Ordnern, die der Reihe nach ausgeführt werden. Die erste Datei startet den Ablauf.",
+        "Aus Zeilen einer Tabelle, die von oben nach unten gelesen werden. Die Kopfzeile startet den Ablauf.",
+        "Aus Containern, die über ein Netzwerk verbunden sind. Ein Proxy-Container startet den Ablauf."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-n8-workflow",
+        "term-n8-node",
+        "term-n8-trigger"
+      ],
+      "section": "basics"
+    },
+    {
+      "id": "n8-005",
+      "question": "Was ist ein Trigger?",
+      "answer": "Das Ereignis, das einen Workflow startet.",
+      "explanation": "Zum Beispiel ein Zeitplan, ein eingehender Webhook, eine neue E-Mail oder ein Klick auf den manuellen Start.",
+      "choices": [
+        "Der Schritt, der einen Workflow beendet.",
+        "Die Regel, die fehlerhafte Daten aussortiert.",
+        "Die Verbindung, die Daten weiterleitet."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-n8-trigger"
+      ],
+      "section": "basics"
+    },
+    {
+      "id": "n8-006",
+      "question": "Was ist ein Webhook?",
+      "answer": "Eine URL, die ein anderer Dienst aufruft, sobald dort etwas passiert.",
+      "explanation": "Der Empfänger muss nicht ständig nachfragen. Beispiel: Ein Formular schickt nach dem Absenden die Daten an die Webhook-Adresse von n8n.",
+      "choices": [
+        "Ein Zeitplan, der in festen Abständen bei einem Dienst nachfragt.",
+        "Ein Passwort, mit dem sich ein Programm bei einer API anmeldet.",
+        "Ein Zwischenspeicher, der Antworten einer API für später aufbewahrt."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-n8-webhook"
+      ],
+      "section": "basics"
+    },
+    {
+      "id": "n8-007",
+      "question": "Wozu dienen Credentials in n8n?",
+      "answer": "Sie speichern Zugangsdaten verschlüsselt und getrennt vom Workflow, sodass mehrere Nodes sie nutzen können.",
+      "explanation": "Ändert sich ein API-Key, pflegt man ihn an einer Stelle. Beim Export eines Workflows stehen von den Credentials Name und ID in der Datei. Geheimnisse, die direkt in einem Node stehen, etwa in einem Header, werden aber mit exportiert.",
+      "choices": [
+        "Sie legen fest, welche Personen einen Workflow sehen dürfen, und sperren ihn für alle anderen.",
+        "Sie protokollieren jede Ausführung mit allen Daten, damit sich Fehler später nachvollziehen lassen.",
+        "Sie schreiben die Zugangsdaten direkt in jeden Node, damit sich der Workflow samt Zugängen ohne Weiteres kopieren lässt."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-n8-credentials",
+        "term-n8-node"
+      ],
+      "section": "basics"
+    },
+    {
+      "id": "n8-008",
+      "question": "Was ist der Unterschied zwischen n8n Cloud und Self-Hosting?",
+      "answer": "In der Cloud betreibt der Anbieter n8n gegen Gebühr, beim Self-Hosting läuft es auf dem eigenen Server.",
+      "explanation": "Self-Hosting gibt mehr Kontrolle über Daten und Kosten. Dafür ist man selbst für Updates, Sicherheit und Backups zuständig.",
+      "choices": [
+        "In der Cloud läuft n8n im Browser, beim Self-Hosting muss man es als Programm am Desktop öffnen.",
+        "In der Cloud reagieren Webhooks sofort, beim Self-Hosting fragt n8n die Quellen nach Zeitplan ab.",
+        "In der Cloud nutzt man fertige Nodes, beim Self-Hosting schreibt man die Anbindungen als Code."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-n8-selfhost"
+      ],
+      "section": "basics"
+    },
+    {
+      "id": "n8-009",
+      "question": "Mit welchem Node startet man einen Workflow nach Zeitplan?",
+      "answer": "Mit dem Schedule Trigger.",
+      "explanation": "Er startet zum Beispiel stündlich, täglich um eine Uhrzeit oder nach einem Cron-Ausdruck. Der Workflow muss dafür veröffentlicht sein.",
+      "choices": [
+        "Mit dem Manual Trigger.",
+        "Mit dem Webhook-Node.",
+        "Mit dem Wait-Node."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-n8-trigger",
+        "term-n8-cron"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "n8-010",
+      "question": "Welcher Node ruft eine beliebige API auf, für die es keinen eigenen Node gibt?",
+      "answer": "Der HTTP Request Node.",
+      "explanation": "Man gibt Methode, URL, Header und Body an. Gespeicherte Credentials lassen sich auch hier nutzen.",
+      "choices": [
+        "Der Webhook-Node.",
+        "Der Edit Fields Node.",
+        "Der Merge-Node."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-n8-node",
+        "term-n8-api",
+        "term-n8-credentials"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "n8-011",
+      "question": "Was ist der Unterschied zwischen einem Webhook-Node und einem HTTP Request Node?",
+      "answer": "Der Webhook-Node empfängt eine Anfrage und startet den Workflow, der HTTP Request Node schickt selbst eine.",
+      "explanation": "Merkhilfe: Beim Webhook ruft jemand bei mir an, beim HTTP Request rufe ich jemanden an.",
+      "choices": [
+        "Der Webhook-Node schickt eine Anfrage, der HTTP Request Node wartet auf diese Anfrage und startet den Workflow.",
+        "Der Webhook-Node arbeitet mit HTTPS, der HTTP Request Node mit unverschlüsselten Verbindungen.",
+        "Der Webhook-Node fragt nach Zeitplan ab, der HTTP Request Node reagiert sofort auf ein Ereignis."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-n8-webhook",
+        "term-n8-node"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "n8-012",
+      "question": "Wozu dient der IF-Node?",
+      "answer": "Er teilt den Ablauf anhand einer Bedingung in einen Zweig für wahr und einen für falsch.",
+      "explanation": "Für mehr als zwei Wege gibt es den Switch-Node. Zum bloßen Aussortieren reicht der Filter-Node.",
+      "choices": [
+        "Er wiederholt die folgenden Schritte so lange, bis eine vorher festgelegte Bedingung endlich erfüllt ist.",
+        "Er führt die Daten aus zwei Zweigen anhand eines gemeinsamen Feldes zusammen.",
+        "Er hält den Ablauf an, bis ein Mensch die weitere Ausführung freigegeben hat."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-n8-node"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "n8-013",
+      "question": "Wozu dient der Merge-Node?",
+      "answer": "Er führt Daten aus mehreren Zweigen zusammen.",
+      "explanation": "Zum Beispiel lassen sich Items aneinanderhängen oder anhand eines gemeinsamen Feldes verbinden, ähnlich wie ein Join in SQL.",
+      "choices": [
+        "Er verteilt Daten auf mehrere Zweige.",
+        "Er entfernt doppelte Daten aus einer Liste.",
+        "Er speichert zwei Workflows als einen."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-n8-item"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "n8-014",
+      "question": "Wie gibt n8n Daten zwischen Nodes weiter?",
+      "answer": "Als Liste von Items, deren Daten jeweils unter dem Schlüssel json liegen.",
+      "explanation": "Die meisten Nodes verarbeiten jedes Item einzeln. Liefert eine Abfrage fünf Datensätze, läuft der folgende Schritt für alle fünf, ohne dass man eine Schleife baut.",
+      "choices": [
+        "Als eine große Textdatei, die jeder Node von Anfang an neu einlesen muss.",
+        "Als globale Variablen, die alle Nodes gleichzeitig lesen und ändern können.",
+        "Als Tabelle in der Datenbank, aus der jeder Node seine Zeilen per SQL holt."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-n8-item",
+        "term-n8-node"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "n8-015",
+      "question": "Wie greift eine Expression auf das Feld email des aktuellen Items zu?",
+      "answer": "{{ $json.email }}",
+      "explanation": "$json steht für die Daten des aktuellen Items aus dem vorherigen Node. Die doppelten geschweiften Klammern markieren die Expression.",
+      "choices": [
+        "{{ $item->email }}",
+        "${ json.email }",
+        "<% this.email %>"
+      ],
+      "typedAnswers": [
+        "{{ $json.email }}",
+        "$json.email",
+        "{{ $json[\"email\"] }}",
+        "$json[\"email\"]",
+        "{{ $input.item.json.email }}",
+        "$input.item.json.email",
+        "{{ $input.item.json[\"email\"] }}",
+        "$input.item.json[\"email\"]"
+      ],
+      "terms": [
+        "term-n8-expression",
+        "term-n8-item"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "n8-016",
+      "question": "Was bedeutet Publish bei einem Workflow?",
+      "answer": "Die aktuelle Version wird live geschaltet, und ihre Trigger reagieren im Produktivbetrieb.",
+      "explanation": "Seit n8n 2.0 ersetzt Publish den früheren Schalter Active. Änderungen im Editor wirken erst nach erneutem Publish auf den laufenden Workflow.",
+      "choices": [
+        "Der Workflow wird als Vorlage öffentlich geteilt, damit andere ihn kopieren können.",
+        "Der Editor wird im Internet freigegeben, damit berechtigte Personen den Workflow auch von außen ändern können.",
+        "Der Workflow wird einmal sofort ausgeführt und danach wieder in den Entwurf versetzt."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-n8-publish",
+        "term-n8-trigger"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "n8-017",
+      "question": "Was ist der Unterschied zwischen Test-URL und Production-URL beim Webhook-Node?",
+      "answer": "Die Test-URL gilt kurz während des Bauens im Editor, die Production-URL, sobald der Workflow veröffentlicht ist.",
+      "explanation": "Die Test-URL enthält /webhook-test/ und zeigt die Daten direkt im Editor. Läufe über die Production-URL (/webhook/) findet man bei den Executions. Eine häufige Falle: Im fremden Dienst steht noch die Test-URL.",
+      "choices": [
+        "Die Test-URL nimmt Anfragen ohne Daten an, die Production-URL erwartet echte Daten im Body der Anfrage.",
+        "Die Test-URL ist über HTTP erreichbar, die Production-URL wird von n8n automatisch auf HTTPS umgestellt.",
+        "Die Test-URL ist für den eigenen Rechner gedacht, die Production-URL für alle Geräte, die sich im selben Netzwerk befinden."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-n8-webhook",
+        "term-n8-publish",
+        "term-n8-execution"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "n8-018",
+      "question": "Wo sieht man, warum ein veröffentlichter Workflow fehlgeschlagen ist?",
+      "answer": "In den Executions, dort lässt sich der Lauf öffnen und der fehlerhafte Node samt Daten ansehen.",
+      "explanation": "Auf der Arbeitsfläche erscheinen Produktivläufe nicht live. Welche Läufe gespeichert und wie lange sie aufbewahrt werden, ist einstellbar.",
+      "choices": [
+        "In den Credentials, dort steht zu jedem Zugang eine Liste der letzten Fehlermeldungen.",
+        "Im Webhook-Node, dort sammelt n8n die Fehler aller nachfolgenden Schritte in einem Feld.",
+        "In der Konsole des Browsers, dort werden sämtliche Läufe vom Server fortlaufend mitgeschrieben."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-n8-execution",
+        "term-n8-node"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "n8-019",
+      "question": "Was ist der Unterschied zwischen Polling und einem Webhook?",
+      "answer": "Beim Polling fragt man regelmäßig nach Neuem, beim Webhook meldet sich die Quelle selbst.",
+      "explanation": "Webhooks reagieren schneller und sparen Anfragen. Polling funktioniert auch dann, wenn der Dienst keine Webhooks anbietet oder man von außen nicht erreichbar ist.",
+      "choices": [
+        "Beim Polling meldet sich die Quelle selbst, beim Webhook fragt man regelmäßig nach Neuem.",
+        "Beim Polling werden Daten gesendet, beim Webhook werden sie vom Empfänger abgeholt.",
+        "Beim Polling braucht man eine öffentliche Adresse, beim Webhook genügt ein lokaler Rechner."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-n8-polling",
+        "term-n8-webhook"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "n8-020",
+      "question": "Welcher klassische Cron-Ausdruck steht für jeden Tag um 9:00 Uhr?",
+      "answer": "0 9 * * *",
+      "explanation": "Die Felder bedeuten Minute, Stunde, Tag des Monats, Monat und Wochentag. Ein Stern steht für jeden Wert.",
+      "choices": [
+        "9 0 * * *",
+        "* 9 * * *",
+        "0 0 9 * *"
+      ],
+      "typedAnswers": [
+        "0 9 * * *",
+        "00 9 * * *",
+        "0 09 * * *",
+        "00 09 * * *"
+      ],
+      "terms": [
+        "term-n8-cron"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "n8-021",
+      "question": "Welcher klassische Cron-Ausdruck läuft alle 15 Minuten?",
+      "answer": "*/15 * * * *",
+      "explanation": "*/15 im Minutenfeld bedeutet jede fünfzehnte Minute, also zur vollen Stunde, um Viertel nach, halb und Viertel vor.",
+      "choices": [
+        "15 * * * *",
+        "* */15 * * *",
+        "* * * * */15"
+      ],
+      "typedAnswers": [
+        "*/15 * * * *",
+        "0,15,30,45 * * * *",
+        "0/15 * * * *",
+        "0-59/15 * * * *"
+      ],
+      "terms": [
+        "term-n8-cron"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "n8-022",
+      "question": "Wozu dient ein API-Key?",
+      "answer": "Damit weist sich ein Programm bei einer API aus.",
+      "explanation": "Er ist wie ein Passwort zu behandeln: nicht ins Repository, nicht in Screenshots und bei Verdacht auf Missbrauch neu erzeugen.",
+      "choices": [
+        "Damit werden alle Antworten der API verschlüsselt.",
+        "Damit legt man fest, welche Version der API antwortet.",
+        "Damit findet ein Programm die Adresse der API."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-n8-apikey",
+        "term-n8-api"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "n8-023",
+      "question": "Wozu kann man in n8n die Ausgabe eines Nodes anpinnen (Pin Data)?",
+      "answer": "Um beim Bauen mit festen Beispieldaten weiterzuarbeiten, ohne den Dienst erneut aufzurufen.",
+      "explanation": "Praktisch bei Webhooks und kostenpflichtigen APIs. Angepinnte Daten gelten beim Testen im Editor, nicht bei Produktivläufen.",
+      "choices": [
+        "Um die Daten dauerhaft zu sichern, damit auch Produktivläufe sie statt der echten Daten nutzen.",
+        "Um den Node an eine feste Stelle zu setzen, damit er beim Aufräumen der Fläche liegen bleibt.",
+        "Um die Ausgabe vor anderen zu verbergen, damit sie in den Executions nicht mehr auftaucht."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-n8-node",
+        "term-n8-execution"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "n8-024",
+      "question": "Wofür verwendet man den Code-Node?",
+      "answer": "Für eigene Logik in JavaScript oder Python, wenn die fertigen Nodes nicht reichen.",
+      "explanation": "Typisch sind Umformungen und Berechnungen über viele Items. Für einfache Feldänderungen genügt der Node Edit Fields.",
+      "choices": [
+        "Für die Anmeldung bei Diensten, weil Zugangsdaten als Code hinterlegt werden müssen.",
+        "Für das Aussehen des Editors, den man mit eigenem CSS und HTML anpassen kann.",
+        "Für den Export des Workflows, der dabei in ein eigenständiges Programm übersetzt wird."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-n8-node",
+        "term-n8-item"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "n8-025",
+      "question": "Was bewirkt die Node-Einstellung Retry On Fail?",
+      "answer": "Schlägt der Node fehl, wird er nach einer Wartezeit erneut ausgeführt.",
+      "explanation": "Sinnvoll bei vorübergehenden Störungen wie Zeitüberschreitungen. Bei falschen Zugangsdaten hilft sie nicht, und bei Aktionen wie Zahlungen oder E-Mails drohen Doppelungen.",
+      "choices": [
+        "Schlägt der Node fehl, startet der gesamte Workflow mit dem Trigger von vorn.",
+        "Schlägt der Node fehl, wird er übersprungen und der Lauf als erfolgreich gewertet.",
+        "Schlägt der Node fehl, probiert n8n andere gespeicherte Zugangsdaten durch."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-n8-node",
+        "term-n8-idempotenz"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "n8-026",
+      "question": "Welche Möglichkeiten bietet die Node-Einstellung On Error?",
+      "answer": "Den Workflow stoppen, einfach weitermachen oder über einen eigenen Fehlerausgang weitermachen.",
+      "explanation": "Die Optionen heißen Stop Workflow, Continue und Continue (using error output). Der Fehlerausgang erlaubt, fehlerhafte Items gesondert zu behandeln, ohne den Rest aufzuhalten.",
+      "choices": [
+        "Den Node löschen, ihn deaktivieren oder ihn durch einen passenden Ersatz austauschen.",
+        "Eine E-Mail senden, ein Ticket anlegen oder die Fehlermeldung in einem Chat des Teams veröffentlichen.",
+        "Den Lauf pausieren, den Workflow von vorn starten oder auf die letzte Version zurückgehen."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-n8-node",
+        "term-n8-item"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "n8-027",
+      "question": "Wie richtet man eine zentrale Fehlerbenachrichtigung ein?",
+      "answer": "Einen Workflow mit Error Trigger anlegen und ihn in den Einstellungen der anderen als Error Workflow wählen.",
+      "explanation": "Er erhält unter anderem den Namen des Workflows, die Fehlermeldung und den letzten Node. Er läuft bei automatischen Ausführungen, nicht beim manuellen Testen. Der Error Workflow muss veröffentlicht sein.",
+      "choices": [
+        "In jedem Workflow am Ende einen E-Mail-Node anhängen, der nach einem Fehler automatisch erreicht wird.",
+        "In den Credentials des Postfachs die Option aktivieren, bei Fehlern in sämtlichen Workflows zu benachrichtigen.",
+        "Einen Schedule Trigger anlegen, der jede Minute alle Workflows startet und ihre Ergebnisse vergleicht."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-n8-errorworkflow",
+        "term-n8-trigger"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "n8-028",
+      "question": "Wozu dient der Node Stop And Error?",
+      "answer": "Er bricht den Lauf bewusst mit einer eigenen Fehlermeldung ab.",
+      "explanation": "Nützlich, wenn Daten zwar technisch ankommen, aber inhaltlich falsch sind, etwa ein leeres Pflichtfeld. Der Error Workflow wird dann ebenfalls ausgelöst.",
+      "choices": [
+        "Er unterdrückt Fehler, damit der Lauf als erfolgreich gilt.",
+        "Er pausiert den Lauf, bis jemand den Fehler behoben hat.",
+        "Er beendet alle gerade laufenden Workflows der Instanz."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-n8-errorworkflow"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "n8-029",
+      "question": "Warum ist Idempotenz bei Automationen wichtig?",
+      "answer": "Weil Wiederholungen und doppelt zugestellte Ereignisse sonst doppelte Einträge oder Nachrichten erzeugen.",
+      "explanation": "Abhilfe: eine eindeutige ID des Ereignisses speichern und vor dem Anlegen prüfen, oder in der Zieltabelle aktualisieren statt neu einfügen.",
+      "choices": [
+        "Weil Workflows sonst bei jedem Lauf langsamer werden, bis der Server irgendwann gar keine Anfragen mehr annehmen kann.",
+        "Weil Zugangsdaten sonst nach wenigen Läufen ablaufen und von Hand erneuert werden müssen.",
+        "Weil Dienste sonst keine Webhooks senden und man auf regelmäßiges Nachfragen umstellen muss."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-n8-idempotenz",
+        "term-n8-webhook"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "n8-030",
+      "question": "Eine API antwortet mit 429. Was ist zu tun?",
+      "answer": "Langsamer anfragen: Pausen einbauen, in Portionen arbeiten und später wiederholen.",
+      "explanation": "429 Too Many Requests bedeutet, dass das Rate Limit erreicht ist. In n8n helfen das Batching im HTTP Request Node oder Loop Over Items mit Wait. Retry On Fail reicht oft nicht, weil es höchstens 5 Sekunden zwischen den Versuchen wartet.",
+      "choices": [
+        "Das Token erneuern und die Anfrage wiederholen, weil die Anmeldung abgelaufen ist.",
+        "Pfad und Methode korrigieren, weil die angefragte Ressource nicht gefunden wurde.",
+        "Das Timeout erhöhen, weil der Server zu lange für seine Antwort braucht."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-n8-ratelimit",
+        "term-n8-api"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "n8-031",
+      "question": "Wozu dient der Node Loop Over Items?",
+      "answer": "Er verarbeitet viele Items in kleineren Portionen nacheinander.",
+      "explanation": "Das braucht man vor allem bei Rate Limits oder großen Datenmengen. Ohne solche Gründe ist keine Schleife nötig, weil Nodes ohnehin jedes Item verarbeiten.",
+      "choices": [
+        "Er wiederholt den gesamten Workflow in einem festen Zeitabstand.",
+        "Er verbindet viele Items zu einem einzigen großen Datensatz.",
+        "Er führt alle Items gleichzeitig auf mehreren Servern aus."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-n8-item",
+        "term-n8-ratelimit"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "n8-032",
+      "question": "Was ist der Unterschied zwischen einem API-Key und OAuth 2.0?",
+      "answer": "Ein API-Key ist ein festes Geheimnis, OAuth vergibt nach Zustimmung begrenzte, ablaufende Tokens.",
+      "explanation": "Bei OAuth legt man Berechtigungen (Scopes) fest und kann den Zugriff einzeln widerrufen. Die Einrichtung ist aufwendiger.",
+      "choices": [
+        "Ein API-Key läuft nach Minuten ab, OAuth vergibt ein Geheimnis, das dauerhaft und vollständig gilt.",
+        "Ein API-Key ist für Menschen gedacht, OAuth ersetzt die Verschlüsselung der Verbindung durch Tokens.",
+        "Ein API-Key braucht die Zustimmung im Browser, OAuth wird als Zeile in die Anfrage-URL geschrieben."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-n8-apikey",
+        "term-n8-oauth"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "n8-033",
+      "question": "Welche Möglichkeiten hat der Webhook-Node, um auf eine Anfrage zu antworten?",
+      "answer": "Sofort, nach dem letzten Node, über den Node Respond to Webhook oder als Stream.",
+      "explanation": "Sofort passt, wenn der Absender nur eine Bestätigung braucht. Mit Respond to Webhook bestimmt man Statuscode und Inhalt selbst. Streaming braucht Nodes, die das unterstützen, etwa den AI Agent.",
+      "choices": [
+        "Sofort, nach einer festen Wartezeit, beim nächsten Aufruf oder als angehängte Datei.",
+        "Über die Test-URL, die Production-URL, die Executions oder den Error Workflow.",
+        "Über den Wait-Node, den Merge-Node, den Filter-Node oder den IF-Node."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-n8-webhook",
+        "term-n8-node"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "n8-034",
+      "question": "Wie schützt man einen öffentlich erreichbaren Webhook?",
+      "answer": "Mit Authentifizierung am Webhook-Node, zum Beispiel einem geheimen Header, und HTTPS.",
+      "explanation": "Der Node bietet unter anderem Basic Auth, Header Auth und JWT. Eine schwer zu erratende URL allein ist kein Schutz, weil URLs in Logs und Verläufen landen können.",
+      "choices": [
+        "Mit einem möglichst langen Namen des Workflows, damit niemand die Adresse erraten kann, der ihn nicht kennt.",
+        "Mit der Test-URL im Dauerbetrieb, weil sie Anfragen von außen nicht annimmt.",
+        "Mit einem Schedule Trigger davor, der den Webhook nur kurz freischaltet."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-n8-webhook"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "n8-035",
+      "question": "Ein Caddy-Proxy gibt nur den Pfad /webhook/* an n8n weiter. Was folgt daraus?",
+      "answer": "Veröffentlichte Webhooks sind von außen erreichbar, Editor und Test-URLs nicht.",
+      "explanation": "Test-URLs beginnen mit /webhook-test/ und passen nicht auf die Regel. Für Tests von außen müsste man sie gezielt freigeben, die Oberfläche bleibt so geschützt.",
+      "choices": [
+        "Alle Webhooks und der Editor sind erreichbar, nur die Credentials bleiben gesperrt.",
+        "Test-URLs sind von außen erreichbar, veröffentlichte Webhooks und der Editor nicht.",
+        "Webhooks funktionieren nur noch, wenn man vorher im Editor angemeldet ist."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-n8-webhook",
+        "term-n8-reverseproxy",
+        "term-n8-publish"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "n8-036",
+      "question": "Wozu dient die Umgebungsvariable N8N_WEBHOOK_URL?",
+      "answer": "Sie nennt n8n die öffentliche Adresse, damit hinter einem Proxy die richtigen Webhook-URLs entstehen.",
+      "explanation": "Ohne sie würde n8n zum Beispiel localhost:5678 anzeigen und bei Diensten registrieren, was von außen nicht erreichbar ist. Früher hieß sie WEBHOOK_URL. Der alte Name ist seit n8n 2.35 veraltet.",
+      "choices": [
+        "Sie legt fest, an welche Adresse n8n eine Meldung schickt, wenn der Aufruf eines Webhooks von außen fehlschlägt.",
+        "Sie sperrt alle Webhooks außer dem angegebenen, damit fremde Anfragen abgewiesen werden.",
+        "Sie bestimmt den Port im Container, auf dem n8n eingehende Verbindungen entgegennimmt."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-n8-webhook",
+        "term-n8-reverseproxy"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "n8-037",
+      "question": "Was passiert, wenn der Encryption Key einer n8n-Instanz verloren geht?",
+      "answer": "Die gespeicherten Credentials lassen sich nicht mehr entschlüsseln und müssen neu angelegt werden.",
+      "explanation": "Deshalb gehört der Schlüssel (N8N_ENCRYPTION_KEY oder die Datei im Datenordner) zum Backup, aber nicht ins Repository.",
+      "choices": [
+        "Die Workflows werden gelöscht, und die Instanz startet mit einer leeren Datenbank neu.",
+        "n8n erzeugt einen neuen Schlüssel und stellt damit alle gespeicherten Credentials automatisch wieder her.",
+        "Es passiert nichts, weil der Schlüssel nur für die Verbindung zum Browser gebraucht wird."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-n8-encryptionkey",
+        "term-n8-credentials"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "n8-038",
+      "question": "Der Schedule Trigger läuft zu einer unerwarteten Uhrzeit. Was prüft man zuerst?",
+      "answer": "Die Zeitzone des Workflows und der Instanz.",
+      "explanation": "Beim Self-Hosting setzt GENERIC_TIMEZONE die Zeitzone, zum Beispiel Europe/Berlin. Ohne Einstellung rechnet n8n mit America/New_York.",
+      "choices": [
+        "Die Sprache des Browsers und des Editors.",
+        "Die Reihenfolge der Nodes auf der Fläche.",
+        "Das Ablaufdatum der gespeicherten API-Keys."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-n8-trigger"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "n8-039",
+      "question": "Wann lohnt sich ein Sub-Workflow?",
+      "answer": "Wenn mehrere Workflows dieselben Schritte brauchen oder ein Ablauf zu unübersichtlich wird.",
+      "explanation": "Der Aufruf erfolgt über den Node Execute Sub-workflow. Änderungen an den gemeinsamen Schritten pflegt man dann an einer Stelle.",
+      "choices": [
+        "Wenn ein Workflow schneller laufen soll, weil Sub-Workflows die Daten nicht kopieren müssen.",
+        "Wenn Zugangsdaten fehlen, weil ein Sub-Workflow ohne Credentials auf Dienste zugreifen darf.",
+        "Wenn ein Trigger ausfällt, weil der Sub-Workflow dann selbstständig als Ersatz anspringt."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-n8-subworkflow",
+        "term-n8-workflow"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "n8-040",
+      "question": "Was unterscheidet den AI Agent Node von einem festen Workflow?",
+      "answer": "Das Sprachmodell entscheidet selbst, welche Werkzeuge es in welcher Reihenfolge nutzt.",
+      "explanation": "Man schließt ein Chat-Modell, Werkzeuge und bei Bedarf einen Speicher (Memory) an. Das Ergebnis ist weniger vorhersagbar, deshalb Rechte begrenzen und heikle Aktionen freigeben lassen.",
+      "choices": [
+        "Der Ablauf ist genau festgelegt und liefert bei gleicher Eingabe das gleiche Ergebnis.",
+        "Der Agent schreibt den Workflow bei jedem Lauf neu und speichert ihn als neue Version.",
+        "Der Agent läuft ohne Sprachmodell und wählt Werkzeuge anhand fester Regeln aus."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-n8-agent",
+        "term-n8-workflow"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "n8-041",
+      "question": "Worin unterscheiden sich die Abrechnungseinheiten von Zapier und n8n Cloud?",
+      "answer": "Zapier zählt ausgeführte Aktionen als Tasks, n8n Cloud zählt den ganzen Lauf als eine Execution.",
+      "explanation": "Bei langen Workflows macht das viel aus. Make rechnet in Credits, die meist je ausgeführtem Modul anfallen. Preise ändern sich oft, vor einer Entscheidung beim Anbieter prüfen.",
+      "choices": [
+        "Zapier zählt den ganzen Lauf als eine Execution, n8n Cloud zählt jede einzelne Aktion als Task.",
+        "Zapier berechnet die übertragenen Gigabyte, n8n Cloud die Anzahl der gespeicherten Workflows.",
+        "Zapier verlangt Geld je angebundenem Dienst, n8n Cloud je Person mit Zugang zum Editor."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-n8-execution",
+        "term-n8-workflow"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "n8-042",
+      "question": "Wie heißen die Automationen bei Zapier und bei Make?",
+      "answer": "Bei Zapier Zaps, bei Make Scenarios.",
+      "explanation": "In n8n heißen sie Workflows. Make hieß früher Integromat. Beide sind reine Cloud-Dienste, n8n lässt sich auch selbst hosten.",
+      "choices": [
+        "Bei Zapier Flows, bei Make Recipes.",
+        "Bei Zapier Scenarios, bei Make Zaps.",
+        "Bei Zapier Pipelines, bei Make Actions."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-n8-workflow",
+        "term-n8-selfhost"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "n8-054",
+      "question": "Welche Nodes teilen eine Liste in einzelne Items auf und fassen Items wieder zusammen?",
+      "answer": "Split Out teilt auf, Aggregate fasst zusammen.",
+      "explanation": "Liefert eine API ein Item mit einer Liste von Bestellungen, macht Split Out daraus je Bestellung ein Item. Aggregate sammelt Felder vieler Items wieder in einem.",
+      "choices": [
+        "Aggregate teilt auf, Split Out fasst zusammen.",
+        "Switch teilt auf, Merge fasst wieder zusammen.",
+        "Filter teilt auf, Edit Fields fasst zusammen."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-n8-item",
+        "term-n8-node"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "n8-055",
+      "question": "Wie greift man in einer Expression auf Daten eines früheren Nodes zu, der nicht direkt davor liegt?",
+      "answer": "Über den Namen des Nodes, zum Beispiel $('Webhook').item.json.body.email.",
+      "explanation": "$json meint die Daten aus dem direkt vorherigen Node. Der Webhook-Node legt die gesendeten Daten unter body ab. Mit $('Name') wählt man einen anderen, .item liefert das zum aktuellen Item gehörende. Wird der Node umbenannt, sollte man die Expressions prüfen.",
+      "choices": [
+        "Über die Position des Nodes, zum Beispiel $node[1].previous.data.email.",
+        "Über eine globale Variable, zum Beispiel $global.webhook.body.email.",
+        "Über $json mit Zähler, zum Beispiel $json.previous(2).fields.email."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-n8-expression",
+        "term-n8-item",
+        "term-n8-node"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "n8-056",
+      "question": "Wie untersucht man einen fehlgeschlagenen Lauf am besten?",
+      "answer": "Die Execution öffnen und ihre Daten in den Editor laden, um den Fehler damit nachzustellen.",
+      "explanation": "In der Liste der Executions gibt es dafür Debug in editor. Selbst gehostet muss die Community Edition dafür registriert sein. Die Daten werden angepinnt, sodass man den Workflow korrigieren und mit denselben Eingaben testen kann. Ein Lauf lässt sich auch erneut ausführen.",
+      "choices": [
+        "Den Workflow neu veröffentlichen und abwarten, ob derselbe Fehler beim nächsten Ereignis wieder auftritt.",
+        "Den fehlerhaften Node deaktivieren und die Daten der folgenden Schritte von Hand nachtragen.",
+        "Die Datenbank der Instanz öffnen und den gespeicherten Lauf dort direkt per SQL korrigieren."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-n8-execution",
+        "term-n8-workflow"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "n8-057",
+      "question": "Eine API liefert nur 100 von 500 Einträgen. Woran liegt das meist?",
+      "answer": "An der Pagination: Die weiteren Seiten muss man gezielt nachladen.",
+      "explanation": "Je nach API über Seitenzahl, Offset, Cursor oder einen Link zur nächsten Seite. Der HTTP Request Node hat dafür eine Option Pagination.",
+      "choices": [
+        "Am Rate Limit: Nach 100 Einträgen lehnt die API jede weitere Anfrage ab.",
+        "An den Rechten: Der API-Key darf die übrigen 400 Einträge nicht lesen.",
+        "Am Timeout: Die Verbindung bricht ab, bevor die Liste vollständig ankommt."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-n8-pagination",
+        "term-n8-api"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "n8-058",
+      "question": "Was ist der Unterschied zwischen den Statuscodes 401, 403 und 429?",
+      "answer": "401: nicht angemeldet, 403: keine Berechtigung, 429: zu viele Anfragen.",
+      "explanation": "Das bestimmt die Reaktion: bei 401 Zugangsdaten prüfen, bei 403 Rechte oder Scopes, bei 429 langsamer anfragen. Fehler ab 500 liegen beim Server.",
+      "choices": [
+        "401: keine Berechtigung, 403: nicht gefunden, 429: Server ausgefallen.",
+        "401: Anfrage fehlerhaft, 403: nicht angemeldet, 429: Zeit abgelaufen.",
+        "401: zu viele Anfragen, 403: keine Berechtigung, 429: nicht angemeldet."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-n8-api",
+        "term-n8-ratelimit"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "n8-059",
+      "question": "Ein AI Agent liest eingehende E-Mails und darf selbst antworten. Wie begrenzt man das Risiko einer Prompt Injection?",
+      "answer": "Dem Agenten wenige Rechte geben und heikle Aktionen vorher von einem Menschen freigeben lassen.",
+      "explanation": "Der Inhalt einer E-Mail ist fremder Text und kann Anweisungen enthalten. Anweisungen im System-Prompt allein halten das nicht sicher auf.",
+      "choices": [
+        "Im System-Prompt verbieten, auf Anweisungen zu hören, und dem Agenten dann alle Werkzeuge freigeben.",
+        "Das Postfach per HTTPS abrufen, damit manipulierte Inhalte den Agenten gar nicht erst erreichen.",
+        "Ein größeres Sprachmodell wählen, weil dieses fremde Anweisungen zuverlässig als solche erkennt."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-n8-promptinjection",
+        "term-n8-agent"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "n8-061",
+      "question": "Du sollst einen Prozess automatisieren. Womit fängst du an?",
+      "answer": "Den Ablauf samt Ausnahmen verstehen und klären, ob sich die Automation lohnt.",
+      "explanation": "Danach klein anfangen, mit Testdaten prüfen, Fehlerfälle und Benachrichtigung einplanen und dokumentieren, wer sich kümmert. Seltene oder ständig wechselnde Abläufe bleiben oft besser manuell.",
+      "choices": [
+        "Das passende Tool wählen und den Prozess so anpassen, dass er zu dessen Nodes passt.",
+        "Möglichst alle Schritte sofort bauen und die Ausnahmen im laufenden Betrieb sammeln.",
+        "Einen AI Agent einsetzen, der den Ablauf selbst herausfindet und laufend verbessert."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-n8-workflow"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "n8-043",
+      "question": "Wie skaliert man n8n, wenn eine Instanz die Läufe nicht mehr schafft?",
+      "answer": "Mit dem Queue Mode: Worker führen die Läufe aus, Redis verwaltet die Warteschlange.",
+      "explanation": "Die Hauptinstanz nimmt Trigger und Webhooks an und verteilt die Arbeit. Dazu gehört eine Datenbank wie PostgreSQL, die alle gemeinsam nutzen.",
+      "choices": [
+        "Mit mehreren Editoren: Jede Person öffnet n8n selbst, der Browser führt die Läufe aus.",
+        "Mit längeren Zeitplänen: Trigger laufen seltener, Webhooks werden abgeschaltet.",
+        "Mit Kopien der Datenordner: Jede Instanz arbeitet unabhängig auf demselben Webhook."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-n8-queuemode",
+        "term-n8-execution"
+      ],
+      "section": "level3"
+    },
+    {
+      "id": "n8-044",
+      "question": "Welche Datenbank nutzt n8n standardmäßig, und was wird für den Teambetrieb empfohlen?",
+      "answer": "Standard ist SQLite, für Team- und Produktivbetrieb wird PostgreSQL empfohlen.",
+      "explanation": "SQLite ist eine Datei im Datenordner und für eine kleine Instanz bequem. Bei vielen gleichzeitigen Läufen und im Queue Mode ist PostgreSQL die richtige Wahl.",
+      "choices": [
+        "Standard ist PostgreSQL, für Team- und Produktivbetrieb wird SQLite empfohlen.",
+        "Standard ist MongoDB, für Team- und Produktivbetrieb wird Redis empfohlen.",
+        "Standard ist MySQL, für Team- und Produktivbetrieb wird MariaDB empfohlen."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-n8-queuemode"
+      ],
+      "section": "level3"
+    },
+    {
+      "id": "n8-045",
+      "question": "Was gehört in ein vollständiges Backup einer selbst gehosteten n8n-Instanz?",
+      "answer": "Die Datenbank, der Datenordner .n8n, der Encryption Key und die Konfiguration.",
+      "explanation": "Zur Konfiguration gehören zum Beispiel docker-compose.yml und .env. Das Backup enthält Geheimnisse und gehört an einen geschützten Ort. Ob es funktioniert, zeigt erst eine Wiederherstellung. Bei SQLite liegt die Datenbank im Datenordner, PostgreSQL sichert man extra.",
+      "choices": [
+        "Die exportierten Workflows, Screenshots der Nodes und die Liste der Trigger.",
+        "Das Docker-Image, der Browserverlauf und die Zugriffslogs des Proxys.",
+        "Die Test-URLs, die angepinnten Daten und die Einstellungen des Editors."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-n8-encryptionkey",
+        "term-n8-selfhost"
+      ],
+      "section": "level3"
+    },
+    {
+      "id": "n8-046",
+      "question": "Mit welchem Befehl der n8n-CLI exportiert man alle Workflows?",
+      "answer": "n8n export:workflow --all",
+      "explanation": "In Docker ruft man ihn im Container auf, etwa mit docker exec. Mit --output schreibt er in eine Datei. Für Zugangsdaten gibt es export:credentials.",
+      "choices": [
+        "n8n workflow:export --all",
+        "n8n backup --workflows",
+        "n8n export --all-workflows"
+      ],
+      "typedAnswers": [
+        "n8n export:workflow --all",
+        "n8n export:workflow --all --output=workflows.json",
+        "n8n export:workflow --all --output=n8n-workflows.json",
+        "n8n export:workflow --backup --output=backups/latest/",
+        "n8n export:workflow --all --output=backups/latest/file.json",
+        "n8n export:workflow --backup"
+      ],
+      "terms": [
+        "term-n8-workflow"
+      ],
+      "section": "level3"
+    },
+    {
+      "id": "n8-047",
+      "question": "Warum läuft der Code des Code-Nodes in einem Task Runner?",
+      "answer": "Um ihn von n8n abzuschotten, damit er nicht ohne Weiteres auf Interna und Geheimnisse zugreift.",
+      "explanation": "Seit n8n 2.0 sind Task Runner Standard. Wirklich getrennt läuft der Code erst im External Mode in einem eigenen Container, den die Doku für den Produktivbetrieb empfiehlt. Der Zugriff auf Umgebungsvariablen ist in der Voreinstellung gesperrt.",
+      "choices": [
+        "Um ihn im Browser auszuführen, damit der Server bei der Verarbeitung großer Datenmengen entlastet wird.",
+        "Um ihn vorab zu übersetzen, damit Fehler schon beim Speichern des Workflows auffallen.",
+        "Um ihn öffentlich bereitzustellen, damit andere Dienste die Funktion direkt aufrufen."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-n8-taskrunner"
+      ],
+      "section": "level3"
+    },
+    {
+      "id": "n8-048",
+      "question": "Worauf achtet man bei Community Nodes?",
+      "answer": "Herkunft und Pflege prüfen, weil das Paket fremden Code in die eigene Instanz bringt.",
+      "explanation": "Seit n8n 3 werden nicht verifizierte Pakete in der Voreinstellung nicht geladen. Wer sie braucht, setzt N8N_UNVERIFIED_PACKAGES_ENABLED bewusst auf true.",
+      "choices": [
+        "Auf die Download-Zahl achten, weil n8n beliebte Pakete automatisch als verifiziert einstuft.",
+        "Auf die Lizenz achten, weil Community Nodes abgeschottet von der Instanz laufen.",
+        "Auf die Version achten, weil das Paket zwar Daten sieht, aber keine Zugangsdaten bekommt."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-n8-communitynode",
+        "term-n8-node"
+      ],
+      "section": "level3"
+    },
+    {
+      "id": "n8-049",
+      "question": "Wie prüft ein Workflow, ob ein Webhook-Aufruf wirklich vom erwarteten Dienst kommt?",
+      "answer": "Er berechnet die Signatur über den Rohdaten mit dem gemeinsamen Geheimnis und vergleicht sie.",
+      "explanation": "Viele Anbieter wie GitHub oder Stripe schicken die Signatur in einem Header mit. Wichtig ist der unveränderte Body (Raw Body), sonst stimmt der Wert nicht.",
+      "choices": [
+        "Er liest den Absendernamen aus dem Body und vergleicht ihn mit dem erwarteten Namen des jeweiligen Anbieters.",
+        "Er prüft den User-Agent der Anfrage und lehnt ab, was nicht nach dem Anbieter aussieht.",
+        "Er ruft die Test-URL beim Anbieter auf und wartet, bis dieser die Anfrage wiederholt."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-n8-signatur",
+        "term-n8-webhook"
+      ],
+      "section": "level3"
+    },
+    {
+      "id": "n8-050",
+      "question": "Wie ist n8n lizenziert?",
+      "answer": "Unter der Sustainable Use License: Der Code ist einsehbar, kommerzielle Nutzung und Weitergabe sind eingeschränkt.",
+      "explanation": "Die Nutzung für eigene interne Zwecke und private Projekte ist erlaubt. n8n als eigenen Dienst zu verkaufen ist es nicht. Man spricht von Fair-Code, nicht von Open Source nach OSI-Definition.",
+      "choices": [
+        "Unter der MIT-Lizenz: Der Code ist frei, man darf ihn ohne Einschränkung als eigenen Dienst verkaufen.",
+        "Unter der GPL: Der Code ist frei, jeder damit gebaute Workflow muss veröffentlicht werden.",
+        "Proprietär: Der Code ist geschlossen, das Self-Hosting ist an ein bezahltes Abo gebunden."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-n8-faircode",
+        "term-n8-selfhost"
+      ],
+      "section": "level3"
+    },
+    {
+      "id": "n8-051",
+      "question": "Was ist vor einem Update einer selbst gehosteten Instanz auf eine neue Hauptversion wichtig?",
+      "answer": "Backup erstellen, Breaking Changes lesen und im Migration Report die betroffenen Workflows prüfen.",
+      "explanation": "Beim Wechsel auf n8n 3 gibt es keinen Weg zurück außer der Wiederherstellung. Wer die Image-Version festschreibt statt latest zu nutzen, entscheidet selbst, wann er wechselt.",
+      "choices": [
+        "Workflows als JSON exportieren, das neue Image ziehen und bei Problemen zum alten Image zurückwechseln.",
+        "Das neue Image ziehen und danach den Migration Report in der neuen Version abarbeiten.",
+        "Die Workflows deaktivieren, aktualisieren und nach dem ersten Start wieder veröffentlichen."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-n8-selfhost",
+        "term-n8-node"
+      ],
+      "section": "level3"
+    },
+    {
+      "id": "n8-052",
+      "question": "Welcher Weg zum Selbstbetrieb wird seit n8n 3 nicht mehr unterstützt?",
+      "answer": "Die Installation mit npm oder npx.",
+      "explanation": "Selbst gehostet läuft n8n jetzt über Container, zum Beispiel mit Docker, Docker Compose oder Helm auf Kubernetes. Zum Ausprobieren gibt es ein Setup-Skript. Ebenfalls entfernt wurden alte Nodes wie Cron, Interval und Function, ersetzt durch Schedule Trigger und Code.",
+      "choices": [
+        "Der Betrieb mit Docker Compose.",
+        "Der Betrieb hinter einem Reverse Proxy.",
+        "Der Betrieb mit einer PostgreSQL-Datenbank."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-n8-selfhost"
+      ],
+      "section": "level3"
+    },
+    {
+      "id": "n8-053",
+      "question": "Wie wiederholt man Anfragen an eine überlastete API schonend?",
+      "answer": "Mit wachsenden Abständen und einer Obergrenze für die Versuche.",
+      "explanation": "Das heißt Exponential Backoff. Nennt die API im Header Retry-After eine Wartezeit, hält man sich daran. Danach den Fehler melden statt endlos zu wiederholen. In n8n baut man das selbst, etwa mit einer Schleife und dem Wait-Node. Der HTTP Request Node wertet Retry-After nicht automatisch aus.",
+      "choices": [
+        "Sofort und ohne Pause, so oft, bis eine Antwort ankommt.",
+        "Mit mehreren API-Keys, die man im Wechsel verwendet.",
+        "Mit immer kürzeren Abständen, je öfter es misslingt."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-n8-backoff",
+        "term-n8-ratelimit"
+      ],
+      "section": "level3"
+    },
+    {
+      "id": "n8-060",
+      "question": "Worauf achtet man beim Datenschutz, wenn Workflows personenbezogene Daten verarbeiten?",
+      "answer": "Nur Nötiges verarbeiten, gespeicherte Läufe zeitlich begrenzen und die beteiligten Dienste prüfen.",
+      "explanation": "Executions speichern die verarbeiteten Daten mit. Man stellt ein, was gespeichert und wann es gelöscht wird. Gehen Daten an fremde Dienste oder KI-Anbieter, braucht es eine Rechtsgrundlage und oft einen Vertrag zur Auftragsverarbeitung.",
+      "choices": [
+        "Workflows privat halten, den Editor mit Passwort schützen und alle Läufe als Nachweis aufbewahren.",
+        "Die Instanz selbst hosten, regelmäßig sichern und angebundene Dienste ohne weitere Prüfung nutzen.",
+        "Daten verschlüsselt übertragen, Zugangsdaten sicher ablegen und alle Felder für später mitspeichern."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-n8-execution",
+        "term-n8-selfhost"
+      ],
+      "section": "level3"
+    }
+  ],
+  "terms": [
+    {
+      "id": "term-n8-workflow",
+      "term": "Workflow",
+      "definition": "Abfolge von verbundenen Schritten, die eine Aufgabe automatisch erledigt. In n8n besteht er aus Nodes und den Verbindungen dazwischen.",
+      "section": "basics"
+    },
+    {
+      "id": "term-n8-node",
+      "term": "Node",
+      "definition": "Einzelner Baustein eines Workflows. Er startet ihn, holt, verändert oder verschickt Daten.",
+      "section": "basics"
+    },
+    {
+      "id": "term-n8-trigger",
+      "term": "Trigger",
+      "definition": "Das Ereignis, das einen Workflow startet, zum Beispiel eine Uhrzeit, ein Webhook oder eine neue E-Mail. In n8n gibt es dafür eigene Trigger-Nodes.",
+      "section": "basics"
+    },
+    {
+      "id": "term-n8-webhook",
+      "term": "Webhook",
+      "definition": "Eine Adresse, an die ein anderer Dienst eine HTTP-Anfrage schickt, sobald dort etwas passiert.",
+      "section": "basics"
+    },
+    {
+      "id": "term-n8-api",
+      "term": "API",
+      "definition": "Schnittstelle, über die Programme Daten austauschen und Funktionen eines Dienstes nutzen.",
+      "section": "basics"
+    },
+    {
+      "id": "term-n8-credentials",
+      "term": "Credentials",
+      "definition": "Gespeicherte Zugangsdaten wie API-Key, Passwort oder OAuth-Token. n8n legt sie verschlüsselt ab und die Nodes greifen darauf zu.",
+      "section": "basics"
+    },
+    {
+      "id": "term-n8-selfhost",
+      "term": "Self-Hosting",
+      "definition": "Eine Software auf einem eigenen oder gemieteten Server betreiben, statt den Cloud-Dienst des Anbieters zu nutzen.",
+      "section": "basics"
+    },
+    {
+      "id": "term-n8-execution",
+      "term": "Execution",
+      "definition": "Ein einzelner Durchlauf eines Workflows. In der Liste der Executions sieht man Status, Zeitpunkt und Daten.",
+      "section": "level1"
+    },
+    {
+      "id": "term-n8-item",
+      "term": "Item",
+      "definition": "Ein einzelner Datensatz, den ein Node an den nächsten weitergibt. Die Daten stehen unter dem Schlüssel json, Dateien unter binary.",
+      "section": "level1"
+    },
+    {
+      "id": "term-n8-expression",
+      "term": "Expression",
+      "definition": "Kleiner JavaScript-Ausdruck in doppelten geschweiften Klammern, mit dem ein Feld Werte aus früheren Schritten übernimmt.",
+      "section": "level1"
+    },
+    {
+      "id": "term-n8-polling",
+      "term": "Polling",
+      "definition": "In festen Abständen bei einem Dienst nachfragen, ob es etwas Neues gibt.",
+      "section": "level1"
+    },
+    {
+      "id": "term-n8-cron",
+      "term": "Cron-Ausdruck",
+      "definition": "Kurze Schreibweise für Zeitpläne mit fünf Feldern: Minute, Stunde, Tag des Monats, Monat, Wochentag. n8n akzeptiert zusätzlich ein Sekundenfeld, das dann vorne steht.",
+      "section": "level1"
+    },
+    {
+      "id": "term-n8-apikey",
+      "term": "API-Key",
+      "definition": "Geheime Zeichenfolge, mit der sich ein Programm bei einer API ausweist.",
+      "section": "level1"
+    },
+    {
+      "id": "term-n8-publish",
+      "term": "Publish",
+      "definition": "Eine Version des Workflows live schalten. Erst dann reagieren seine Trigger im Produktivbetrieb.",
+      "section": "level1"
+    },
+    {
+      "id": "term-n8-subworkflow",
+      "term": "Sub-Workflow",
+      "definition": "Workflow, der von einem anderen aufgerufen wird. So lassen sich wiederkehrende Schritte an einer Stelle pflegen.",
+      "section": "level2"
+    },
+    {
+      "id": "term-n8-errorworkflow",
+      "term": "Error Workflow",
+      "definition": "Eigener Workflow mit Error Trigger, der startet, wenn ein anderer Workflow bei einem automatischen Lauf fehlschlägt.",
+      "section": "level2"
+    },
+    {
+      "id": "term-n8-ratelimit",
+      "term": "Rate Limit",
+      "definition": "Obergrenze, wie viele Anfragen eine API in einem Zeitraum annimmt. Wird sie überschritten, antwortet sie meist mit 429.",
+      "section": "level2"
+    },
+    {
+      "id": "term-n8-oauth",
+      "term": "OAuth 2.0",
+      "definition": "Verfahren, mit dem eine Anwendung begrenzten Zugriff auf ein Konto bekommt, ohne das Passwort zu kennen.",
+      "section": "level2"
+    },
+    {
+      "id": "term-n8-idempotenz",
+      "term": "Idempotenz",
+      "definition": "Eine Aktion mehrfach auszuführen hat dasselbe Ergebnis wie einmal. Wichtig, wenn Schritte wiederholt werden.",
+      "section": "level2"
+    },
+    {
+      "id": "term-n8-encryptionkey",
+      "term": "Encryption Key",
+      "definition": "Schlüssel, mit dem n8n die gespeicherten Credentials verschlüsselt. Er lässt sich über N8N_ENCRYPTION_KEY festlegen.",
+      "section": "level2"
+    },
+    {
+      "id": "term-n8-reverseproxy",
+      "term": "Reverse Proxy",
+      "definition": "Server vor der Anwendung, der Anfragen annimmt, HTTPS übernimmt und sie intern weiterleitet, zum Beispiel Caddy.",
+      "section": "level2"
+    },
+    {
+      "id": "term-n8-agent",
+      "term": "AI Agent",
+      "definition": "Node, bei dem ein Sprachmodell selbst entscheidet, welche der angeschlossenen Werkzeuge es nutzt, um eine Aufgabe zu lösen.",
+      "section": "level2"
+    },
+    {
+      "id": "term-n8-queuemode",
+      "term": "Queue Mode",
+      "definition": "Betriebsart zum Skalieren: Eine Hauptinstanz nimmt Aufträge an, Worker führen sie aus, Redis verwaltet die Warteschlange.",
+      "section": "level3"
+    },
+    {
+      "id": "term-n8-taskrunner",
+      "term": "Task Runner",
+      "definition": "Eigener Prozess oder Container, in dem n8n den Code aus dem Code-Node ausführt.",
+      "section": "level3"
+    },
+    {
+      "id": "term-n8-communitynode",
+      "term": "Community Node",
+      "definition": "Von Dritten veröffentlichtes Zusatzpaket mit weiteren Nodes. Es läuft mit Zugriff auf die Instanz und sollte geprüft werden.",
+      "section": "level3"
+    },
+    {
+      "id": "term-n8-signatur",
+      "term": "Webhook-Signatur",
+      "definition": "Prüfwert, den der Absender mit einem gemeinsamen Geheimnis berechnet, oft per HMAC. Der Empfänger rechnet nach und erkennt gefälschte Anfragen.",
+      "section": "level3"
+    },
+    {
+      "id": "term-n8-faircode",
+      "term": "Fair-Code",
+      "definition": "Modell, bei dem der Quellcode einsehbar ist, die Lizenz aber die kommerzielle Nutzung einschränkt.",
+      "section": "level3"
+    },
+    {
+      "id": "term-n8-backoff",
+      "term": "Exponential Backoff",
+      "definition": "Wiederholungen mit wachsendem Abstand, zum Beispiel nach 1, 2, 4 und 8 Sekunden.",
+      "section": "level3"
+    },
+    {
+      "id": "term-n8-pagination",
+      "term": "Pagination",
+      "definition": "Eine API liefert große Ergebnismengen seitenweise. Weitere Seiten holt man mit zusätzlichen Anfragen.",
+      "section": "level2"
+    },
+    {
+      "id": "term-n8-promptinjection",
+      "term": "Prompt Injection",
+      "definition": "Angriff, bei dem Text in den Eingaben eines Sprachmodells als Anweisung wirkt, zum Beispiel in einer E-Mail oder auf einer Webseite.",
+      "section": "level2"
+    }
+  ]
+}

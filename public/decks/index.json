@@ -72,6 +72,13 @@
       "category": "stack"
     },
     {
+      "id": "n8n",
+      "title": "n8n & Automation",
+      "description": "Workflows, Trigger, Webhooks, Fehlerbehandlung und Betrieb von n8n, dazu Grundbegriffe der Automation und der Vergleich mit Zapier und Make.",
+      "file": "n8n.json",
+      "category": "stack"
+    },
+    {
       "id": "web-basics",
       "title": "Wie das Web funktioniert",
       "description": "Was passiert bei einer URL-Eingabe: DNS, Client und Server, HTTP und HTTPS, Browser-Rendering, Cookies, Caching und Verbindungsaufbau.",
