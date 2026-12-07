@@ -79,6 +79,13 @@
       "category": "stack"
     },
     {
+      "id": "terminal",
+      "title": "Terminal",
+      "description": "Navigieren, Dateien, Rechte, Prozesse, Pipes und SSH: die Befehle der Linux-Shell, wie man sie lokal und auf einem Server braucht.",
+      "file": "terminal.json",
+      "category": "stack"
+    },
+    {
       "id": "web-basics",
       "title": "Wie das Web funktioniert",
       "description": "Was passiert bei einer URL-Eingabe: DNS, Client und Server, HTTP und HTTPS, Browser-Rendering, Cookies, Caching und Verbindungsaufbau.",

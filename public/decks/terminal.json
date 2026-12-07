@@ -1,0 +1,1279 @@
+{
+  "version": 2,
+  "id": "terminal",
+  "title": "Terminal",
+  "description": "Navigieren, Dateien, Rechte, Prozesse, Pipes und SSH: die Befehle der Linux-Shell, wie man sie lokal und auf einem Server braucht.",
+  "language": "de",
+  "reviewedAt": "2026-12-07",
+  "cards": [
+    {
+      "id": "tm-001",
+      "question": "Wofür verwendet man das Terminal in der Entwicklung?",
+      "answer": "Um Programme und Werkzeuge per Textbefehl zu steuern, lokal und auf Servern.",
+      "explanation": "Git, npm, Docker oder Django werden meist so bedient. Auf einem Server ohne grafische Oberfläche ist das Terminal der normale Zugang.",
+      "choices": [
+        "Um Webseiten so zu sehen, wie sie bei den Besuchern im Browser erscheinen.",
+        "Um Änderungen am Code automatisch zu speichern und versionieren zu lassen.",
+        "Um Programme grafisch zusammenzuklicken, ohne dass man Befehle kennen muss."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-tm-terminal"
+      ],
+      "section": "basics"
+    },
+    {
+      "id": "tm-002",
+      "question": "Welche Vorteile hat die Arbeit im Terminal?",
+      "answer": "Befehle lassen sich wiederholen, kombinieren und in Skripten automatisieren.",
+      "explanation": "Außerdem funktioniert es über eine schmale Verbindung auf entfernten Rechnern und ist gut dokumentierbar: Man kann Befehle einfach weitergeben.",
+      "choices": [
+        "Befehle werden vor dem Ausführen geprüft und lassen sich danach rückgängig machen.",
+        "Befehle sehen auf jedem Betriebssystem und in jeder Shell genau gleich aus.",
+        "Programme laufen darin schneller, weil das Betriebssystem ihnen Vorrang gibt."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-tm-terminal"
+      ],
+      "section": "basics"
+    },
+    {
+      "id": "tm-003",
+      "question": "Welche Risiken und Grenzen hat das Terminal?",
+      "answer": "Man muss Befehle kennen, und manche löschen oder überschreiben ohne Rückfrage.",
+      "explanation": "Vor dem Ausführen lohnt ein Blick auf den Pfad. Befehle aus dem Internet sollte man verstehen, bevor man sie einfügt, besonders mit sudo.",
+      "choices": [
+        "Man kann damit Programme steuern, die keine grafische Oberfläche mitbringen, andere nicht.",
+        "Befehle wirken erst nach einem Neustart, deshalb fallen Fehler spät auf.",
+        "Es funktioniert ohne Internetverbindung nicht, weil Befehle online geprüft werden."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-tm-terminal"
+      ],
+      "section": "basics"
+    },
+    {
+      "id": "tm-004",
+      "question": "Was ist der Unterschied zwischen Terminal und Shell?",
+      "answer": "Das Terminal ist das Fenster, die Shell ist das Programm darin, das Befehle ausführt.",
+      "explanation": "In einem Terminal wie Windows Terminal können verschiedene Shells laufen, etwa PowerShell oder Git Bash.",
+      "choices": [
+        "Die Shell ist das Fenster, das Terminal ist das Programm darin, das Befehle ausführt.",
+        "Das Terminal gehört zu Windows, die Shell ist der Name dafür unter Linux und macOS.",
+        "Das Terminal arbeitet lokal, die Shell wird für Verbindungen zu Servern verwendet."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-tm-terminal",
+        "term-tm-shell"
+      ],
+      "section": "basics"
+    },
+    {
+      "id": "tm-005",
+      "question": "Wie ist ein typischer Befehl aufgebaut, zum Beispiel ls -l /var?",
+      "answer": "Befehl, dann Optionen, dann Argumente wie ein Pfad.",
+      "explanation": "ls ist der Befehl, -l eine Option für die ausführliche Liste und /var das Argument, also der Ordner. Mehrere kurze Optionen lassen sich oft zusammenschreiben, etwa -la.",
+      "choices": [
+        "Pfad, dann Befehl, dann das Ergebnis, das man erwartet.",
+        "Optionen, dann Befehl, dann Argumente wie ein Pfad.",
+        "Argument, dann Befehl, dann Optionen zum Speichern."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-tm-option",
+        "term-tm-path"
+      ],
+      "section": "basics"
+    },
+    {
+      "id": "tm-006",
+      "question": "Was ist der Unterschied zwischen einem absoluten und einem relativen Pfad?",
+      "answer": "Ein absoluter beginnt an der Wurzel, ein relativer beim aktuellen Ordner.",
+      "explanation": "/home/anna/projekt ist absolut. projekt/src ist relativ und meint je nach Standort etwas anderes. .. steht für den übergeordneten Ordner.",
+      "choices": [
+        "Ein absoluter beginnt beim aktuellen Ordner, ein relativer an der Wurzel.",
+        "Ein absoluter zeigt auf Ordner, ein relativer zeigt auf einzelne Dateien.",
+        "Ein absoluter gilt unter Linux, ein relativer ist die Windows-Schreibweise."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-tm-path",
+        "term-tm-cwd"
+      ],
+      "section": "basics"
+    },
+    {
+      "id": "tm-007",
+      "question": "Welcher Befehl zeigt an, in welchem Ordner man gerade ist?",
+      "answer": "pwd",
+      "explanation": "pwd steht für print working directory.",
+      "choices": [
+        "cwd",
+        "dir",
+        "path"
+      ],
+      "typedAnswers": [
+        "pwd"
+      ],
+      "terms": [
+        "term-tm-cwd"
+      ],
+      "section": "basics"
+    },
+    {
+      "id": "tm-008",
+      "question": "Welcher Befehl listet den Inhalt des aktuellen Ordners auf?",
+      "answer": "ls",
+      "explanation": "In PowerShell funktioniert ls als Kurzform für Get-ChildItem, in der Windows-Eingabeaufforderung heißt der Befehl dir.",
+      "choices": [
+        "cat",
+        "cd",
+        "list"
+      ],
+      "typedAnswers": [
+        "ls",
+        "dir",
+        "ls -l",
+        "ls -a",
+        "ls -la",
+        "ls -al",
+        "ls ."
+      ],
+      "terms": [
+        "term-tm-cwd"
+      ],
+      "section": "basics"
+    },
+    {
+      "id": "tm-009",
+      "question": "Welcher Befehl wechselt in den Ordner projekt?",
+      "answer": "cd projekt",
+      "explanation": "cd steht für change directory.",
+      "choices": [
+        "open projekt",
+        "go projekt",
+        "dir projekt"
+      ],
+      "typedAnswers": [
+        "cd projekt",
+        "cd ./projekt",
+        "cd projekt/",
+        "cd ./projekt/"
+      ],
+      "terms": [
+        "term-tm-cwd",
+        "term-tm-path"
+      ],
+      "section": "basics"
+    },
+    {
+      "id": "tm-010",
+      "question": "Wie wechselt man in den übergeordneten Ordner?",
+      "answer": "cd ..",
+      "explanation": "Zwei Punkte stehen für den Ordner darüber, ein Punkt für den aktuellen.",
+      "choices": [
+        "cd .",
+        "cd /",
+        "cd -"
+      ],
+      "typedAnswers": [
+        "cd ..",
+        "cd ../"
+      ],
+      "terms": [
+        "term-tm-path"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "tm-011",
+      "question": "Wie legt man einen Ordner namens src an?",
+      "answer": "mkdir src",
+      "explanation": "mkdir steht für make directory.",
+      "choices": [
+        "touch src",
+        "rmdir src",
+        "cd src"
+      ],
+      "typedAnswers": [
+        "mkdir src",
+        "mkdir ./src",
+        "mkdir src/",
+        "mkdir -p src",
+        "md src"
+      ],
+      "terms": [
+        "term-tm-path"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "tm-012",
+      "question": "Wie legt man mit einem Befehl verschachtelte Ordner wie a/b/c an?",
+      "answer": "mkdir -p a/b/c",
+      "explanation": "Die Option -p legt fehlende übergeordnete Ordner mit an und meldet keinen Fehler, wenn es sie schon gibt.",
+      "choices": [
+        "mkdir -r a/b/c",
+        "mkdir -a a/b/c",
+        "mkdir --all a/b/c"
+      ],
+      "typedAnswers": [
+        "mkdir -p a/b/c",
+        "mkdir --parents a/b/c",
+        "mkdir -p a/b/c/",
+        "mkdir -p ./a/b/c"
+      ],
+      "terms": [
+        "term-tm-option",
+        "term-tm-path"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "tm-013",
+      "question": "Wie legt man unter Linux eine leere Datei notes.txt an?",
+      "answer": "touch notes.txt",
+      "explanation": "Gibt es die Datei schon, ändert touch nur ihren Zeitstempel.",
+      "choices": [
+        "mkdir notes.txt",
+        "new notes.txt",
+        "cat notes.txt"
+      ],
+      "typedAnswers": [
+        "touch notes.txt",
+        "touch ./notes.txt",
+        "> notes.txt"
+      ],
+      "terms": [],
+      "section": "level1"
+    },
+    {
+      "id": "tm-014",
+      "question": "Wie kopiert man die Datei a.txt nach b.txt?",
+      "answer": "cp a.txt b.txt",
+      "explanation": "Erst die Quelle, dann das Ziel. Eine vorhandene Zieldatei wird in der Voreinstellung ohne Rückfrage überschrieben.",
+      "choices": [
+        "mv a.txt b.txt",
+        "cp b.txt a.txt",
+        "cat a.txt b.txt"
+      ],
+      "typedAnswers": [
+        "cp a.txt b.txt",
+        "cp ./a.txt ./b.txt",
+        "cp -i a.txt b.txt"
+      ],
+      "terms": [],
+      "section": "level1"
+    },
+    {
+      "id": "tm-015",
+      "question": "Wie benennt man die Datei alt.txt in neu.txt um?",
+      "answer": "mv alt.txt neu.txt",
+      "explanation": "Verschieben und Umbenennen sind derselbe Befehl.",
+      "choices": [
+        "cp alt.txt neu.txt",
+        "touch alt.txt neu.txt",
+        "mv neu.txt alt.txt"
+      ],
+      "typedAnswers": [
+        "mv alt.txt neu.txt",
+        "mv ./alt.txt ./neu.txt",
+        "mv -i alt.txt neu.txt"
+      ],
+      "terms": [],
+      "section": "level1"
+    },
+    {
+      "id": "tm-016",
+      "question": "Wie löscht man den Ordner build samt Inhalt?",
+      "answer": "rm -r build",
+      "explanation": "-r löscht rekursiv. rm legt nichts in den Papierkorb. Mit -f entfallen auch Rückfragen und Warnungen, deshalb vorher den Pfad prüfen.",
+      "choices": [
+        "rm build",
+        "rmdir build",
+        "del -all build"
+      ],
+      "typedAnswers": [
+        "rm -r build",
+        "rm -rf build",
+        "rm -r build/",
+        "rm -rf build/",
+        "rm -fr build",
+        "rm -R build",
+        "rm --recursive build",
+        "rm -r ./build",
+        "rm -rf ./build",
+        "rm -r -f build",
+        "rm -f -r build",
+        "rm -r ./build/",
+        "rm -rf ./build/"
+      ],
+      "terms": [
+        "term-tm-option"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "tm-017",
+      "question": "Wie gibt man den Inhalt der Datei config.yml im Terminal aus?",
+      "answer": "cat config.yml",
+      "explanation": "cat gibt die ganze Datei auf einmal aus, bei langen Dateien nimmt man besser einen Pager.",
+      "choices": [
+        "echo config.yml",
+        "ls config.yml",
+        "print config.yml"
+      ],
+      "typedAnswers": [
+        "cat config.yml",
+        "cat ./config.yml",
+        "less config.yml",
+        "more config.yml"
+      ],
+      "terms": [],
+      "section": "level1"
+    },
+    {
+      "id": "tm-018",
+      "question": "Wozu dient less?",
+      "answer": "Um eine lange Datei seitenweise zu lesen und darin zu suchen.",
+      "explanation": "Mit / sucht man, mit q verlässt man das Programm.",
+      "choices": [
+        "Um eine Datei zu verkleinern, indem Leerzeilen entfernt werden.",
+        "Um zwei Dateien zu vergleichen und die Unterschiede anzuzeigen.",
+        "Um die ersten Zeilen einer Datei in eine neue zu übernehmen."
+      ],
+      "typedAnswers": [],
+      "terms": [],
+      "section": "level1"
+    },
+    {
+      "id": "tm-019",
+      "question": "Woran erkennt man unter Linux eine versteckte Datei?",
+      "answer": "Ihr Name beginnt mit einem Punkt.",
+      "explanation": "Beispiele sind .env und .gitignore. Verstecken ist kein Schutz, jeder mit Leserecht kann die Datei öffnen.",
+      "choices": [
+        "Ihr Name endet auf .hidden.",
+        "Ihr Name beginnt mit einer Tilde.",
+        "Sie hat keine Dateiendung."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-tm-hidden"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "tm-020",
+      "question": "Mit welchem Befehl sieht man auch versteckte Dateien in der ausführlichen Liste?",
+      "answer": "ls -la",
+      "explanation": "-l zeigt Details wie Rechte und Größe, -a auch Einträge mit Punkt.",
+      "choices": [
+        "ls -lh",
+        "ls --hidden",
+        "ls -r"
+      ],
+      "typedAnswers": [
+        "ls -la",
+        "ls -al",
+        "ls -l -a",
+        "ls -a -l",
+        "ls -lah",
+        "ls -alh",
+        "ls -lA",
+        "ls -Al",
+        "ls -lha",
+        "ls -hal",
+        "ls -l --all",
+        "ls --all -l"
+      ],
+      "terms": [
+        "term-tm-hidden",
+        "term-tm-option"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "tm-021",
+      "question": "Wofür steht das Zeichen ~ in einem Pfad?",
+      "answer": "Für das Home-Verzeichnis des Benutzers.",
+      "explanation": "cd ~ oder cd ohne Argument führt dorthin.",
+      "choices": [
+        "Für das Wurzelverzeichnis des Systems.",
+        "Für den zuletzt besuchten Ordner.",
+        "Für den Ordner mit temporären Dateien."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-tm-home",
+        "term-tm-path"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "tm-022",
+      "question": "Wie führt man den Befehl apt update mit Administratorrechten aus?",
+      "answer": "sudo apt update",
+      "explanation": "sudo fragt in der Regel nach dem eigenen Passwort. Nur nutzen, wenn der Befehl die Rechte wirklich braucht.",
+      "choices": [
+        "root apt update",
+        "admin apt update",
+        "apt update --root"
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-tm-sudo",
+        "term-tm-root"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "tm-023",
+      "question": "Warum arbeitet man nicht dauerhaft als root?",
+      "answer": "Weil Fehler und Schadprogramme dann das ganze System treffen können.",
+      "explanation": "Besser ist ein normaler Benutzer, der für einzelne Befehle sudo nutzt. So bleibt auch nachvollziehbar, wer was getan hat.",
+      "choices": [
+        "Weil Befehle als root deutlich langsamer ausgeführt werden als sonst.",
+        "Weil root für Systemdateien gedacht ist und eigene Projekte nicht öffnen kann.",
+        "Weil die Sitzung als root nach wenigen Minuten automatisch endet."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-tm-root",
+        "term-tm-sudo"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "tm-024",
+      "question": "Wozu dient die Tab-Taste im Terminal?",
+      "answer": "Sie vervollständigt Befehle und Pfade.",
+      "explanation": "Gibt es mehrere Möglichkeiten, zeigt zweimal Tab in Bash die Auswahl. Das spart Tipparbeit und vermeidet Fehler.",
+      "choices": [
+        "Sie ruft den letzten Befehl erneut auf.",
+        "Sie öffnet einen neuen Reiter im Fenster.",
+        "Sie bricht den laufenden Befehl ab."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-tm-terminal"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "tm-025",
+      "question": "Mit welcher Tastenkombination bricht man einen laufenden Befehl ab?",
+      "answer": "Strg + C",
+      "explanation": "Das schickt dem Prozess ein Unterbrechungssignal. In vielen Linux-Terminals kopiert man deshalb mit Strg + Umschalt + C.",
+      "choices": [
+        "Strg + Z",
+        "Strg + X",
+        "Strg + Q"
+      ],
+      "typedAnswers": [
+        "Strg + C",
+        "Strg+C",
+        "Ctrl + C",
+        "Ctrl+C",
+        "Strg C",
+        "Ctrl C",
+        "Strg-C",
+        "Ctrl-C",
+        "Steuerung + C",
+        "Steuerung+C",
+        "^C"
+      ],
+      "terms": [],
+      "section": "level1"
+    },
+    {
+      "id": "tm-026",
+      "question": "Wie findet man heraus, welche Optionen ein Befehl wie grep hat?",
+      "answer": "Mit man grep oder grep --help.",
+      "explanation": "man zeigt das Handbuch, --help eine Kurzfassung. Mit q verlässt man das Handbuch.",
+      "choices": [
+        "Mit which grep oder grep --version.",
+        "Mit type grep oder grep -v.",
+        "Mit history grep oder grep -h."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-tm-option"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "tm-027",
+      "question": "Was macht eine Pipe wie in cat app.log | grep error?",
+      "answer": "Sie gibt die Ausgabe des ersten Befehls als Eingabe an den zweiten.",
+      "explanation": "cat gibt die Datei aus, grep behält die Zeilen mit error. So kombiniert man kleine Werkzeuge.",
+      "choices": [
+        "Sie führt den zweiten Befehl aus, falls der erste einen Fehler meldet.",
+        "Sie startet beide Befehle unabhängig und zeigt ihre Ausgaben getrennt.",
+        "Sie speichert die Ausgabe des ersten Befehls in einer Datei mit dem Namen des zweiten."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-tm-pipe"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "tm-028",
+      "question": "Was ist der Unterschied zwischen > und >>?",
+      "answer": "> überschreibt die Zieldatei, >> hängt an sie an.",
+      "explanation": "Beide legen die Datei an, wenn sie fehlt. Ein versehentliches > kann Inhalte löschen.",
+      "choices": [
+        "> hängt an die Zieldatei an, >> überschreibt sie.",
+        "> leitet Ausgaben um, >> leitet Fehlermeldungen um.",
+        "> schreibt in Dateien, >> übergibt an einen Befehl."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-tm-redirect"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "tm-029",
+      "question": "Wie sucht man in der Datei app.log nach Zeilen mit dem Wort error, ohne auf Groß- und Kleinschreibung zu achten?",
+      "answer": "grep -i error app.log",
+      "explanation": "-i ignoriert die Schreibweise. Mit -n gibt grep zusätzlich die Zeilennummern aus.",
+      "choices": [
+        "find -i error app.log",
+        "grep -v error app.log",
+        "search error app.log"
+      ],
+      "typedAnswers": [
+        "grep -i error app.log",
+        "grep -i \"error\" app.log",
+        "grep --ignore-case error app.log",
+        "grep -in error app.log",
+        "grep -ni error app.log",
+        "grep -i error ./app.log",
+        "cat app.log | grep -i error",
+        "grep -i -n error app.log",
+        "grep -n -i error app.log",
+        "grep error app.log -i"
+      ],
+      "terms": [
+        "term-tm-option"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "tm-030",
+      "question": "Was ist der Unterschied zwischen grep und find?",
+      "answer": "grep sucht Text in Inhalten, find sucht Dateien und Ordner.",
+      "explanation": "find sucht zum Beispiel nach Name, Größe oder Alter. grep -r durchsucht den Inhalt aller Dateien in einem Ordner.",
+      "choices": [
+        "grep sucht Dateien und Ordner, find sucht Text in Inhalten.",
+        "grep sucht im aktuellen Ordner, find auf dem ganzen Rechner.",
+        "grep sucht nach laufenden Prozessen, find nach Programmen."
+      ],
+      "typedAnswers": [],
+      "terms": [],
+      "section": "level2"
+    },
+    {
+      "id": "tm-031",
+      "question": "Wie verfolgt man neue Zeilen in der Datei app.log live mit?",
+      "answer": "tail -f app.log",
+      "explanation": "tail zeigt das Ende einer Datei, -f bleibt dran. Abbrechen mit Strg + C.",
+      "choices": [
+        "head -f app.log",
+        "cat -f app.log",
+        "watch app.log"
+      ],
+      "typedAnswers": [
+        "tail -f app.log",
+        "tail -F app.log",
+        "tail --follow app.log",
+        "tail -f ./app.log",
+        "tail -n 100 -f app.log",
+        "less +F app.log",
+        "tail -f -n 100 app.log",
+        "tail -fn 100 app.log"
+      ],
+      "terms": [],
+      "section": "level2"
+    },
+    {
+      "id": "tm-032",
+      "question": "In ls -l steht -rwxr-x---. Was bedeutet das?",
+      "answer": "Eigentümer darf alles, die Gruppe lesen und ausführen, andere nichts.",
+      "explanation": "Das erste Zeichen nennt den Typ (- Datei, d Ordner). Danach folgen je drei Zeichen für Eigentümer, Gruppe und alle anderen.",
+      "choices": [
+        "Eigentümer darf lesen und ausführen, die Gruppe alles, andere nichts.",
+        "Eigentümer darf alles, die Gruppe nichts, andere lesen und ausführen.",
+        "Alle dürfen lesen, die Gruppe auch schreiben, der Eigentümer alles."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-tm-permissions"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "tm-033",
+      "question": "Wie macht man das Skript deploy.sh ausführbar?",
+      "answer": "chmod +x deploy.sh",
+      "explanation": "chmod ändert die Rechte, +x ergänzt das Ausführungsrecht.",
+      "choices": [
+        "chown +x deploy.sh",
+        "chmod -x deploy.sh",
+        "run +x deploy.sh"
+      ],
+      "typedAnswers": [
+        "chmod +x deploy.sh",
+        "chmod u+x deploy.sh",
+        "chmod a+x deploy.sh",
+        "chmod +x ./deploy.sh",
+        "chmod u+x ./deploy.sh",
+        "chmod 755 deploy.sh",
+        "chmod 700 deploy.sh",
+        "chmod 744 deploy.sh"
+      ],
+      "terms": [
+        "term-tm-permissions"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "tm-034",
+      "question": "Was bedeutet chmod 600 für eine Datei?",
+      "answer": "Der Eigentümer darf lesen und schreiben, sonst niemand.",
+      "explanation": "4 steht für Lesen, 2 für Schreiben, 1 für Ausführen. Typisch für private SSH-Schlüssel und .env-Dateien. root kann die Datei trotzdem lesen.",
+      "choices": [
+        "Der Eigentümer darf alles, die Gruppe darf lesen.",
+        "Alle dürfen lesen, der Eigentümer darf auch schreiben.",
+        "Der Eigentümer darf lesen, die Gruppe darf schreiben."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-tm-permissions",
+        "term-tm-root"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "tm-035",
+      "question": "Wie zeigt man alle laufenden Prozesse mit Details an?",
+      "answer": "ps aux",
+      "explanation": "Eine laufend aktualisierte Ansicht bieten top oder htop.",
+      "choices": [
+        "ps",
+        "jobs -l",
+        "kill -l"
+      ],
+      "typedAnswers": [
+        "ps aux",
+        "ps -aux",
+        "ps -ef",
+        "ps -e -f",
+        "ps -A -f",
+        "ps auxf"
+      ],
+      "terms": [
+        "term-tm-process"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "tm-036",
+      "question": "Was ist der Unterschied zwischen kill 1234 und kill -9 1234?",
+      "answer": "kill bittet den Prozess, sich zu beenden, -9 beendet ihn sofort.",
+      "explanation": "Ohne Angabe wird SIGTERM geschickt, das Programm kann noch aufräumen. SIGKILL (-9) lässt sich nicht abfangen und ist das letzte Mittel.",
+      "choices": [
+        "kill beendet den Prozess sofort, -9 lässt ihn vorher noch aufräumen.",
+        "kill pausiert den Prozess, -9 beendet ihn danach endgültig.",
+        "kill beendet den Prozess, -9 startet ihn anschließend wieder neu."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-tm-process"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "tm-037",
+      "question": "Wozu dient die Umgebungsvariable PATH?",
+      "answer": "Sie nennt die Ordner, in denen die Shell nach Programmen sucht.",
+      "explanation": "Meldet die Shell command not found, obwohl das Programm installiert ist, fehlt oft sein Ordner in PATH. Mit which sieht man, welche Datei ausgeführt wird.",
+      "choices": [
+        "Sie nennt den Ordner, in dem man sich gerade befindet.",
+        "Sie nennt die Ordner, die vor dem Löschen geschützt sind.",
+        "Sie speichert die Befehle, die man zuletzt eingegeben hat."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-tm-pathvar",
+        "term-tm-envvar",
+        "term-tm-shell"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "tm-038",
+      "question": "Wie meldet man sich als Benutzer deploy auf dem Server example.com an?",
+      "answer": "ssh deploy@example.com",
+      "explanation": "Format: Benutzer@Rechner. Einen anderen Port gibt man mit -p an.",
+      "choices": [
+        "ssh example.com@deploy",
+        "scp deploy@example.com",
+        "ssh deploy:example.com"
+      ],
+      "typedAnswers": [
+        "ssh deploy@example.com",
+        "ssh -l deploy example.com",
+        "ssh example.com -l deploy",
+        "ssh -p 22 deploy@example.com"
+      ],
+      "terms": [
+        "term-tm-ssh"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "tm-039",
+      "question": "Was ist der Unterschied zwischen apt update und apt upgrade?",
+      "answer": "update holt die neuen Paketlisten, upgrade aktualisiert die installierten Pakete.",
+      "explanation": "Deshalb führt man meist beides nacheinander aus, mit sudo.",
+      "choices": [
+        "update aktualisiert die installierten Pakete, upgrade holt die neuen Paketlisten.",
+        "update aktualisiert ein einzelnes Paket, upgrade das ganze Betriebssystem.",
+        "update sucht nach Sicherheitslücken, upgrade entfernt veraltete Pakete."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-tm-package"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "tm-040",
+      "question": "Was bewirkt && zwischen zwei Befehlen?",
+      "answer": "Der zweite läuft nur, wenn der erste erfolgreich war.",
+      "explanation": "Mit ; läuft der zweite in jedem Fall, mit || nur bei einem Fehler. In Windows PowerShell 5.1 gibt es && nicht.",
+      "choices": [
+        "Der zweite läuft gleichzeitig mit dem ersten im Hintergrund.",
+        "Der zweite läuft, wenn der erste mit einem Fehler endet.",
+        "Der zweite bekommt die Ausgabe des ersten als Eingabe."
+      ],
+      "typedAnswers": [],
+      "terms": [],
+      "section": "level2"
+    },
+    {
+      "id": "tm-051",
+      "question": "Der Entwicklungsserver startet nicht, weil Port 8000 belegt ist. Wie findet man den Prozess unter Linux?",
+      "answer": "lsof -i :8000",
+      "explanation": "lsof zeigt Programm und PID, die man dann mit kill beenden kann. Alternativ listet ss -ltnp alle lauschenden Ports. Für Prozesse anderer Benutzer braucht es sudo.",
+      "choices": [
+        "ps -p 8000",
+        "kill -l 8000",
+        "find -port 8000"
+      ],
+      "typedAnswers": [
+        "lsof -i :8000",
+        "lsof -i:8000",
+        "lsof -i tcp:8000",
+        "ss -ltnp",
+        "ss -tulpn",
+        "ss -tlnp",
+        "netstat -tulpn",
+        "netstat -ltnp",
+        "fuser 8000/tcp",
+        "ss -ltnp | grep 8000",
+        "ss -ltnp | grep :8000",
+        "ss -tulpn | grep 8000",
+        "netstat -tulpn | grep 8000",
+        "lsof -i | grep 8000",
+        "ss -lntp",
+        "ss -tulnp",
+        "netstat -tlnp",
+        "lsof -iTCP:8000 -sTCP:LISTEN",
+        "fuser -v 8000/tcp"
+      ],
+      "terms": [
+        "term-tm-port",
+        "term-tm-process"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "tm-052",
+      "question": "Was bewirkt ein & am Ende eines Befehls?",
+      "answer": "Der Befehl läuft im Hintergrund, und die Eingabe ist sofort wieder frei.",
+      "explanation": "Mit jobs sieht man solche Aufträge, mit fg holt man sie zurück. Beim Schließen der Sitzung können sie beendet werden. Dagegen helfen nohup oder tmux, für Dauerbetrieb ein Dienst.",
+      "choices": [
+        "Der Befehl wartet, bis der vorherige beendet ist, und startet dann von selbst.",
+        "Der Befehl läuft mit höherem Vorrang und bekommt mehr Rechenzeit zugeteilt.",
+        "Der Befehl läuft nach dem Abmelden weiter und startet nach Neustarts erneut."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-tm-process"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "tm-053",
+      "question": "Wie setzt man in Bash die Variable DEBUG auf 1, sodass auch gestartete Programme sie sehen?",
+      "answer": "export DEBUG=1",
+      "explanation": "Das gilt für die laufende Sitzung. Dauerhaft trägt man die Zeile zum Beispiel in ~/.bashrc ein. Geheimnisse gehören nicht in Dateien, die im Repository landen.",
+      "choices": [
+        "set DEBUG 1",
+        "env DEBUG: 1",
+        "let $DEBUG=1"
+      ],
+      "typedAnswers": [
+        "export DEBUG=1",
+        "export DEBUG=\"1\"",
+        "declare -x DEBUG=1",
+        "DEBUG=1; export DEBUG",
+        "typeset -x DEBUG=1"
+      ],
+      "terms": [
+        "term-tm-envvar",
+        "term-tm-shell"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "tm-054",
+      "question": "Wie zeigt man nur die Antwort-Header von https://example.com mit curl an?",
+      "answer": "curl -I https://example.com",
+      "explanation": "-I schickt eine HEAD-Anfrage. So prüft man schnell Statuscode und Header. Mit -i sieht man Header und Inhalt.",
+      "choices": [
+        "curl -H https://example.com",
+        "curl -d https://example.com",
+        "curl -o https://example.com"
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-tm-option"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "tm-055",
+      "question": "Ein Programm meldet Permission denied beim Schreiben in einen Ordner. Wie geht man vor?",
+      "answer": "Mit ls -ld Eigentümer und Rechte prüfen und sie gezielt anpassen, etwa mit chown.",
+      "explanation": "Zum Anlegen von Dateien braucht man Schreib- und Ausführungsrecht auf dem Ordner. chmod 777 behebt die Meldung, öffnet den Ordner aber für alle.",
+      "choices": [
+        "Mit chmod -R 777 den Ordner samt Inhalt freigeben, damit das Programm sicher schreiben kann.",
+        "Das Programm künftig mit sudo starten, damit es in diesem Ordner immer schreiben darf.",
+        "Mit chmod +x das Programm ausführbar machen, damit es in den Ordner schreiben darf."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-tm-permissions",
+        "term-tm-root"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "tm-056",
+      "question": "Wie findet man alle Dateien mit der Endung .log im aktuellen Ordner und seinen Unterordnern?",
+      "answer": "find . -name \"*.log\"",
+      "explanation": "Der Punkt ist der Startordner. Die Anführungszeichen verhindern, dass die Shell den Stern schon vorher ersetzt.",
+      "choices": [
+        "grep . -name \"*.log\"",
+        "ls . -find \"*.log\"",
+        "find \"*.log\" -in ."
+      ],
+      "typedAnswers": [
+        "find . -name \"*.log\"",
+        "find -name \"*.log\"",
+        "find . -type f -name \"*.log\"",
+        "find ./ -name \"*.log\"",
+        "find . -iname \"*.log\"",
+        "find . -name \\*.log",
+        "find -type f -name \"*.log\"",
+        "find . -name \"*.log\" -type f"
+      ],
+      "terms": [
+        "term-tm-wildcard",
+        "term-tm-path"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "tm-057",
+      "question": "Was ist in Bash der Unterschied zwischen \"$HOME\" und '$HOME'?",
+      "answer": "In doppelten Anführungszeichen wird die Variable ersetzt, in einfachen nicht.",
+      "explanation": "Beide halten Pfade mit Leerzeichen zusammen, aber nur doppelte ersetzen Variablen. Deshalb setzt man Variablen in Skripten meist in doppelte.",
+      "choices": [
+        "In einfachen Anführungszeichen wird die Variable ersetzt, in doppelten nicht.",
+        "Doppelte gelten für Pfade mit Leerzeichen, einfache für Pfade ohne solche.",
+        "Beide ersetzen die Variable, einfache sind lediglich die kürzere Schreibweise."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-tm-envvar"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "tm-041",
+      "question": "Wie funktioniert die Anmeldung per SSH mit Schlüsselpaar?",
+      "answer": "Der Server kennt den öffentlichen Schlüssel, der Client beweist den Besitz des privaten.",
+      "explanation": "Der öffentliche Schlüssel steht auf dem Server in ~/.ssh/authorized_keys. Der private verlässt den eigenen Rechner nicht und sollte mit einer Passphrase geschützt sein.",
+      "choices": [
+        "Der Client schickt den privaten Schlüssel an den Server, der ihn mit dem öffentlichen vergleicht.",
+        "Der Server schickt seinen privaten Schlüssel an den Client, der damit das Passwort verschlüsselt.",
+        "Beide Seiten speichern denselben geheimen Schlüssel und vergleichen ihn bei jeder Anmeldung."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-tm-keypair",
+        "term-tm-ssh"
+      ],
+      "section": "level3"
+    },
+    {
+      "id": "tm-042",
+      "question": "Wie kopiert man die lokale Datei backup.tar.gz ins Verzeichnis /tmp des Servers deploy@example.com?",
+      "answer": "scp backup.tar.gz deploy@example.com:/tmp",
+      "explanation": "scp nutzt SSH. Der Doppelpunkt trennt Rechner und Pfad. Für viele Dateien oder Fortsetzen nach Abbruch eignet sich rsync.",
+      "choices": [
+        "scp backup.tar.gz deploy@example.com/tmp",
+        "cp backup.tar.gz deploy@example.com:/tmp",
+        "ssh backup.tar.gz deploy@example.com:/tmp"
+      ],
+      "typedAnswers": [
+        "scp backup.tar.gz deploy@example.com:/tmp",
+        "scp backup.tar.gz deploy@example.com:/tmp/",
+        "scp ./backup.tar.gz deploy@example.com:/tmp",
+        "scp ./backup.tar.gz deploy@example.com:/tmp/",
+        "rsync backup.tar.gz deploy@example.com:/tmp/",
+        "rsync -avz backup.tar.gz deploy@example.com:/tmp/",
+        "rsync backup.tar.gz deploy@example.com:/tmp",
+        "rsync -avz backup.tar.gz deploy@example.com:/tmp",
+        "rsync -av backup.tar.gz deploy@example.com:/tmp",
+        "rsync -av backup.tar.gz deploy@example.com:/tmp/"
+      ],
+      "terms": [
+        "term-tm-ssh"
+      ],
+      "section": "level3"
+    },
+    {
+      "id": "tm-043",
+      "question": "Wie sieht man, wie voll die Dateisysteme sind, in lesbaren Einheiten?",
+      "answer": "df -h",
+      "explanation": "df zeigt den belegten und freien Platz je Dateisystem. Eine volle Platte ist eine häufige Ursache für Ausfälle auf Servern.",
+      "choices": [
+        "du -h",
+        "ls -h",
+        "free -h"
+      ],
+      "typedAnswers": [
+        "df -h",
+        "df --human-readable",
+        "df -H",
+        "df -hT"
+      ],
+      "terms": [
+        "term-tm-option"
+      ],
+      "section": "level3"
+    },
+    {
+      "id": "tm-044",
+      "question": "Wie ermittelt man die Gesamtgröße des Ordners logs?",
+      "answer": "du -sh logs",
+      "explanation": "-s fasst zusammen, -h gibt lesbare Einheiten aus.",
+      "choices": [
+        "df -sh logs",
+        "ls -sh logs",
+        "size -h logs"
+      ],
+      "typedAnswers": [
+        "du -sh logs",
+        "du -hs logs",
+        "du -s -h logs",
+        "du -h -s logs",
+        "du -sh logs/",
+        "du -sh ./logs"
+      ],
+      "terms": [
+        "term-tm-option"
+      ],
+      "section": "level3"
+    },
+    {
+      "id": "tm-045",
+      "question": "Wie prüft man, ob der Dienst nginx läuft?",
+      "answer": "systemctl status nginx",
+      "explanation": "Mit start, stop und restart steuert man ihn, mit enable startet er beim Booten. Das gilt für Systeme mit systemd.",
+      "choices": [
+        "systemctl enable nginx",
+        "journalctl nginx",
+        "which nginx"
+      ],
+      "typedAnswers": [
+        "systemctl status nginx",
+        "systemctl status nginx.service",
+        "service nginx status",
+        "systemctl is-active nginx"
+      ],
+      "terms": [
+        "term-tm-service"
+      ],
+      "section": "level3"
+    },
+    {
+      "id": "tm-046",
+      "question": "Wo liest man die Meldungen eines systemd-Dienstes?",
+      "answer": "Mit journalctl und der Option -u für den Dienstnamen.",
+      "explanation": "Zum Beispiel journalctl -u nginx, mit -f läuft die Anzeige mit. Manche Programme schreiben zusätzlich eigene Dateien unter /var/log.",
+      "choices": [
+        "Mit systemctl und der Option -l für alle früheren Starts.",
+        "Mit dmesg und dem Dienstnamen als zusätzlichem Argument.",
+        "Mit history und einem Filter auf den Namen des Dienstes."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-tm-service"
+      ],
+      "section": "level3"
+    },
+    {
+      "id": "tm-047",
+      "question": "Wozu dient die erste Zeile #!/usr/bin/env bash in einem Skript?",
+      "answer": "Sie legt fest, mit welchem Programm das Skript ausgeführt wird.",
+      "explanation": "env sucht bash im PATH. Die Zeile wirkt, wenn man das Skript direkt startet, etwa mit ./deploy.sh.",
+      "choices": [
+        "Sie macht das Skript ausführbar, ohne dass man Rechte setzt.",
+        "Sie ist ein Kommentar, der beschreibt, in welcher Sprache das Skript ist.",
+        "Sie lädt vor dem Start die Umgebungsvariablen aus .env."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-tm-shebang",
+        "term-tm-script",
+        "term-tm-pathvar"
+      ],
+      "section": "level3"
+    },
+    {
+      "id": "tm-048",
+      "question": "Was bedeutet der Exit-Code 0?",
+      "answer": "Der Befehl war erfolgreich.",
+      "explanation": "Den Code des letzten Befehls zeigt echo $?. CI-Pipelines brechen in der Voreinstellung ab, wenn ein Schritt nicht mit 0 endet.",
+      "choices": [
+        "Der Befehl hat nichts ausgegeben.",
+        "Der Befehl wurde abgebrochen.",
+        "Der Befehl wurde nicht gefunden."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-tm-exitcode"
+      ],
+      "section": "level3"
+    },
+    {
+      "id": "tm-049",
+      "question": "Wozu dient set -e am Anfang eines Shell-Skripts?",
+      "answer": "Das Skript bricht ab, wenn ein Befehl fehlschlägt.",
+      "explanation": "Ohne die Zeile läuft es einfach weiter. Es gibt Ausnahmen, etwa in Bedingungen. Oft ergänzt man -u und -o pipefail.",
+      "choices": [
+        "Das Skript zeigt jeden Befehl vor dem Ausführen an.",
+        "Das Skript läuft mit den Rechten des Administrators.",
+        "Das Skript exportiert alle Variablen an andere Programme."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-tm-script",
+        "term-tm-exitcode"
+      ],
+      "section": "level3"
+    },
+    {
+      "id": "tm-050",
+      "question": "Was bewirkt 2>&1 am Ende eines Befehls?",
+      "answer": "Fehlermeldungen gehen an dasselbe Ziel wie die normale Ausgabe.",
+      "explanation": "1 ist die Standardausgabe, 2 die Fehlerausgabe. Typisch in Cronjobs: befehl >> log.txt 2>&1. Die Reihenfolge ist wichtig.",
+      "choices": [
+        "Der Befehl wird nach einem Fehler noch ein zweites Mal versucht.",
+        "Die normale Ausgabe geht an dasselbe Ziel wie die Fehlermeldungen.",
+        "Fehlermeldungen werden verworfen, die normale Ausgabe bleibt."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-tm-redirect"
+      ],
+      "section": "level3"
+    },
+    {
+      "id": "tm-058",
+      "question": "Wie erzeugt man ein neues SSH-Schlüsselpaar vom Typ Ed25519?",
+      "answer": "ssh-keygen -t ed25519",
+      "explanation": "Dabei kann man eine Passphrase setzen. Den öffentlichen Schlüssel (Endung .pub) hinterlegt man auf dem Server, zum Beispiel mit ssh-copy-id.",
+      "choices": [
+        "ssh -keygen ed25519",
+        "ssh-add -t ed25519",
+        "ssh-copy-id -t ed25519"
+      ],
+      "typedAnswers": [
+        "ssh-keygen -t ed25519",
+        "ssh-keygen -t \"ed25519\""
+      ],
+      "terms": [
+        "term-tm-keypair",
+        "term-tm-ssh"
+      ],
+      "section": "level3"
+    }
+  ],
+  "terms": [
+    {
+      "id": "term-tm-terminal",
+      "term": "Terminal",
+      "definition": "Programm mit Textfenster, in dem man Befehle eingibt und die Ausgabe liest. Darin läuft eine Shell.",
+      "section": "basics"
+    },
+    {
+      "id": "term-tm-shell",
+      "term": "Shell",
+      "definition": "Programm, das eingegebene Befehle auswertet und ausführt, zum Beispiel Bash, Zsh oder PowerShell.",
+      "section": "basics"
+    },
+    {
+      "id": "term-tm-path",
+      "term": "Pfad",
+      "definition": "Angabe, wo eine Datei oder ein Ordner liegt. Absolut ab der Wurzel, relativ ab dem aktuellen Ordner.",
+      "section": "basics"
+    },
+    {
+      "id": "term-tm-cwd",
+      "term": "Arbeitsverzeichnis",
+      "definition": "Der Ordner, in dem man sich gerade befindet. Relative Pfade beziehen sich darauf.",
+      "section": "basics"
+    },
+    {
+      "id": "term-tm-option",
+      "term": "Option",
+      "definition": "Zusatz, der das Verhalten eines Befehls ändert, zum Beispiel -l oder --all.",
+      "section": "basics"
+    },
+    {
+      "id": "term-tm-home",
+      "term": "Home-Verzeichnis",
+      "definition": "Persönlicher Ordner eines Benutzers, in der Shell kurz mit ~ geschrieben.",
+      "section": "level1"
+    },
+    {
+      "id": "term-tm-hidden",
+      "term": "Versteckte Datei",
+      "definition": "Datei oder Ordner, dessen Name mit einem Punkt beginnt, zum Beispiel .env oder .git.",
+      "section": "level1"
+    },
+    {
+      "id": "term-tm-root",
+      "term": "root",
+      "definition": "Der Administrator unter Linux mit allen Rechten.",
+      "section": "level1"
+    },
+    {
+      "id": "term-tm-sudo",
+      "term": "sudo",
+      "definition": "Führt einen einzelnen Befehl mit den Rechten eines anderen Benutzers aus, meist root.",
+      "section": "level1"
+    },
+    {
+      "id": "term-tm-pipe",
+      "term": "Pipe",
+      "definition": "Das Zeichen |. Es gibt die Ausgabe eines Befehls als Eingabe an den nächsten weiter.",
+      "section": "level2"
+    },
+    {
+      "id": "term-tm-redirect",
+      "term": "Umleitung",
+      "definition": "Ausgabe oder Eingabe eines Befehls mit >, >> oder < mit einer Datei verbinden.",
+      "section": "level2"
+    },
+    {
+      "id": "term-tm-permissions",
+      "term": "Dateirechte",
+      "definition": "Lesen (r), Schreiben (w) und Ausführen (x), getrennt für Eigentümer, Gruppe und alle anderen.",
+      "section": "level2"
+    },
+    {
+      "id": "term-tm-process",
+      "term": "Prozess",
+      "definition": "Ein laufendes Programm mit eigener Nummer, der PID.",
+      "section": "level2"
+    },
+    {
+      "id": "term-tm-envvar",
+      "term": "Umgebungsvariable",
+      "definition": "Benannter Wert, den die Shell an gestartete Programme weitergibt.",
+      "section": "level2"
+    },
+    {
+      "id": "term-tm-pathvar",
+      "term": "PATH",
+      "definition": "Umgebungsvariable mit den Ordnern, in denen die Shell nach Programmen sucht.",
+      "section": "level2"
+    },
+    {
+      "id": "term-tm-ssh",
+      "term": "SSH",
+      "definition": "Verschlüsselte Verbindung, um sich an einem entfernten Rechner anzumelden und dort Befehle auszuführen.",
+      "section": "level2"
+    },
+    {
+      "id": "term-tm-package",
+      "term": "Paketmanager",
+      "definition": "Werkzeug, das Software installiert, aktualisiert und entfernt, zum Beispiel apt.",
+      "section": "level2"
+    },
+    {
+      "id": "term-tm-keypair",
+      "term": "Schlüsselpaar",
+      "definition": "Privater und öffentlicher Schlüssel für die Anmeldung per SSH. Der private bleibt auf dem eigenen Rechner.",
+      "section": "level3"
+    },
+    {
+      "id": "term-tm-script",
+      "term": "Shell-Skript",
+      "definition": "Textdatei mit Befehlen, die die Shell nacheinander ausführt.",
+      "section": "level3"
+    },
+    {
+      "id": "term-tm-shebang",
+      "term": "Shebang",
+      "definition": "Erste Zeile eines Skripts, die mit #! beginnt und das ausführende Programm nennt.",
+      "section": "level3"
+    },
+    {
+      "id": "term-tm-exitcode",
+      "term": "Exit-Code",
+      "definition": "Zahl, die ein Befehl beim Beenden zurückgibt. 0 heißt Erfolg, andere Werte meist einen Fehler.",
+      "section": "level3"
+    },
+    {
+      "id": "term-tm-service",
+      "term": "Dienst",
+      "definition": "Programm, das im Hintergrund läuft und unter Linux meist von systemd verwaltet wird.",
+      "section": "level3"
+    },
+    {
+      "id": "term-tm-port",
+      "term": "Port",
+      "definition": "Nummer, unter der ein Programm auf einem Rechner Netzwerkverbindungen annimmt, zum Beispiel 8000 oder 443.",
+      "section": "level2"
+    },
+    {
+      "id": "term-tm-wildcard",
+      "term": "Wildcard",
+      "definition": "Platzhalter in Dateinamen. * steht für beliebig viele Zeichen, ? für genau eines.",
+      "section": "level2"
+    }
+  ]
+}
