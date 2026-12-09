@@ -86,6 +86,13 @@
       "category": "stack"
     },
     {
+      "id": "databases",
+      "title": "Datenbanken & SQL",
+      "description": "Tabellen, Schlüssel und Beziehungen, die wichtigsten SQL-Befehle, JOIN und Gruppieren, Normalisierung, Index und Transaktionen, dazu SQL gegen NoSQL.",
+      "file": "databases.json",
+      "category": "stack"
+    },
+    {
       "id": "web-basics",
       "title": "Wie das Web funktioniert",
       "description": "Was passiert bei einer URL-Eingabe: DNS, Client und Server, HTTP und HTTPS, Browser-Rendering, Cookies, Caching und Verbindungsaufbau.",

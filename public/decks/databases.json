@@ -1,0 +1,1310 @@
+{
+  "version": 2,
+  "id": "databases",
+  "title": "Datenbanken & SQL",
+  "description": "Tabellen, Schlüssel und Beziehungen, die wichtigsten SQL-Befehle, JOIN und Gruppieren, Normalisierung, Index und Transaktionen, dazu SQL gegen NoSQL.",
+  "language": "de",
+  "reviewedAt": "2026-12-09",
+  "cards": [
+    {
+      "id": "db-001",
+      "question": "Wofür verwendet man eine Datenbank?",
+      "answer": "Um Daten dauerhaft, geordnet und durchsuchbar zu speichern.",
+      "explanation": "Eine Webanwendung legt dort zum Beispiel Nutzer, Bestellungen oder Beiträge ab und findet sie später schnell wieder.",
+      "choices": [
+        "Um Daten bis zum Schließen des Browsers zwischenzuspeichern.",
+        "Um Dateien zwischen Rechnern im Netzwerk zu verschicken.",
+        "Um den Code einer Anwendung mit Versionen zu speichern."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-db-datenbank"
+      ],
+      "section": "basics"
+    },
+    {
+      "id": "db-002",
+      "question": "Welche Vorteile hat eine Datenbank gegenüber einfachen Dateien?",
+      "answer": "Viele Nutzer können gleichzeitig sicher lesen und schreiben, und Abfragen sind schnell.",
+      "explanation": "Das DBMS sorgt dafür, dass gleichzeitige Änderungen sich nicht in die Quere kommen, und prüft Regeln wie Pflichtfelder.",
+      "choices": [
+        "Sie braucht kaum Speicherplatz, weil sie alle Daten stark komprimiert.",
+        "Der Browser greift direkt auf sie zu, deshalb braucht man kein Backend.",
+        "Sie findet Programmierfehler, weil sie den Code beim Speichern prüft."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-db-datenbank",
+        "term-db-dbms"
+      ],
+      "section": "basics"
+    },
+    {
+      "id": "db-003",
+      "question": "Welche Nachteile und Grenzen hat eine Datenbank?",
+      "answer": "Man muss die Struktur planen, sie pflegen und regelmäßig sichern.",
+      "explanation": "Ein schlecht geplanter Aufbau lässt sich später nur mit Aufwand ändern. Ohne Backup sind die Daten bei einem Fehler weg.",
+      "choices": [
+        "Es kann jeweils ein Programm auf sie zugreifen, nicht mehrere.",
+        "Sie funktioniert mit einer einzigen Programmiersprache zusammen.",
+        "Sie löscht gespeicherte Daten nach einigen Wochen wieder."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-db-datenbank"
+      ],
+      "section": "basics"
+    },
+    {
+      "id": "db-004",
+      "question": "Wie ist eine relationale Datenbank aufgebaut?",
+      "answer": "Aus Tabellen mit Zeilen und Spalten, die miteinander verknüpft sind.",
+      "explanation": "Eine Zeile ist ein Datensatz, zum Beispiel ein Nutzer. Eine Spalte ist ein Feld, zum Beispiel die E-Mail-Adresse.",
+      "choices": [
+        "Aus Ordnern mit Textdateien, die nach Datum sortiert sind.",
+        "Aus einem einzigen großen JSON-Dokument pro Anwendung.",
+        "Aus Schlüssel-Wert-Paaren, die im Arbeitsspeicher liegen."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-db-relational",
+        "term-db-tabelle"
+      ],
+      "section": "basics"
+    },
+    {
+      "id": "db-005",
+      "question": "Was ist ein DBMS?",
+      "answer": "Die Software, die eine Datenbank verwaltet, zum Beispiel PostgreSQL.",
+      "explanation": "DBMS steht für Datenbankmanagementsystem. Es speichert die Daten, nimmt Abfragen entgegen und regelt den Zugriff.",
+      "choices": [
+        "Eine Sprache, mit der man Webseiten aus Datenbanken gestaltet.",
+        "Ein Dateiformat, in dem man Tabellen als Backup speichert.",
+        "Ein Diagramm, das die Tabellen und ihre Beziehungen zeigt."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-db-dbms"
+      ],
+      "section": "basics"
+    },
+    {
+      "id": "db-006",
+      "question": "Was ist SQL?",
+      "answer": "Die Sprache, mit der man relationale Datenbanken abfragt und ändert.",
+      "explanation": "SQL steht für Structured Query Language. Die Grundbefehle sind in PostgreSQL, MySQL und SQLite fast gleich.",
+      "choices": [
+        "Ein Dateiformat für Tabellen, ähnlich wie CSV oder Excel.",
+        "Eine Programmiersprache für Backends, ähnlich wie Python.",
+        "Ein Protokoll, mit dem Server Daten über das Netz senden."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-db-sql"
+      ],
+      "section": "basics"
+    },
+    {
+      "id": "db-007",
+      "question": "Welche bekannten relationalen Datenbanksysteme gibt es?",
+      "answer": "PostgreSQL, MySQL, MariaDB und SQLite.",
+      "explanation": "MongoDB und Redis sind dagegen andere Arten von Datenbanken. Django arbeitet mit allen vier genannten Systemen.",
+      "choices": [
+        "MongoDB, Redis, Cassandra und CouchDB.",
+        "Django, Flask, Express und Laravel.",
+        "Docker, Podman, Kubernetes und Compose."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-db-dbms",
+        "term-db-relational"
+      ],
+      "section": "basics"
+    },
+    {
+      "id": "db-008",
+      "question": "Was ist der Unterschied zwischen SQLite und PostgreSQL?",
+      "answer": "SQLite ist eine Datei ohne eigenen Server, PostgreSQL läuft als Datenbankserver.",
+      "explanation": "Darum braucht SQLite keine Installation und eignet sich gut zum Entwickeln. PostgreSQL ist für den Betrieb mit vielen Nutzern gebaut.",
+      "choices": [
+        "SQLite ist relational, PostgreSQL speichert Dokumente wie MongoDB.",
+        "SQLite kostet Lizenzgebühren, PostgreSQL ist frei und Open Source.",
+        "SQLite versteht SQL, PostgreSQL nutzt eine eigene Abfragesprache."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-db-dbms"
+      ],
+      "section": "basics"
+    },
+    {
+      "id": "db-009",
+      "question": "Wofür steht CRUD?",
+      "answer": "Create, Read, Update, Delete: die vier Grundoperationen auf Daten.",
+      "explanation": "In SQL entsprechen sie INSERT, SELECT, UPDATE und DELETE, in einer REST-API meist POST, GET, PUT/PATCH und DELETE.",
+      "choices": [
+        "Copy, Run, Upload, Deploy: die vier Schritte beim Veröffentlichen.",
+        "Connect, Request, Update, Disconnect: der Ablauf einer Verbindung.",
+        "Create, Render, Update, Destroy: der Lebenszyklus einer Komponente."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-db-crud"
+      ],
+      "section": "basics"
+    },
+    {
+      "id": "db-010",
+      "question": "Was ist ein Primärschlüssel?",
+      "answer": "Eine Spalte, die jede Zeile einer Tabelle eindeutig kennzeichnet, meist die id.",
+      "explanation": "Kein Wert darf doppelt vorkommen oder leer sein. Manchmal bilden mehrere Spalten zusammen den Schlüssel. Django legt automatisch ein Feld id an.",
+      "choices": [
+        "Eine Spalte, die auf eine Zeile in einer anderen Tabelle verweist.",
+        "Das Passwort, mit dem man sich an der Datenbank anmeldet.",
+        "Die erste Spalte einer Tabelle, nach der automatisch sortiert wird."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-db-pk"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "db-011",
+      "question": "Was ist ein Fremdschlüssel?",
+      "answer": "Eine Spalte, die auf den Primärschlüssel einer anderen Tabelle verweist.",
+      "explanation": "So weiß eine Bestellung über die Spalte customer_id, zu welchem Kunden sie gehört. In Django heißt das ForeignKey.",
+      "choices": [
+        "Eine Spalte, die jede Zeile der eigenen Tabelle eindeutig kennzeichnet.",
+        "Ein Schlüssel, mit dem eine fremde Anwendung die Datenbank öffnet.",
+        "Eine Spalte, deren Werte aus einer externen API geladen werden."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-db-fk",
+        "term-db-pk"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "db-012",
+      "question": "Was ist eine 1:n-Beziehung?",
+      "answer": "Ein Datensatz hat viele andere, zum Beispiel ein Kunde viele Bestellungen.",
+      "explanation": "Ein Kunde hat viele Bestellungen, jede Bestellung gehört zu einem Kunden.",
+      "choices": [
+        "Jeder Kunde hat genau eine Kundennummer, jede Nummer gehört einem Kunden.",
+        "Viele Studierende besuchen viele Kurse, jeder Kurs hat viele Studierende.",
+        "Eine Tabelle verweist auf sich selbst, etwa ein Mitarbeiter auf seine Chefin."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-db-beziehung"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "db-013",
+      "question": "In welcher Tabelle steht bei einer 1:n-Beziehung der Fremdschlüssel?",
+      "answer": "Auf der n-Seite, also bei den Bestellungen in der Spalte customer_id.",
+      "explanation": "Jede Bestellung verweist auf genau einen Kunden. Umgekehrt ginge es nicht, weil ein Kunde viele Bestellungen hat.",
+      "choices": [
+        "Auf der 1-Seite, also beim Kunden in der Spalte order_id.",
+        "In einer eigenen Zwischentabelle zwischen Kunden und Bestellungen.",
+        "In beiden Tabellen, damit die Verbindung doppelt gesichert ist."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-db-fk",
+        "term-db-beziehung"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "db-014",
+      "question": "Wie bildet man eine n:m-Beziehung ab?",
+      "answer": "Mit einer Zwischentabelle, die zwei Fremdschlüssel enthält.",
+      "explanation": "Beispiel Kurse und Teilnehmer: Jede Zeile der Zwischentabelle verbindet einen Teilnehmer mit einem Kurs. Django legt sie bei ManyToManyField selbst an.",
+      "choices": [
+        "Mit einem Fremdschlüssel in jeder der beiden Tabellen.",
+        "Mit einer Spalte, die mehrere IDs durch Kommas getrennt speichert.",
+        "Mit einer vollständigen Kopie der Daten in beiden Tabellen."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-db-zwischentabelle",
+        "term-db-beziehung",
+        "term-db-fk"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "db-015",
+      "question": "Was ist eine 1:1-Beziehung?",
+      "answer": "Zu jedem Datensatz gehört genau einer in der anderen Tabelle, etwa Nutzer und Profil.",
+      "explanation": "Man nutzt sie, um selten gebrauchte oder sensible Daten in eine eigene Tabelle auszulagern. In Django heißt das OneToOneField.",
+      "choices": [
+        "Ein Datensatz hat viele andere, etwa ein Kunde seine Bestellungen.",
+        "Viele Datensätze gehören zu vielen anderen, etwa Kurse und ihre Teilnehmer.",
+        "Zwei Tabellen haben genau dieselben Spalten mit denselben Datentypen."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-db-beziehung"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "db-016",
+      "question": "Was ist ein Schema?",
+      "answer": "Der Bauplan der Datenbank: welche Tabellen, Spalten und Datentypen es gibt.",
+      "explanation": "In Django ergibt sich das Schema aus den Models. Migrationen übertragen Änderungen daran in die Datenbank.",
+      "choices": [
+        "Eine Sicherungskopie der Daten zu einem bestimmten Zeitpunkt.",
+        "Die Liste der Nutzer, die auf die Datenbank zugreifen dürfen.",
+        "Eine gespeicherte Abfrage, die man mehrfach aufrufen kann."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-db-schema"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "db-017",
+      "question": "Warum hat jede Spalte einen Datentyp?",
+      "answer": "Damit dort passende Werte landen, zum Beispiel Zahlen in einer Zahlenspalte.",
+      "explanation": "Ein Datum in einer DATE-Spalte lässt sich sortieren und vergleichen. Als Text gespeichert ginge das schlecht. SQLite prüft Typen allerdings locker.",
+      "choices": [
+        "Damit jede Spalte einen festen Standardwert bekommt.",
+        "Damit die Datenbank die Werte der Spalte verschlüsselt speichert.",
+        "Damit die Spalte in jeder Abfrage zuerst angezeigt wird."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-db-datentyp"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "db-018",
+      "question": "Welcher SQL-Befehl liest Daten aus einer Tabelle?",
+      "answer": "SELECT",
+      "explanation": "SELECT ist der häufigste Befehl. Er ändert nichts, sondern liefert ein Ergebnis zurück.",
+      "choices": [
+        "INSERT",
+        "FETCH",
+        "READ"
+      ],
+      "typedAnswers": [
+        "SELECT"
+      ],
+      "terms": [
+        "term-db-sql",
+        "term-db-query"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "db-019",
+      "question": "Schreibe eine Abfrage, die alle Spalten und Zeilen der Tabelle users zeigt.",
+      "answer": "SELECT * FROM users;",
+      "explanation": "Der Stern steht für alle Spalten. Im echten Code nennt man lieber die Spalten, die man braucht.",
+      "choices": [
+        "SELECT ALL users;",
+        "GET * FROM users;",
+        "SHOW TABLE users;"
+      ],
+      "typedAnswers": [
+        "SELECT * FROM users"
+      ],
+      "terms": [
+        "term-db-query"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "db-020",
+      "question": "Schreibe eine Abfrage, die alle Nutzer aus Berlin zeigt (Tabelle users, Spalte city).",
+      "answer": "SELECT * FROM users WHERE city = 'Berlin';",
+      "explanation": "WHERE filtert die Zeilen. Texte stehen in SQL in einfachen Anführungszeichen.",
+      "choices": [
+        "SELECT * FROM users IF city = 'Berlin';",
+        "SELECT * FROM users FILTER city = 'Berlin';",
+        "SELECT * WHERE city = 'Berlin' FROM users;"
+      ],
+      "typedAnswers": [
+        "SELECT * FROM users WHERE city = 'Berlin'",
+        "SELECT * FROM users WHERE users.city = 'Berlin'"
+      ],
+      "terms": [
+        "term-db-query"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "db-021",
+      "question": "Wofür verwendet man ORDER BY?",
+      "answer": "Es sortiert das Ergebnis nach einer Spalte, aufsteigend (ASC) oder absteigend (DESC).",
+      "explanation": "Ohne ORDER BY ist die Reihenfolge nicht festgelegt. Beispiel: ORDER BY created_at DESC zeigt das Neueste zuerst.",
+      "choices": [
+        "Es legt fest, in welcher Reihenfolge die Spalten gespeichert werden.",
+        "Es nummeriert die Zeilen fortlaufend und speichert die Nummer mit.",
+        "Es zeigt die Zeilen in der Reihenfolge, in der man sie eingefügt hat."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-db-query"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "db-022",
+      "question": "Was macht LIMIT?",
+      "answer": "Es begrenzt die Anzahl der Zeilen im Ergebnis, etwa auf die ersten zehn.",
+      "explanation": "Zusammen mit OFFSET baut man damit Seiten auf, zum Beispiel für eine Pagination.",
+      "choices": [
+        "Es begrenzt die Länge der Texte in einer bestimmten Spalte.",
+        "Es legt fest, wie viele Zeilen eine Tabelle höchstens haben darf.",
+        "Es bricht eine Abfrage ab, wenn sie zu lange gedauert hat."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-db-query"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "db-023",
+      "question": "Mit welchem SQL-Befehl fügt man neue Zeilen in eine Tabelle ein?",
+      "answer": "INSERT INTO",
+      "explanation": "Beispiel: INSERT INTO users (name, city) VALUES ('Anna', 'Berlin');",
+      "choices": [
+        "ADD INTO",
+        "PUT INTO",
+        "CREATE ROW"
+      ],
+      "typedAnswers": [
+        "INSERT INTO",
+        "INSERT"
+      ],
+      "terms": [
+        "term-db-crud"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "db-024",
+      "question": "Mit welchem SQL-Befehl ändert man Werte in vorhandenen Zeilen?",
+      "answer": "UPDATE",
+      "explanation": "Beispiel: UPDATE users SET city = 'Hamburg' WHERE id = 3; ALTER ändert dagegen die Struktur einer Tabelle, nicht die Werte.",
+      "choices": [
+        "ALTER",
+        "CHANGE",
+        "MODIFY"
+      ],
+      "typedAnswers": [
+        "UPDATE"
+      ],
+      "terms": [
+        "term-db-crud"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "db-025",
+      "question": "Was passiert bei UPDATE oder DELETE ohne WHERE?",
+      "answer": "Der Befehl gilt für alle Zeilen der Tabelle.",
+      "explanation": "Ein vergessenes WHERE ist ein klassischer Fehler. Vorher mit SELECT und derselben Bedingung prüfen, welche Zeilen betroffen sind. Manche Programme wie MySQL Workbench bremsen hier zusätzlich.",
+      "choices": [
+        "Der Befehl wird ignoriert, weil die Bedingung fehlt.",
+        "Der Befehl gilt für die zuletzt eingefügte Zeile.",
+        "Der Befehl ändert die erste Zeile der Tabelle."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-db-query"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "db-026",
+      "question": "Was ist der Unterschied zwischen DELETE und DROP TABLE?",
+      "answer": "DELETE löscht Zeilen, DROP TABLE löscht die ganze Tabelle samt Struktur.",
+      "explanation": "Nach DELETE FROM users ist die Tabelle leer, aber noch da. Nach DROP TABLE users gibt es sie nicht mehr.",
+      "choices": [
+        "DELETE löscht die Tabelle, DROP TABLE leert sie und behält die Struktur.",
+        "DELETE legt Zeilen in einen Papierkorb, DROP TABLE löscht sie endgültig.",
+        "Beide machen dasselbe, DROP TABLE ist nur die ältere Schreibweise."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-db-tabelle"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "db-027",
+      "question": "Was bedeutet NULL in einer Datenbank?",
+      "answer": "Es gibt keinen Wert, das Feld ist leer oder unbekannt.",
+      "explanation": "NULL ist etwas anderes als 0 oder ein leerer Text. Eine Telefonnummer, die niemand angegeben hat, ist NULL.",
+      "choices": [
+        "Das Feld enthält die Zahl 0 als Standardwert.",
+        "Das Feld enthält einen leeren Text ohne Zeichen.",
+        "Das Feld ist gesperrt und darf nicht geändert werden."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-db-null"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "db-028",
+      "question": "Was ist der Unterschied zwischen SQL- und NoSQL-Datenbanken?",
+      "answer": "SQL speichert in Tabellen mit festem Aufbau, NoSQL flexibler, etwa als Dokumente.",
+      "explanation": "MongoDB speichert zum Beispiel JSON-ähnliche Dokumente, Redis Schlüssel-Wert-Paare. Die Grenzen verschwimmen: PostgreSQL kann auch JSON speichern.",
+      "choices": [
+        "SQL läuft auf dem Server, NoSQL direkt im Browser der Nutzer.",
+        "SQL speichert Texte, NoSQL speichert Zahlen, Bilder und Dateien.",
+        "NoSQL kennt keine Beziehungen, SQL-Datenbanken kennen sie schon."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-db-nosql",
+        "term-db-schema"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "db-029",
+      "question": "Schreibe eine Abfrage, die alle Nutzer nach dem Namen sortiert zeigt (Tabelle users, Spalte name).",
+      "answer": "SELECT * FROM users ORDER BY name;",
+      "explanation": "Ohne Angabe wird aufsteigend sortiert, also von A nach Z. Mit DESC dreht man die Reihenfolge um.",
+      "choices": [
+        "SELECT * FROM users SORT BY name;",
+        "SELECT * FROM users ORDER name;",
+        "SELECT * FROM users SORTED name;"
+      ],
+      "typedAnswers": [
+        "SELECT * FROM users ORDER BY name",
+        "SELECT * FROM users ORDER BY name ASC",
+        "SELECT * FROM users ORDER BY users.name"
+      ],
+      "terms": [
+        "term-db-query"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "db-030",
+      "question": "Wann eignet sich eine NoSQL-Datenbank eher als eine SQL-Datenbank?",
+      "answer": "Bei Daten mit wechselnder Struktur, etwa Logs, Caches oder Dokumente.",
+      "explanation": "Für Daten mit vielen festen Beziehungen, etwa Kunden und Bestellungen, ist eine relationale Datenbank meist die bessere Wahl.",
+      "choices": [
+        "Bei Geldbuchungen, bei denen jede Änderung exakt stimmen muss.",
+        "Bei Daten mit vielen festen Beziehungen, etwa Kunden und Bestellungen.",
+        "Bei Auswertungen mit vielen JOINs über mehrere Tabellen."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-db-nosql"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "db-031",
+      "question": "Mit welchem Ausdruck prüft man in WHERE, ob ein Feld NULL ist?",
+      "answer": "IS NULL",
+      "explanation": "Beispiel: WHERE phone IS NULL. Ein Vergleich mit = NULL liefert nie einen Treffer, weil NULL als unbekannt gilt.",
+      "choices": [
+        "= NULL",
+        "== NULL",
+        "EQUALS NULL"
+      ],
+      "typedAnswers": [
+        "IS NULL",
+        "WHERE phone IS NULL",
+        "phone IS NULL"
+      ],
+      "terms": [
+        "term-db-null"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "db-032",
+      "question": "Was macht ein JOIN?",
+      "answer": "Er verbindet Zeilen zweier Tabellen über eine gemeinsame Spalte.",
+      "explanation": "Meist ist die gemeinsame Spalte der Fremdschlüssel. So bekommt man Bestellungen zusammen mit dem Namen des Kunden in einem Ergebnis. Die Tabellen selbst bleiben unverändert.",
+      "choices": [
+        "Er hängt zwei Tabellen zu einer neuen Tabelle zusammen.",
+        "Er kopiert alle Zeilen einer Tabelle in eine andere.",
+        "Er prüft, ob zwei Tabellen dieselben Spalten haben."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-db-join",
+        "term-db-fk"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "db-033",
+      "question": "Was ist der Unterschied zwischen INNER JOIN und LEFT JOIN?",
+      "answer": "INNER JOIN zeigt nur Treffer aus beiden Tabellen, LEFT JOIN alle Zeilen der linken.",
+      "explanation": "Mit LEFT JOIN erscheinen also auch Kunden ohne Bestellung. Ihre Bestellspalten sind dann NULL.",
+      "choices": [
+        "INNER JOIN zeigt alle Zeilen beider Tabellen, LEFT JOIN nur die der linken.",
+        "LEFT JOIN ist schneller, INNER JOIN liefert dafür genauere Ergebnisse.",
+        "INNER JOIN verbindet Spalten, LEFT JOIN verbindet ganze Tabellen."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-db-join"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "db-034",
+      "question": "Was steht bei einem LEFT JOIN in den Spalten der rechten Tabelle, wenn es keinen Treffer gibt?",
+      "answer": "NULL",
+      "explanation": "Die Zeile der linken Tabelle bleibt im Ergebnis, die fehlenden Werte sind NULL.",
+      "choices": [
+        "0",
+        "ein leerer Text",
+        "der Wert der Zeile davor"
+      ],
+      "typedAnswers": [
+        "NULL"
+      ],
+      "terms": [
+        "term-db-join",
+        "term-db-null"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "db-035",
+      "question": "Ergänze die Lücke: SELECT * FROM orders ___ customers ON orders.customer_id = customers.id;",
+      "answer": "JOIN",
+      "explanation": "ON gibt an, über welche Spalten die Tabellen verbunden werden. JOIN allein bedeutet INNER JOIN. LEFT, RIGHT und FULL JOIN sind hier ebenfalls gültig.",
+      "choices": [
+        "CONNECT",
+        "LINK",
+        "ATTACH"
+      ],
+      "typedAnswers": [
+        "JOIN",
+        "INNER JOIN",
+        "LEFT JOIN",
+        "LEFT OUTER JOIN",
+        "RIGHT JOIN",
+        "RIGHT OUTER JOIN",
+        "FULL JOIN",
+        "FULL OUTER JOIN"
+      ],
+      "terms": [
+        "term-db-join"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "db-036",
+      "question": "Was ist eine Aggregatfunktion?",
+      "answer": "Eine Funktion, die viele Zeilen zu einem Wert zusammenfasst, etwa COUNT.",
+      "explanation": "Weitere sind SUM, AVG, MIN und MAX. COUNT zählt, SUM addiert, AVG bildet den Durchschnitt, MIN und MAX finden den kleinsten und größten Wert.",
+      "choices": [
+        "Eine Funktion, die jeden Wert einer Spalte einzeln umwandelt.",
+        "Eine Funktion, die neue Zeilen in eine Tabelle einfügt.",
+        "Eine Funktion, die zwei Tabellen über einen Schlüssel verbindet."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-db-aggregat"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "db-037",
+      "question": "Schreibe eine Abfrage, die zählt, wie viele Zeilen die Tabelle users hat.",
+      "answer": "SELECT COUNT(*) FROM users;",
+      "explanation": "COUNT(*) zählt alle Zeilen. COUNT(spalte) zählt nur die Zeilen, in denen die Spalte nicht NULL ist.",
+      "choices": [
+        "SELECT SUM(*) FROM users;",
+        "SELECT LENGTH(users);",
+        "COUNT ROWS FROM users;"
+      ],
+      "typedAnswers": [
+        "SELECT COUNT(*) FROM users",
+        "SELECT COUNT(id) FROM users",
+        "SELECT COUNT(1) FROM users"
+      ],
+      "terms": [
+        "term-db-aggregat"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "db-038",
+      "question": "Wofür verwendet man GROUP BY?",
+      "answer": "Es fasst Zeilen mit gleichem Wert zusammen, damit man pro Gruppe zählen oder rechnen kann.",
+      "explanation": "Beispiel: SELECT city, COUNT(*) FROM users GROUP BY city; zählt die Nutzer pro Stadt.",
+      "choices": [
+        "Es sortiert das Ergebnis nach einer Spalte, aufsteigend oder absteigend.",
+        "Es verteilt eine große Tabelle auf mehrere kleinere Tabellen.",
+        "Es entfernt doppelte Spalten aus dem Ergebnis einer Abfrage mit JOIN."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-db-groupby",
+        "term-db-aggregat"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "db-039",
+      "question": "Was ist der Unterschied zwischen WHERE und HAVING?",
+      "answer": "WHERE filtert Zeilen vor dem Gruppieren, HAVING filtert Gruppen danach.",
+      "explanation": "Beispiel: GROUP BY city HAVING COUNT(*) > 10 zeigt Städte mit mehr als zehn Nutzern. Das geht mit WHERE nicht.",
+      "choices": [
+        "WHERE filtert Gruppen nach dem Gruppieren, HAVING filtert Zeilen davor.",
+        "HAVING ist die neuere Schreibweise für WHERE und macht dasselbe.",
+        "WHERE gilt für eine Tabelle, HAVING für mehrere Tabellen mit JOIN."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-db-groupby"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "db-040",
+      "question": "Was macht DISTINCT?",
+      "answer": "Es entfernt doppelte Zeilen aus dem Ergebnis.",
+      "explanation": "SELECT DISTINCT city FROM users; zeigt jede Stadt einmal, auch wenn viele Nutzer dort wohnen.",
+      "choices": [
+        "Es sortiert das Ergebnis nach der ersten Spalte.",
+        "Es markiert Spalten, die einen eigenen Index haben.",
+        "Es teilt das Ergebnis auf mehrere Seiten auf."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-db-query"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "db-041",
+      "question": "Mit welchem SQL-Befehl ändert man die Struktur einer Tabelle, etwa um eine Spalte hinzuzufügen?",
+      "answer": "ALTER TABLE",
+      "explanation": "Beispiel: ALTER TABLE users ADD COLUMN phone TEXT; In Django erledigen das die Migrationen.",
+      "choices": [
+        "UPDATE TABLE",
+        "MODIFY TABLE",
+        "CHANGE TABLE"
+      ],
+      "typedAnswers": [
+        "ALTER TABLE"
+      ],
+      "terms": [
+        "term-db-schema"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "db-042",
+      "question": "Was ist ein Constraint?",
+      "answer": "Eine Regel, die falsche Daten in einer Spalte verhindert, etwa NOT NULL.",
+      "explanation": "Weitere Beispiele sind UNIQUE und DEFAULT. Die Datenbank lehnt dann einen Befehl ab, der gegen die Regel verstößt. Auch Primär- und Fremdschlüssel sind Constraints.",
+      "choices": [
+        "Eine Abfrage, die regelmäßig nach einem Zeitplan ausgeführt wird.",
+        "Ein Limit, wie viele Nutzer gleichzeitig mit der Datenbank verbunden sind.",
+        "Eine Kopie einer Tabelle, die man lesen, aber nicht ändern kann."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-db-constraint"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "db-043",
+      "question": "Was bewirkt UNIQUE bei einer Spalte?",
+      "answer": "Jeder Wert darf in der Spalte höchstens einmal vorkommen, etwa bei E-Mail-Adressen.",
+      "explanation": "So kann sich niemand zweimal mit derselben Adresse registrieren. NULL-Werte zählen dabei meist nicht als doppelt.",
+      "choices": [
+        "Die Spalte darf nicht leer bleiben, jede Zeile braucht dort einen Wert.",
+        "Die Spalte wird beim Einfügen mit fortlaufenden Zahlen gefüllt.",
+        "Die Spalte bekommt einen Standardwert, wenn man nichts angibt."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-db-constraint"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "db-044",
+      "question": "Was bewirkt NOT NULL bei einer Spalte?",
+      "answer": "Die Spalte darf nicht leer bleiben, jede Zeile braucht dort einen Wert.",
+      "explanation": "In Django ist das der Standard. Mit null=True erlaubt man leere Werte.",
+      "choices": [
+        "Jeder Wert darf in der Spalte höchstens einmal vorkommen.",
+        "Die Spalte darf keine 0 enthalten, andere Zahlen sind erlaubt.",
+        "Die Spalte bekommt einen Standardwert, wenn man nichts angibt."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-db-constraint",
+        "term-db-null"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "db-045",
+      "question": "Was ist Normalisierung?",
+      "answer": "Tabellen so aufteilen, dass jede Information an genau einer Stelle steht.",
+      "explanation": "Statt die Adresse eines Kunden in jede Bestellung zu schreiben, steht sie einmal beim Kunden. Die Bestellung verweist per Fremdschlüssel darauf.",
+      "choices": [
+        "Alle Daten in eine große Tabelle legen, damit Abfragen schneller laufen.",
+        "Tabellen regelmäßig sichern, damit bei einem Fehler nichts verloren geht.",
+        "Alte Datensätze regelmäßig löschen, damit die Tabelle klein bleibt."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-db-normalisierung"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "db-046",
+      "question": "Welches Problem löst die Normalisierung?",
+      "answer": "Redundanz: doppelt gespeicherte Daten, die beim Ändern auseinanderlaufen.",
+      "explanation": "Steht eine Adresse an drei Stellen und wird nur an einer geändert, widersprechen sich die Daten.",
+      "choices": [
+        "Langsame Verbindungen zwischen dem Server und der Datenbank.",
+        "Fehlende Rechte, wenn Nutzer eine Tabelle ändern wollen.",
+        "Zu kleine Datentypen, wenn Zahlen sehr groß werden."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-db-normalisierung",
+        "term-db-redundanz"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "db-047",
+      "question": "Was ist ein Index?",
+      "answer": "Eine Hilfsstruktur, mit der die Datenbank Zeilen schneller findet.",
+      "explanation": "Er funktioniert wie das Register eines Buchs. Ohne Index muss die Datenbank jede Zeile durchsehen. Primärschlüssel und UNIQUE-Spalten bekommen automatisch einen Index.",
+      "choices": [
+        "Die fortlaufende Nummer, die jede neue Zeile bekommt.",
+        "Eine Liste aller Tabellen und Spalten der Datenbank.",
+        "Eine Kopie, mit der man gelöschte Zeilen zurückholt."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-db-index"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "db-048",
+      "question": "Welchen Nachteil hat ein Index?",
+      "answer": "Er braucht Speicher und macht Einfügen und Ändern etwas langsamer.",
+      "explanation": "Bei jeder Änderung muss der Index mitgepflegt werden. Deshalb legt man ihn gezielt auf Spalten, nach denen oft gesucht wird.",
+      "choices": [
+        "Er macht Abfragen mit WHERE auf dieser Spalte langsamer.",
+        "Er sperrt die Tabelle für andere Nutzer, solange er besteht.",
+        "Er wird bei jedem Neustart der Datenbank gelöscht."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-db-index"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "db-049",
+      "question": "Was ist eine Transaktion?",
+      "answer": "Mehrere Befehle, die zusammen ganz oder gar nicht ausgeführt werden.",
+      "explanation": "Schlägt ein Befehl fehl, werden auch die vorherigen zurückgenommen. Die Daten bleiben so in einem stimmigen Zustand.",
+      "choices": [
+        "Ein Befehl, der Geld zwischen zwei Konten überweist.",
+        "Die offene Verbindung zwischen Anwendung und Datenbank.",
+        "Eine Abfrage, die Daten aus mehreren Tabellen liest."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-db-transaktion"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "db-050",
+      "question": "Warum gehört eine Überweisung in eine Transaktion?",
+      "answer": "Abbuchen und Gutschreiben müssen beide klappen oder beide scheitern.",
+      "explanation": "Ohne Transaktion könnte nach einem Absturz Geld abgebucht, aber nirgends gutgeschrieben sein.",
+      "choices": [
+        "Damit die Überweisung schneller ausgeführt wird als ohne Transaktion.",
+        "Damit niemand sehen kann, wie viel Geld überwiesen wurde.",
+        "Damit die Bank eine Kopie der Überweisung bekommt."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-db-transaktion"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "db-051",
+      "question": "Was ist der Unterschied zwischen COMMIT und ROLLBACK?",
+      "answer": "COMMIT speichert die Änderungen einer Transaktion dauerhaft, ROLLBACK verwirft sie.",
+      "explanation": "Eine Transaktion beginnt mit BEGIN. In Django fasst transaction.atomic() Befehle zu einer Transaktion zusammen.",
+      "choices": [
+        "COMMIT verwirft die Änderungen, ROLLBACK speichert sie dauerhaft.",
+        "COMMIT lädt Änderungen zu GitHub hoch, ROLLBACK holt sie zurück.",
+        "COMMIT startet eine Transaktion, ROLLBACK wiederholt die letzte."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-db-transaktion"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "db-052",
+      "question": "Wofür steht ACID?",
+      "answer": "Atomarität, Konsistenz, Isolation, Dauerhaftigkeit: Eigenschaften zuverlässiger Transaktionen.",
+      "explanation": "Englisch: Atomicity, Consistency, Isolation, Durability. Relationale Datenbanken wie PostgreSQL erfüllen sie.",
+      "choices": [
+        "Access, Control, Identity, Data: die Bausteine der Rechte in einer Datenbank.",
+        "Abfrage, Cache, Index, Datei: die Teile, aus denen eine Abfrage besteht.",
+        "Automatisch, Codiert, Indiziert, Dupliziert: die Arten der Datenspeicherung."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-db-acid",
+        "term-db-transaktion"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "db-053",
+      "question": "Was macht ein ORM wie das Django-ORM?",
+      "answer": "Es übersetzt Python-Code in SQL, damit man Tabellen wie Objekte benutzt.",
+      "explanation": "User.objects.filter(city='Berlin') wird zu SELECT ... WHERE city = 'Berlin'. Mehr dazu im Deck Django und DRF.",
+      "choices": [
+        "Es speichert Python-Objekte als Dateien statt in einer Datenbank.",
+        "Es prüft SQL-Abfragen auf Tippfehler, bevor sie ausgeführt werden.",
+        "Es kopiert die Datenbank regelmäßig auf einen zweiten Server."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-db-orm"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "db-054",
+      "question": "Welcher Operator sucht nach einem Textmuster, zum Beispiel alle E-Mails, die mit a beginnen?",
+      "answer": "LIKE",
+      "explanation": "Beispiel: WHERE email LIKE 'a%'. Das Prozentzeichen steht für beliebig viele Zeichen, der Unterstrich für genau eines.",
+      "choices": [
+        "FIND",
+        "SEARCH",
+        "MATCHES"
+      ],
+      "typedAnswers": [
+        "LIKE",
+        "ILIKE"
+      ],
+      "terms": [
+        "term-db-query"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "db-055",
+      "question": "Schreibe eine Abfrage, die zählt, wie viele Nutzer es pro Stadt gibt (Tabelle users, Spalte city).",
+      "answer": "SELECT city, COUNT(*) FROM users GROUP BY city;",
+      "explanation": "GROUP BY bildet eine Gruppe pro Stadt, COUNT(*) zählt die Zeilen jeder Gruppe.",
+      "choices": [
+        "SELECT city, COUNT(*) FROM users GROUP city;",
+        "SELECT city, COUNT(*) FROM users WHERE city;",
+        "SELECT city, COUNT(*) FROM users ORDER BY city;"
+      ],
+      "typedAnswers": [
+        "SELECT city, COUNT(*) FROM users GROUP BY city",
+        "SELECT city, COUNT(id) FROM users GROUP BY city",
+        "SELECT city, COUNT(1) FROM users GROUP BY city",
+        "SELECT COUNT(*), city FROM users GROUP BY city"
+      ],
+      "terms": [
+        "term-db-groupby",
+        "term-db-aggregat"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "db-056",
+      "question": "Was passiert bei ON DELETE CASCADE, wenn man einen Kunden löscht?",
+      "answer": "Seine Bestellungen werden mit gelöscht.",
+      "explanation": "Die Regel steht am Fremdschlüssel. In Django heißt sie on_delete=models.CASCADE. Alternativen sind PROTECT (Löschen verhindern) und SET_NULL (Verweis leeren).",
+      "choices": [
+        "Seine Bestellungen wandern in eine Archivtabelle.",
+        "Seine Bestellungen bleiben ohne Kunde bestehen.",
+        "Der Kunde wird als gelöscht markiert und bleibt."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-db-fk",
+        "term-db-constraint"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "db-057",
+      "question": "Was bedeutet Isolation bei ACID?",
+      "answer": "Gleichzeitige Transaktionen stören sich nicht gegenseitig.",
+      "explanation": "Atomarität heißt ganz oder gar nicht, Dauerhaftigkeit heißt, dass gespeicherte Daten auch einen Absturz überstehen.",
+      "choices": [
+        "Eine Transaktion wird ganz oder gar nicht ausgeführt.",
+        "Gespeicherte Daten überstehen auch einen Absturz.",
+        "Jede Transaktion sieht Änderungen der anderen sofort."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-db-acid"
+      ],
+      "section": "level3"
+    },
+    {
+      "id": "db-058",
+      "question": "Was ist SQL-Injection?",
+      "answer": "Ein Angriff, bei dem Eingaben als SQL-Befehl ausgeführt werden.",
+      "explanation": "Das passiert, wenn Eingaben direkt in den SQL-Text geklebt werden. Mehr dazu im Deck Web-Sicherheit.",
+      "choices": [
+        "Ein Angriff, bei dem die Datenbank mit Anfragen überlastet wird.",
+        "Ein Fehler, bei dem eine Abfrage zu viele Zeilen zurückgibt.",
+        "Ein Verfahren, das fehlende Daten automatisch nachträgt."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-db-injection"
+      ],
+      "section": "level3"
+    },
+    {
+      "id": "db-059",
+      "question": "Wie schützt man eine Abfrage vor SQL-Injection?",
+      "answer": "Mit Prepared Statements: Die Eingabe wird getrennt vom SQL übergeben.",
+      "explanation": "Man spricht auch von parametrisierten Abfragen. Die Eingabe bleibt dann ein Wert und wird nie als Befehl gelesen. Das Django-ORM übergibt Werte von sich aus als Parameter.",
+      "choices": [
+        "Mit Abfragen, die alle Eingaben vorher in Großbuchstaben umwandeln.",
+        "Mit einem eigenen Server, auf dem allein die Datenbank läuft.",
+        "Mit einem Backup, das nach jeder Abfrage erstellt wird."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-db-prepared",
+        "term-db-injection"
+      ],
+      "section": "level3"
+    },
+    {
+      "id": "db-060",
+      "question": "Womit erstellt man ein Backup einer PostgreSQL-Datenbank?",
+      "answer": "Mit pg_dump: Es exportiert die Datenbank in eine Datei.",
+      "explanation": "Die Datei, der Dump, gehört regelmäßig an einen anderen Ort. Mit pg_restore oder psql spielt man ihn zurück. Ein Backup ist erst sicher, wenn man die Wiederherstellung einmal getestet hat.",
+      "choices": [
+        "Mit VACUUM: Es legt eine Kopie jeder Tabelle an.",
+        "Mit git commit: Git versioniert die Datenbank mit.",
+        "Mit ANALYZE: Es speichert den Stand in einer Datei."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-db-dump"
+      ],
+      "section": "level3"
+    },
+    {
+      "id": "db-061",
+      "question": "Wann nimmt man PostgreSQL statt SQLite?",
+      "answer": "Wenn viele Nutzer gleichzeitig schreiben oder mehrere Server auf die Daten zugreifen.",
+      "explanation": "SQLite lässt zur selben Zeit nur einen Schreibvorgang zu und liegt als Datei auf einem Rechner. Bei wenig Last läuft es auch produktiv gut.",
+      "choices": [
+        "Wenn die Anwendung lokal auf einem Rechner läuft und wenig Daten hat.",
+        "Wenn man ohne eigenen Datenbankserver und ohne Installation auskommen will.",
+        "Wenn alle Daten der Anwendung in einer einzigen Datei liegen sollen."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-db-dbms"
+      ],
+      "section": "level3"
+    },
+    {
+      "id": "db-062",
+      "question": "Was ist ein View in SQL?",
+      "answer": "Eine gespeicherte Abfrage, die man wie eine Tabelle abfragen kann.",
+      "explanation": "Ein View speichert keine eigenen Daten. Er vereinfacht komplizierte Abfragen. Nicht zu verwechseln mit einer View in Django.",
+      "choices": [
+        "Die grafische Ansicht einer Tabelle in einem Datenbankprogramm.",
+        "Eine Tabelle, die für alle anderen Nutzer gesperrt ist.",
+        "Eine Liste aller Abfragen, die zuletzt ausgeführt wurden."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-db-view"
+      ],
+      "section": "level3"
+    },
+    {
+      "id": "db-063",
+      "question": "Was ist eine Unterabfrage (Subquery)?",
+      "answer": "Eine Abfrage innerhalb einer anderen Abfrage, zum Beispiel in WHERE.",
+      "explanation": "Beispiel: SELECT * FROM users WHERE id IN (SELECT user_id FROM orders); zeigt alle Nutzer mit mindestens einer Bestellung.",
+      "choices": [
+        "Eine Abfrage, die von selbst nach einem Zeitplan ausgeführt wird.",
+        "Eine Abfrage, die bei einem Fehler automatisch wiederholt wird.",
+        "Eine Abfrage, die eine Kopie einer Tabelle anlegt."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-db-query"
+      ],
+      "section": "level3"
+    },
+    {
+      "id": "db-064",
+      "question": "Wie findet man heraus, warum eine Abfrage langsam ist?",
+      "answer": "Mit EXPLAIN vor dem SELECT: Es zeigt, wie die Datenbank die Abfrage ausführt.",
+      "explanation": "Steht dort, dass die ganze Tabelle durchsucht wird, fehlt oft ein Index. In PostgreSQL misst EXPLAIN ANALYZE zusätzlich die echte Laufzeit.",
+      "choices": [
+        "Mit SHOW TABLES vor dem SELECT: Es listet alle Tabellen auf.",
+        "Mit COUNT vor dem SELECT: Es zählt die Zeilen im Ergebnis vorab.",
+        "Mit VACUUM vor dem SELECT: Es räumt die Tabelle vorher auf."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-db-explain",
+        "term-db-index"
+      ],
+      "section": "level3"
+    },
+    {
+      "id": "db-065",
+      "question": "Auf welche Spalten legt man einen Index?",
+      "answer": "Auf Spalten, nach denen man oft sucht oder sortiert, weil das dann schneller geht.",
+      "explanation": "Typisch sind Fremdschlüssel und Felder wie E-Mail oder Datum. Ein Index auf jede Spalte bremst dagegen das Schreiben.",
+      "choices": [
+        "Auf Spalten mit Zahlen, weil sich Texte nicht indexieren lassen.",
+        "Auf Spalten, die oft geändert werden, weil Ändern dann schneller geht.",
+        "Auf Spalten mit vielen leeren Werten, weil sie sonst Platz kosten."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-db-index"
+      ],
+      "section": "level3"
+    },
+    {
+      "id": "db-066",
+      "question": "Wo gehört das Datenbank-Passwort einer Anwendung hin?",
+      "answer": "In eine Umgebungsvariable oder .env-Datei, damit es nicht in Git landet.",
+      "explanation": "In Django liest settings.py das Passwort dann zum Beispiel mit os.environ aus. Eine .env.example ohne echte Werte zeigt, welche Variablen nötig sind.",
+      "choices": [
+        "Direkt in settings.py, damit alle im Team es sofort haben.",
+        "In die README, damit neue Teammitglieder es leicht finden.",
+        "In eine eigene Tabelle der Datenbank, die es schützen soll."
+      ],
+      "typedAnswers": [],
+      "terms": [],
+      "section": "level3"
+    }
+  ],
+  "terms": [
+    {
+      "id": "term-db-datenbank",
+      "term": "Datenbank",
+      "definition": "Geordnete Sammlung von Daten, die dauerhaft gespeichert und gezielt abgefragt werden kann.",
+      "section": "basics"
+    },
+    {
+      "id": "term-db-relational",
+      "term": "Relationale Datenbank",
+      "definition": "Datenbank, die Daten in Tabellen speichert und die Tabellen miteinander verknüpft.",
+      "section": "basics"
+    },
+    {
+      "id": "term-db-tabelle",
+      "term": "Tabelle",
+      "definition": "Grundbaustein einer relationalen Datenbank. Jede Zeile ist ein Datensatz, jede Spalte ein Feld.",
+      "section": "basics"
+    },
+    {
+      "id": "term-db-dbms",
+      "term": "DBMS",
+      "definition": "Datenbankmanagementsystem: die Software, die eine Datenbank verwaltet, zum Beispiel PostgreSQL oder SQLite.",
+      "section": "basics"
+    },
+    {
+      "id": "term-db-sql",
+      "term": "SQL",
+      "definition": "Structured Query Language: die Sprache, mit der man relationale Datenbanken abfragt und ändert.",
+      "section": "basics"
+    },
+    {
+      "id": "term-db-crud",
+      "term": "CRUD",
+      "definition": "Create, Read, Update, Delete: die vier Grundoperationen auf Daten. In SQL: INSERT, SELECT, UPDATE, DELETE.",
+      "section": "basics"
+    },
+    {
+      "id": "term-db-pk",
+      "term": "Primärschlüssel",
+      "definition": "Spalte, die jede Zeile einer Tabelle eindeutig kennzeichnet, meist eine fortlaufende id.",
+      "section": "level1"
+    },
+    {
+      "id": "term-db-fk",
+      "term": "Fremdschlüssel",
+      "definition": "Spalte, die auf den Primärschlüssel einer anderen Tabelle verweist und so zwei Tabellen verbindet.",
+      "section": "level1"
+    },
+    {
+      "id": "term-db-beziehung",
+      "term": "Beziehung (1:1, 1:n, n:m)",
+      "definition": "Wie Datensätze zweier Tabellen zusammenhängen: eins zu eins, eins zu vielen oder viele zu vielen.",
+      "section": "level1"
+    },
+    {
+      "id": "term-db-zwischentabelle",
+      "term": "Zwischentabelle",
+      "definition": "Tabelle mit zwei Fremdschlüsseln, die eine n:m-Beziehung abbildet. Auch Verknüpfungstabelle genannt.",
+      "section": "level1"
+    },
+    {
+      "id": "term-db-null",
+      "term": "NULL",
+      "definition": "Markierung für einen fehlenden Wert. NULL ist weder 0 noch ein leerer Text.",
+      "section": "level1"
+    },
+    {
+      "id": "term-db-schema",
+      "term": "Schema",
+      "definition": "Bauplan der Datenbank: welche Tabellen, Spalten, Datentypen und Regeln es gibt.",
+      "section": "level1"
+    },
+    {
+      "id": "term-db-datentyp",
+      "term": "Datentyp",
+      "definition": "Legt fest, welche Werte eine Spalte aufnehmen kann, zum Beispiel INTEGER, TEXT, BOOLEAN oder DATE.",
+      "section": "level1"
+    },
+    {
+      "id": "term-db-query",
+      "term": "Abfrage (Query)",
+      "definition": "Ein SQL-Befehl an die Datenbank, meist zum Lesen von Daten, zum Beispiel SELECT * FROM users.",
+      "section": "level1"
+    },
+    {
+      "id": "term-db-nosql",
+      "term": "NoSQL",
+      "definition": "Sammelbegriff für Datenbanken ohne feste Tabellenstruktur, zum Beispiel Dokument-Datenbanken wie MongoDB oder Schlüssel-Wert-Speicher wie Redis.",
+      "section": "level1"
+    },
+    {
+      "id": "term-db-join",
+      "term": "JOIN",
+      "definition": "Verbindet Zeilen aus zwei Tabellen über eine gemeinsame Spalte, meist Fremdschlüssel und Primärschlüssel.",
+      "section": "level2"
+    },
+    {
+      "id": "term-db-aggregat",
+      "term": "Aggregatfunktion",
+      "definition": "Funktion, die viele Zeilen zu einem Wert zusammenfasst: COUNT, SUM, AVG, MIN, MAX.",
+      "section": "level2"
+    },
+    {
+      "id": "term-db-groupby",
+      "term": "GROUP BY",
+      "definition": "Fasst Zeilen mit gleichem Wert zu Gruppen zusammen, damit Aggregatfunktionen pro Gruppe rechnen.",
+      "section": "level2"
+    },
+    {
+      "id": "term-db-constraint",
+      "term": "Constraint",
+      "definition": "Regel für eine Spalte oder Tabelle, die falsche Daten verhindert, zum Beispiel NOT NULL, UNIQUE oder FOREIGN KEY.",
+      "section": "level2"
+    },
+    {
+      "id": "term-db-normalisierung",
+      "term": "Normalisierung",
+      "definition": "Tabellen so aufteilen, dass jede Information an genau einer Stelle steht.",
+      "section": "level2"
+    },
+    {
+      "id": "term-db-redundanz",
+      "term": "Redundanz",
+      "definition": "Dieselbe Information ist mehrfach gespeichert. Beim Ändern laufen die Kopien leicht auseinander.",
+      "section": "level2"
+    },
+    {
+      "id": "term-db-index",
+      "term": "Index",
+      "definition": "Hilfsstruktur, mit der die Datenbank Zeilen schneller findet, ähnlich dem Register eines Buchs.",
+      "section": "level2"
+    },
+    {
+      "id": "term-db-transaktion",
+      "term": "Transaktion",
+      "definition": "Mehrere Befehle, die zusammen ganz oder gar nicht ausgeführt werden. Abschluss mit COMMIT, Abbruch mit ROLLBACK.",
+      "section": "level2"
+    },
+    {
+      "id": "term-db-acid",
+      "term": "ACID",
+      "definition": "Atomarität, Konsistenz, Isolation, Dauerhaftigkeit: die vier Eigenschaften zuverlässiger Transaktionen.",
+      "section": "level2"
+    },
+    {
+      "id": "term-db-injection",
+      "term": "SQL-Injection",
+      "definition": "Angriff, bei dem eine Eingabe als Teil des SQL-Befehls ausgeführt wird.",
+      "section": "level3"
+    },
+    {
+      "id": "term-db-prepared",
+      "term": "Prepared Statement",
+      "definition": "Abfrage mit Platzhaltern. Die Eingaben werden getrennt vom SQL-Text übergeben und können ihn nicht verändern.",
+      "section": "level3"
+    },
+    {
+      "id": "term-db-orm",
+      "term": "ORM",
+      "definition": "Object-Relational Mapping: übersetzt Klassen und Objekte einer Programmiersprache in Tabellen und SQL, zum Beispiel das Django-ORM.",
+      "section": "level2"
+    },
+    {
+      "id": "term-db-dump",
+      "term": "Dump",
+      "definition": "Export einer Datenbank als Datei, aus der sie sich wiederherstellen lässt, bei PostgreSQL zum Beispiel mit pg_dump.",
+      "section": "level3"
+    },
+    {
+      "id": "term-db-explain",
+      "term": "EXPLAIN",
+      "definition": "Befehl, der zeigt, wie die Datenbank eine Abfrage ausführt (Abfrageplan). Hilft, langsame Abfragen zu finden.",
+      "section": "level3"
+    },
+    {
+      "id": "term-db-view",
+      "term": "View",
+      "definition": "Gespeicherte Abfrage, die man wie eine Tabelle abfragen kann. Sie speichert selbst keine Daten.",
+      "section": "level3"
+    }
+  ]
+}
