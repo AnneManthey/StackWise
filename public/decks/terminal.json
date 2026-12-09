@@ -4,7 +4,7 @@
   "title": "Terminal",
   "description": "Navigieren, Dateien, Rechte, Prozesse, Pipes und SSH: die Befehle der Linux-Shell, wie man sie lokal und auf einem Server braucht.",
   "language": "de",
-  "reviewedAt": "2026-12-07",
+  "reviewedAt": "2026-12-09",
   "cards": [
     {
       "id": "tm-001",
@@ -44,9 +44,9 @@
       "answer": "Man muss Befehle kennen, und manche löschen oder überschreiben ohne Rückfrage.",
       "explanation": "Vor dem Ausführen lohnt ein Blick auf den Pfad. Befehle aus dem Internet sollte man verstehen, bevor man sie einfügt, besonders mit sudo.",
       "choices": [
-        "Man kann damit Programme steuern, die keine grafische Oberfläche mitbringen, andere nicht.",
-        "Befehle wirken erst nach einem Neustart, deshalb fallen Fehler spät auf.",
-        "Es funktioniert ohne Internetverbindung nicht, weil Befehle online geprüft werden."
+        "Man kann nur lokal arbeiten, ein Zugriff auf Server ist darüber nicht möglich.",
+        "Dateien lassen sich darüber nur ansehen, aber nicht verändern.",
+        "Befehle laufen nur mit Administratorrechten, deshalb braucht man immer root."
       ],
       "typedAnswers": [],
       "terms": [
@@ -77,9 +77,9 @@
       "answer": "Befehl, dann Optionen, dann Argumente wie ein Pfad.",
       "explanation": "ls ist der Befehl, -l eine Option für die ausführliche Liste und /var das Argument, also der Ordner. Mehrere kurze Optionen lassen sich oft zusammenschreiben, etwa -la.",
       "choices": [
-        "Pfad, dann Befehl, dann das Ergebnis, das man erwartet.",
+        "Argument, dann Befehl, dann Optionen wie -l.",
         "Optionen, dann Befehl, dann Argumente wie ein Pfad.",
-        "Argument, dann Befehl, dann Optionen zum Speichern."
+        "Pfad, dann Befehl, dann Optionen wie -l."
       ],
       "typedAnswers": [],
       "terms": [
@@ -218,7 +218,7 @@
       "choices": [
         "mkdir -r a/b/c",
         "mkdir -a a/b/c",
-        "mkdir --all a/b/c"
+        "mkdir --recursive a/b/c"
       ],
       "typedAnswers": [
         "mkdir -p a/b/c",
@@ -294,7 +294,7 @@
       "choices": [
         "rm build",
         "rmdir build",
-        "del -all build"
+        "rm -f build"
       ],
       "typedAnswers": [
         "rm -r build",
@@ -419,7 +419,7 @@
       "explanation": "sudo fragt in der Regel nach dem eigenen Passwort. Nur nutzen, wenn der Befehl die Rechte wirklich braucht.",
       "choices": [
         "root apt update",
-        "admin apt update",
+        "su apt update",
         "apt update --root"
       ],
       "typedAnswers": [],
@@ -538,7 +538,7 @@
     },
     {
       "id": "tm-029",
-      "question": "Wie sucht man in der Datei app.log nach Zeilen mit dem Wort error, ohne auf Groß- und Kleinschreibung zu achten?",
+      "question": "Wie sucht man in app.log nach Zeilen mit error, egal ob groß oder klein geschrieben?",
       "answer": "grep -i error app.log",
       "explanation": "-i ignoriert die Schreibweise. Mit -n gibt grep zusätzlich die Zeilennummern aus.",
       "choices": [
@@ -624,7 +624,7 @@
       "choices": [
         "chown +x deploy.sh",
         "chmod -x deploy.sh",
-        "run +x deploy.sh"
+        "chmod +r deploy.sh"
       ],
       "typedAnswers": [
         "chmod +x deploy.sh",
@@ -770,11 +770,11 @@
       "id": "tm-051",
       "question": "Der Entwicklungsserver startet nicht, weil Port 8000 belegt ist. Wie findet man den Prozess unter Linux?",
       "answer": "lsof -i :8000",
-      "explanation": "lsof zeigt Programm und PID, die man dann mit kill beenden kann. Alternativ listet ss -ltnp alle lauschenden Ports. Für Prozesse anderer Benutzer braucht es sudo.",
+      "explanation": "lsof zeigt Programm und PID, die man dann mit kill beenden kann. Alternativ listet ss -ltnp alle lauschenden Ports. Für fremde Prozesse braucht es sudo.",
       "choices": [
         "ps -p 8000",
-        "kill -l 8000",
-        "find -port 8000"
+        "lsof -p 8000",
+        "netstat -p 8000"
       ],
       "typedAnswers": [
         "lsof -i :8000",
@@ -807,7 +807,7 @@
       "id": "tm-052",
       "question": "Was bewirkt ein & am Ende eines Befehls?",
       "answer": "Der Befehl läuft im Hintergrund, und die Eingabe ist sofort wieder frei.",
-      "explanation": "Mit jobs sieht man solche Aufträge, mit fg holt man sie zurück. Beim Schließen der Sitzung können sie beendet werden. Dagegen helfen nohup oder tmux, für Dauerbetrieb ein Dienst.",
+      "explanation": "Mit jobs sieht man solche Aufträge, mit fg holt man sie zurück. Beim Schließen der Sitzung können sie enden, dagegen helfen nohup oder tmux.",
       "choices": [
         "Der Befehl wartet, bis der vorherige beendet ist, und startet dann von selbst.",
         "Der Befehl läuft mit höherem Vorrang und bekommt mehr Rechenzeit zugeteilt.",
@@ -823,11 +823,11 @@
       "id": "tm-053",
       "question": "Wie setzt man in Bash die Variable DEBUG auf 1, sodass auch gestartete Programme sie sehen?",
       "answer": "export DEBUG=1",
-      "explanation": "Das gilt für die laufende Sitzung. Dauerhaft trägt man die Zeile zum Beispiel in ~/.bashrc ein. Geheimnisse gehören nicht in Dateien, die im Repository landen.",
+      "explanation": "Ohne export sieht nur die Shell die Variable. Das gilt für die laufende Sitzung, dauerhaft trägt man die Zeile zum Beispiel in ~/.bashrc ein.",
       "choices": [
-        "set DEBUG 1",
-        "env DEBUG: 1",
-        "let $DEBUG=1"
+        "set -x DEBUG=1",
+        "DEBUG=1",
+        "export $DEBUG=1"
       ],
       "typedAnswers": [
         "export DEBUG=1",
@@ -861,11 +861,11 @@
     {
       "id": "tm-055",
       "question": "Ein Programm meldet Permission denied beim Schreiben in einen Ordner. Wie geht man vor?",
-      "answer": "Mit ls -ld Eigentümer und Rechte prüfen und sie gezielt anpassen, etwa mit chown.",
+      "answer": "Mit ls -ld Eigentümer und Rechte prüfen und gezielt anpassen, etwa mit chown oder chmod.",
       "explanation": "Zum Anlegen von Dateien braucht man Schreib- und Ausführungsrecht auf dem Ordner. chmod 777 behebt die Meldung, öffnet den Ordner aber für alle.",
       "choices": [
-        "Mit chmod -R 777 den Ordner samt Inhalt freigeben, damit das Programm sicher schreiben kann.",
-        "Das Programm künftig mit sudo starten, damit es in diesem Ordner immer schreiben darf.",
+        "Mit chmod -R 777 den Ordner samt Inhalt für alle freigeben.",
+        "Das Programm künftig mit sudo starten, damit es dort schreiben darf.",
         "Mit chmod +x das Programm ausführbar machen, damit es in den Ordner schreiben darf."
       ],
       "typedAnswers": [],
@@ -881,9 +881,9 @@
       "answer": "find . -name \"*.log\"",
       "explanation": "Der Punkt ist der Startordner. Die Anführungszeichen verhindern, dass die Shell den Stern schon vorher ersetzt.",
       "choices": [
-        "grep . -name \"*.log\"",
-        "ls . -find \"*.log\"",
-        "find \"*.log\" -in ."
+        "grep -r \"*.log\" .",
+        "find . -type \"*.log\"",
+        "ls -R \"*.log\""
       ],
       "typedAnswers": [
         "find . -name \"*.log\"",
@@ -936,13 +936,13 @@
     },
     {
       "id": "tm-042",
-      "question": "Wie kopiert man die lokale Datei backup.tar.gz ins Verzeichnis /tmp des Servers deploy@example.com?",
+      "question": "Wie kopiert man backup.tar.gz per SSH nach /tmp auf deploy@example.com?",
       "answer": "scp backup.tar.gz deploy@example.com:/tmp",
       "explanation": "scp nutzt SSH. Der Doppelpunkt trennt Rechner und Pfad. Für viele Dateien oder Fortsetzen nach Abbruch eignet sich rsync.",
       "choices": [
         "scp backup.tar.gz deploy@example.com/tmp",
         "cp backup.tar.gz deploy@example.com:/tmp",
-        "ssh backup.tar.gz deploy@example.com:/tmp"
+        "scp deploy@example.com:/tmp backup.tar.gz"
       ],
       "typedAnswers": [
         "scp backup.tar.gz deploy@example.com:/tmp",
@@ -968,7 +968,7 @@
       "explanation": "df zeigt den belegten und freien Platz je Dateisystem. Eine volle Platte ist eine häufige Ursache für Ausfälle auf Servern.",
       "choices": [
         "du -h",
-        "ls -h",
+        "df -i",
         "free -h"
       ],
       "typedAnswers": [
@@ -990,7 +990,7 @@
       "choices": [
         "df -sh logs",
         "ls -sh logs",
-        "size -h logs"
+        "wc -c logs"
       ],
       "typedAnswers": [
         "du -sh logs",
@@ -1012,8 +1012,8 @@
       "explanation": "Mit start, stop und restart steuert man ihn, mit enable startet er beim Booten. Das gilt für Systeme mit systemd.",
       "choices": [
         "systemctl enable nginx",
-        "journalctl nginx",
-        "which nginx"
+        "systemctl reload nginx",
+        "nginx --version"
       ],
       "typedAnswers": [
         "systemctl status nginx",
@@ -1032,7 +1032,7 @@
       "answer": "Mit journalctl und der Option -u für den Dienstnamen.",
       "explanation": "Zum Beispiel journalctl -u nginx, mit -f läuft die Anzeige mit. Manche Programme schreiben zusätzlich eigene Dateien unter /var/log.",
       "choices": [
-        "Mit systemctl und der Option -l für alle früheren Starts.",
+        "Mit journalctl und der Option -k für den Dienstnamen.",
         "Mit dmesg und dem Dienstnamen als zusätzlichem Argument.",
         "Mit history und einem Filter auf den Namen des Dienstes."
       ],
@@ -1100,7 +1100,7 @@
       "explanation": "1 ist die Standardausgabe, 2 die Fehlerausgabe. Typisch in Cronjobs: befehl >> log.txt 2>&1. Die Reihenfolge ist wichtig.",
       "choices": [
         "Der Befehl wird nach einem Fehler noch ein zweites Mal versucht.",
-        "Die normale Ausgabe geht an dasselbe Ziel wie die Fehlermeldungen.",
+        "Fehlermeldungen und normale Ausgabe werden getrennt in zwei Dateien geschrieben.",
         "Fehlermeldungen werden verworfen, die normale Ausgabe bleibt."
       ],
       "typedAnswers": [],
@@ -1115,7 +1115,7 @@
       "answer": "ssh-keygen -t ed25519",
       "explanation": "Dabei kann man eine Passphrase setzen. Den öffentlichen Schlüssel (Endung .pub) hinterlegt man auf dem Server, zum Beispiel mit ssh-copy-id.",
       "choices": [
-        "ssh -keygen ed25519",
+        "ssh-keygen -b ed25519",
         "ssh-add -t ed25519",
         "ssh-copy-id -t ed25519"
       ],

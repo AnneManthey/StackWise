@@ -4,12 +4,12 @@
   "title": "Python",
   "description": "Datentypen, Listen und Dictionaries, Funktionen, Klassen, Exceptions sowie venv und pip: die Grundlagen von Python.",
   "language": "de",
-  "reviewedAt": "2026-12-03",
+  "reviewedAt": "2026-12-09",
   "cards": [
     {
       "id": "py-001",
       "question": "Wofür wird Python verwendet?",
-      "answer": "Als Allzwecksprache für Webbackends (zum Beispiel mit Django), Automatisierung und Skripte, Datenanalyse und KI.",
+      "answer": "Als Allzwecksprache, etwa für Webbackends (Django), Skripte und Automatisierung, Datenanalyse und KI.",
       "explanation": "Python ist nicht auf ein Gebiet festgelegt. Besonders verbreitet ist es dort, wo Lesbarkeit und viele fertige Bibliotheken zählen: Backends, Skripte für Routineaufgaben, Data Science und Machine Learning.",
       "choices": [
         "Als Sprache für Oberflächen im Browser, zum Beispiel mit Angular oder React, die das DOM verändern.",
@@ -35,19 +35,19 @@
       "typedAnswers": [],
       "terms": [
         "term-py-stdlib",
-        "term-py-pypi"
+        "term-py-package"
       ],
       "section": "basics"
     },
     {
       "id": "py-003",
       "question": "Welche Nachteile und Grenzen hat Python?",
-      "answer": "Es ist langsamer als kompilierte Sprachen wie C, Rust oder Go, und Typfehler fallen oft erst beim Ausführen auf.",
+      "answer": "Es ist langsamer als kompilierte Sprachen wie C, Rust oder Go, Typfehler fallen oft erst beim Ausführen auf.",
       "explanation": "Für rechenintensive Teile nutzt man deshalb oft Bibliotheken, die intern in C geschrieben sind. Type Hints und Werkzeuge wie mypy helfen gegen die späten Typfehler.",
       "choices": [
-        "Es gibt wenige Bibliotheken, deshalb muss man vieles selbst schreiben und Standardaufgaben neu lösen.",
-        "Der Code lässt sich schwer lesen, weil geschweifte Klammern und Semikolons die Blöcke trennen.",
-        "Es läuft nur auf Windows, für andere Betriebssysteme fehlt ein passender Interpreter."
+        "Es ist für Webanwendungen ungeeignet, weil es keine Frameworks für Server gibt.",
+        "Es braucht einen Compiler, deshalb muss man den Code vor jedem Start einzeln übersetzen.",
+        "Es hat keinen Speicherschutz, deshalb stürzen Programme oft mit Speicherzugriffsfehlern ab."
       ],
       "typedAnswers": [],
       "terms": [
@@ -59,12 +59,12 @@
     {
       "id": "py-004",
       "question": "Was bedeutet es, dass Python dynamisch typisiert ist?",
-      "answer": "Der Typ hängt am Wert und nicht an der Variablen, deshalb kann eine Variable nacheinander verschiedene Typen enthalten.",
+      "answer": "Der Typ hängt am Wert, nicht an der Variablen, sie kann also nacheinander verschiedene Typen enthalten.",
       "explanation": "Mit x = 5 und danach x = \"fünf\" ist alles in Ordnung. Ob eine Operation zum Typ passt, merkt Python erst beim Ausführen, zum Beispiel bei 5 + \"fünf\" mit einem TypeError.",
       "choices": [
         "Der Typ einer Variablen steht beim Anlegen fest und lässt sich später nicht mehr ändern.",
-        "Python wandelt Werte bei Bedarf automatisch um, sodass Operationen mit gemischten Typen meist ohne Fehler laufen.",
-        "Zahlen haben einen festen Typ, Texte und Listen werden beim Zugriff umgewandelt."
+        "Python wandelt Werte bei Bedarf automatisch um, sodass Operationen mit gemischten Typen ohne Fehler laufen.",
+        "Der Typ wird vor dem Start geprüft, deshalb fallen Typfehler schon vor der Ausführung auf."
       ],
       "typedAnswers": [],
       "terms": [
@@ -142,9 +142,7 @@
       ],
       "typedAnswers": [
         "import",
-        "from import",
-        "from ... import",
-        "import from"
+        "from ... import"
       ],
       "terms": [
         "term-py-module",
@@ -159,8 +157,8 @@
       "explanation": "Man braucht sie nicht zu installieren, ein import genügt. Alles darüber hinaus, etwa requests oder Django, kommt als Paket über pip aus PyPI dazu.",
       "choices": [
         "Die Sammlung von Paketen, die man über pip aus PyPI installiert, zum Beispiel requests und Django.",
-        "Die Sammlung der Kommandozeilenbefehle, die der Interpreter beim Start mit python kennt.",
-        "Die Sammlung der Dateien, die ein Projekt in seinem Ordner und in der venv mitbringt."
+        "Die Dokumentation von Python mit allen Modulen und Beispielen, die auf python.org bereitsteht.",
+        "Die Sammlung der eingebauten Funktionen wie print, len und range, die ohne import verfügbar sind."
       ],
       "typedAnswers": [],
       "terms": [
@@ -176,7 +174,7 @@
       "choices": [
         "Die Spezifikation des Interpreters, die beschreibt, wie Python-Code in Bytecode übersetzt wird.",
         "Der Standard für Paketnamen, der festlegt, wie Pakete in PyPI heißen und versioniert werden.",
-        "Die Sammlung der Sicherheitsregeln, die Python-Code vor dem Ausführen prüft und gegebenenfalls ablehnt."
+        "Der Vorschlag für Type Hints, der festlegt, wie man Typen im Code angibt."
       ],
       "typedAnswers": [],
       "terms": [
@@ -186,13 +184,13 @@
     },
     {
       "id": "py-011",
-      "question": "Was ist der übliche, moderne Weg, einen Text mit eingesetzten Variablen zu bauen, zum Beispiel „Hallo Anne“ aus name = \"Anne\"?",
+      "question": "Wie baut man einen Text mit eingesetzter Variable, zum Beispiel „Hallo Anne“ aus name = \"Anne\"?",
       "answer": "Mit einem f-String: f\"Hallo {name}\".",
       "explanation": "Das f vor dem Anführungszeichen schaltet den Platzhalter in geschweiften Klammern ein. Dort darf auch ein Ausdruck stehen, zum Beispiel {preis * 2}.",
       "choices": [
-        "Mit einem Schrägstrich-String: \"Hallo \\{name}\".",
-        "Mit einem Dollar-String: \"Hallo ${name}\".",
-        "Mit einem Prozent-String: \"Hallo %{name}\"."
+        "Mit Backticks: `Hallo ${name}`.",
+        "Mit doppelten Klammern: \"Hallo {{name}}\".",
+        "Mit einem Prozentzeichen: \"Hallo %name\"."
       ],
       "typedAnswers": [],
       "terms": [
@@ -311,7 +309,7 @@
       "id": "py-017",
       "question": "Was ist ein Dictionary?",
       "answer": "Eine Sammlung von Schlüssel-Wert-Paaren, bei der man über den Schlüssel auf den Wert zugreift.",
-      "explanation": "Beispiel: person = {\"name\": \"Anne\", \"alter\": 30}, danach liefert person[\"name\"] den Wert \"Anne\". Die Schlüssel sind eindeutig und müssen hashbar sein, praktisch also unveränderbar, zum Beispiel Strings oder Zahlen. Seit Python 3.7 behält ein Dictionary die Einfügereihenfolge.",
+      "explanation": "Beispiel: person = {\"name\": \"Anne\", \"alter\": 30}, danach liefert person[\"name\"] den Wert \"Anne\". Die Schlüssel sind eindeutig und in der Regel unveränderbar, zum Beispiel Strings oder Zahlen. Seit Python 3.7 behält ein Dictionary die Einfügereihenfolge.",
       "choices": [
         "Eine geordnete Folge von Werten, auf die man über eine Zahl als Position zugreift.",
         "Eine Sammlung ohne Duplikate, in der jeder Wert nur einmal vorkommen kann.",
@@ -325,18 +323,17 @@
     },
     {
       "id": "py-018",
-      "question": "Was passiert bei person[\"alter\"], wenn der Schlüssel nicht existiert, und was bei person.get(\"alter\")?",
-      "answer": "Der Zugriff mit eckigen Klammern löst einen KeyError aus, get liefert None zurück.",
-      "explanation": "get ist die sichere Variante. Man kann als zweites Argument einen Standardwert angeben, zum Beispiel person.get(\"alter\", 0).",
+      "question": "Was passiert bei person[\"alter\"], wenn der Schlüssel nicht existiert?",
+      "answer": "Es löst einen KeyError aus.",
+      "explanation": "Der Zugriff mit eckigen Klammern geht davon aus, dass der Schlüssel existiert. Wer das nicht sicher weiß, nutzt get oder prüft vorher mit in.",
       "choices": [
-        "Beide liefern None zurück, der Unterschied liegt nur in der Schreibweise des Zugriffs.",
-        "Der Zugriff mit eckigen Klammern liefert None zurück, get löst einen KeyError aus.",
-        "Beide legen den Schlüssel mit dem Wert None neu an, der Unterschied liegt in der Rückgabe."
+        "Es liefert None zurück.",
+        "Es legt den Schlüssel mit dem Wert None neu an.",
+        "Es löst einen IndexError aus."
       ],
       "typedAnswers": [],
       "terms": [
         "term-py-dict",
-        "term-py-none",
         "term-py-exception"
       ],
       "section": "level1"
@@ -397,19 +394,18 @@
     },
     {
       "id": "py-022",
-      "question": "Was sind __init__ und self in einer Klasse?",
-      "answer": "__init__ läuft beim Erzeugen einer Instanz und setzt die Attribute, self verweist auf die jeweilige Instanz.",
-      "explanation": "Beispiel: class Hund: def __init__(self, name): self.name = name. Mit Hund(\"Rex\") entsteht eine Instanz, deren Attribut name \"Rex\" ist. self übergibt Python automatisch beim Aufruf.",
+      "question": "Was macht __init__ in einer Klasse?",
+      "answer": "Die Methode läuft beim Erzeugen einer Instanz und setzt deren Attribute.",
+      "explanation": "Beispiel: class Hund: def __init__(self, name): self.name = name. Mit Hund(\"Rex\") entsteht eine Instanz, deren Attribut name \"Rex\" ist.",
       "choices": [
-        "__init__ löscht eine Instanz beim Beenden, self verweist auf die Klasse, aus der sie stammt.",
-        "__init__ importiert die Klasse in andere Dateien, self verweist auf die Datei, in der sie liegt.",
-        "__init__ erzeugt die Klasse beim Start des Programms, self verweist auf das Hauptmodul."
+        "Die Methode läuft beim Löschen einer Instanz und räumt deren Attribute auf.",
+        "Die Methode läuft beim Import der Klasse und legt die Klassenattribute fest.",
+        "Die Methode läuft bei jedem Methodenaufruf und prüft die Attribute der Instanz."
       ],
       "typedAnswers": [],
       "terms": [
         "term-py-class",
         "term-py-instance",
-        "term-py-self",
         "term-py-init"
       ],
       "section": "level1"
@@ -417,12 +413,12 @@
     {
       "id": "py-023",
       "question": "Wie fängt man einen Fehler ab, damit das Programm nicht abbricht?",
-      "answer": "Mit try und except: Im try-Block steht der riskante Code, im except-Block die Reaktion auf den Fehler.",
+      "answer": "Mit try und except: Im try steht der riskante Code, im except die Reaktion auf den Fehler.",
       "explanation": "Beispiel: try: zahl = int(text) except ValueError: zahl = 0. Man nennt die erwartete Fehlerart im except. So bleibt der Code lesbar, und andere Fehler fallen weiter auf.",
       "choices": [
-        "Mit if und else: Die Bedingung prüft das Ergebnis, im else-Block steht die Reaktion.",
-        "Mit catch und throw: Im catch-Block steht der riskante Code, im throw-Block die Reaktion.",
-        "Mit assert und finally: Die Zusicherung prüft das Ergebnis, im finally-Block steht die Reaktion."
+        "Mit if und else: Das if prüft das Ergebnis, im else steht die Reaktion auf den Fehler.",
+        "Mit catch und throw: Im catch steht der riskante Code, im throw die Reaktion auf den Fehler.",
+        "Mit assert und finally: Das assert prüft das Ergebnis, im finally steht die Reaktion auf den Fehler."
       ],
       "typedAnswers": [],
       "terms": [
@@ -448,13 +444,13 @@
     },
     {
       "id": "py-025",
-      "question": "Was ist eine virtuelle Umgebung (venv) und warum nutzt man sie?",
+      "question": "Was ist eine virtuelle Umgebung (venv)?",
       "answer": "Ein isolierter Ordner mit eigenem Interpreter und eigenen Paketen pro Projekt.",
-      "explanation": "So stören sich die Versionen verschiedener Projekte nicht. Ohne venv landen alle Pakete systemweit, und zwei Projekte mit unterschiedlichen Versionen derselben Bibliothek geraten in Konflikt. Der Ordner .venv gehört in die .gitignore und wird nicht eingecheckt.",
+      "explanation": "So stören sich die Versionen verschiedener Projekte nicht. Der Ordner .venv gehört in die .gitignore und wird nicht eingecheckt.",
       "choices": [
         "Ein Container mit eigenem Betriebssystem, in dem das Projekt auf jedem Rechner gleich läuft.",
         "Eine Cloud-Umgebung, in der das Projekt auf einem Server gehostet und ausgeführt wird.",
-        "Ein Verzeichnis mit dem Quelltext des Projekts, das man zum Teilen auf GitHub hochlädt."
+        "Ein Werkzeug, das Pakete aus PyPI herunterlädt und im System installiert."
       ],
       "typedAnswers": [],
       "terms": [
@@ -475,11 +471,7 @@
       "typedAnswers": [
         "python -m venv .venv",
         "python3 -m venv .venv",
-        "py -m venv .venv",
-        "python -m venv venv",
-        "python3 -m venv venv",
-        "py -m venv venv",
-        "python -m venv env"
+        "py -m venv .venv"
       ],
       "terms": [
         "term-py-venv"
@@ -490,7 +482,7 @@
       "id": "py-027",
       "question": "Wie aktiviert man eine venv im Ordner .venv unter Windows in PowerShell?",
       "answer": ".venv\\Scripts\\Activate.ps1",
-      "explanation": "Danach steht (.venv) vor der Eingabezeile, und python und pip stammen aus der Umgebung. Unter macOS und Linux nutzt man source .venv/bin/activate, beenden kann man sie mit deactivate.",
+      "explanation": "Danach steht (.venv) vor der Eingabezeile. Unter macOS und Linux nutzt man source .venv/bin/activate, beenden kann man die Umgebung mit deactivate.",
       "choices": [
         ".venv\\bin\\activate.ps1",
         ".venv\\Scripts\\Start.ps1",
@@ -527,13 +519,13 @@
     },
     {
       "id": "py-029",
-      "question": "Wofür dient die Datei requirements.txt und wie installiert man daraus alle Pakete?",
-      "answer": "Sie listet die Pakete eines Projekts mit Versionen. Mit pip install -r requirements.txt installiert man alle auf einmal.",
-      "explanation": "Erzeugen kann man die Datei mit pip freeze > requirements.txt. freeze listet auch Pakete auf, die nur als Abhängigkeit anderer Pakete installiert wurden. So lässt sich dieselbe Umgebung auf einem anderen Rechner oder auf dem Server nachbauen.",
+      "question": "Wofür dient die Datei requirements.txt?",
+      "answer": "Sie listet die Pakete des Projekts mit ihren Versionen.",
+      "explanation": "So lässt sich dieselbe Umgebung auf einem anderen Rechner oder auf dem Server nachbauen. Erzeugen kann man die Datei mit pip freeze > requirements.txt.",
       "choices": [
-        "Sie listet die Dateien eines Projekts. Mit pip install -f requirements.txt kopiert man alle auf einmal.",
-        "Sie listet die Befehle eines Projekts. Mit pip run requirements.txt führt man alle auf einmal aus.",
-        "Sie listet die Tests eines Projekts. Mit pip test requirements.txt startet man alle auf einmal."
+        "Sie listet die Umgebungsvariablen des Projekts mit ihren Werten.",
+        "Sie listet die Dateien, die Git beim Commit ignoriert.",
+        "Sie listet die Module des Projekts mit ihren Importen."
       ],
       "typedAnswers": [],
       "terms": [
@@ -544,13 +536,87 @@
     },
     {
       "id": "py-030",
-      "question": "Wie wandelt man den Text \"42\" in eine Zahl um, und was passiert bei \"abc\"?",
-      "answer": "Mit int(\"42\") erhält man 42, bei int(\"abc\") entsteht ein ValueError.",
-      "explanation": "Eingaben mit input() sind immer Strings, deshalb muss man sie für Rechnungen umwandeln. Bei unsicheren Eingaben fängt man den ValueError mit try und except ab.",
+      "question": "Wie wandelt man den Text \"42\" in eine Zahl um?",
+      "answer": "Mit int(\"42\"), das ergibt 42.",
+      "explanation": "Eingaben mit input() sind immer Strings, deshalb muss man sie für Rechnungen umwandeln. Für Kommazahlen gibt es float.",
       "choices": [
-        "Mit int(\"42\") erhält man 42, bei int(\"abc\") entsteht der Wert 0.",
-        "Mit int(\"42\") erhält man 42, bei int(\"abc\") entsteht der Wert None.",
-        "Mit int(\"42\") erhält man \"42\", bei int(\"abc\") entsteht ein TypeError."
+        "Mit integer(\"42\"), das ergibt 42.",
+        "Mit number(\"42\"), das ergibt 42.",
+        "Mit parseInt(\"42\"), das ergibt 42."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-py-exception"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "py-061",
+      "question": "Was liefert person.get(\"alter\"), wenn der Schlüssel nicht existiert?",
+      "answer": "Es liefert None zurück, ohne einen Fehler.",
+      "explanation": "get ist die sichere Variante zum Zugriff mit eckigen Klammern. Als zweites Argument kann man einen Standardwert angeben, zum Beispiel person.get(\"alter\", 0).",
+      "choices": [
+        "Es löst einen KeyError aus, weil der Schlüssel fehlt.",
+        "Es legt den Schlüssel mit dem Wert None neu an.",
+        "Es liefert einen leeren String, ohne den Schlüssel anzulegen."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-py-dict",
+        "term-py-none"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "py-062",
+      "question": "Worauf verweist self in einer Methode?",
+      "answer": "Auf die Instanz, mit der die Methode aufgerufen wird.",
+      "explanation": "Bei hund.bellen() übergibt Python hund automatisch als ersten Parameter. Über self greift die Methode auf die Attribute und Methoden dieser Instanz zu.",
+      "choices": [
+        "Auf die Klasse, zu der die Methode gehört.",
+        "Auf die Elternklasse, von der die Klasse erbt.",
+        "Auf das Modul, in dem die Klasse definiert ist."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-py-self",
+        "term-py-instance"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "py-063",
+      "question": "Wie installiert man alle Pakete aus requirements.txt?",
+      "answer": "pip install -r requirements.txt",
+      "explanation": "Die Option -r (requirement) liest die Datei zeilenweise und installiert jedes Paket in der Version, die dort steht. Vorher sollte die venv aktiv sein.",
+      "choices": [
+        "pip install -f requirements.txt",
+        "pip run requirements.txt",
+        "pip install requirements.txt"
+      ],
+      "typedAnswers": [
+        "pip install -r requirements.txt",
+        "python -m pip install -r requirements.txt",
+        "python3 -m pip install -r requirements.txt",
+        "py -m pip install -r requirements.txt",
+        "pip3 install -r requirements.txt",
+        "pip install --requirement requirements.txt"
+      ],
+      "terms": [
+        "term-py-requirements",
+        "term-py-pip"
+      ],
+      "section": "level1"
+    },
+    {
+      "id": "py-064",
+      "question": "Was passiert bei int(\"abc\")?",
+      "answer": "Es entsteht ein ValueError.",
+      "explanation": "Der Text lässt sich nicht als Zahl lesen. Bei unsicheren Eingaben fängt man den ValueError mit try und except ab.",
+      "choices": [
+        "Es entsteht der Wert 0.",
+        "Es entsteht der Wert None.",
+        "Es entsteht ein TypeError."
       ],
       "typedAnswers": [],
       "terms": [
@@ -581,8 +647,8 @@
       "explanation": "Zwei Listen mit gleichem Inhalt sind gleich (==), aber nicht identisch (is), weil es zwei Objekte sind. Üblich ist is nur für None: if wert is None.",
       "choices": [
         "== vergleicht das Objekt, is prüft, ob die Werte übereinstimmen.",
-        "== gilt für Zahlen und Texte, is gilt für Listen und Dictionaries.",
-        "== ist die ältere Schreibweise, is löst sie ab Python 3 vollständig ab."
+        "== vergleicht nur Zahlen und Texte, is vergleicht alle anderen Typen.",
+        "== prüft Wert und Typ, is prüft nur den Typ."
       ],
       "typedAnswers": [],
       "terms": [
@@ -593,12 +659,12 @@
     {
       "id": "py-033",
       "question": "Was ist der Unterschied zwischen veränderbaren und unveränderbaren Typen?",
-      "answer": "Veränderbare Objekte (list, dict, set) lassen sich nach dem Erzeugen ändern, unveränderbare (int, str, tuple) nicht.",
+      "answer": "Veränderbare (list, dict, set) lassen sich nach dem Erzeugen ändern, unveränderbare (int, str, tuple) nicht.",
       "explanation": "Bei einem str erzeugt jede Änderung ein neues Objekt, s[0] = \"x\" löst einen TypeError aus. Veränderbare Objekte sind praktisch, aber man muss aufpassen, wo sonst noch ein Verweis auf sie existiert.",
       "choices": [
-        "Veränderbare Objekte (int, str, tuple) lassen sich ändern, unveränderbare (list, dict, set) nicht.",
-        "Veränderbare Objekte liegen im Speicher und unveränderbare auf der Festplatte der Maschine.",
-        "Veränderbare Objekte darf man nicht in Funktionen übergeben, unveränderbare dagegen schon."
+        "Veränderbare (int, str, tuple) lassen sich nach dem Erzeugen ändern, unveränderbare (list, dict, set) nicht.",
+        "Veränderbare werden beim Zuweisen kopiert, unveränderbare werden als Verweis weitergegeben.",
+        "Veränderbare sind nur Sammlungen, unveränderbare nur einzelne Werte wie Zahlen."
       ],
       "typedAnswers": [],
       "terms": [
@@ -614,8 +680,8 @@
       "explanation": "Die Zuweisung kopiert kein Objekt, sie legt nur einen zweiten Namen an. Eine echte Kopie erhält man mit a.copy() oder list(a).",
       "choices": [
         "b ist eine eigene Kopie, deshalb bleibt a unverändert und enthält die 4 nicht.",
-        "Python meldet einen Fehler, weil eine Liste nicht zwei Namen gleichzeitig tragen darf.",
-        "a wird gelöscht, weil b die Liste übernimmt und a danach auf None zeigt."
+        "a bleibt unverändert, weil append eine neue Liste anlegt und nur b zugewiesen wird.",
+        "b ist nach der Zuweisung unveränderbar, deshalb löst b.append(4) einen Fehler aus."
       ],
       "typedAnswers": [],
       "terms": [
@@ -626,12 +692,12 @@
     {
       "id": "py-035",
       "question": "Wofür stehen *args und **kwargs in einer Funktionsdefinition?",
-      "answer": "*args sammelt beliebig viele Positionsargumente in einem Tupel, **kwargs beliebig viele benannte Argumente in einem Dictionary.",
+      "answer": "*args sammelt Positionsargumente in einem Tupel, **kwargs benannte Argumente in einem Dictionary.",
       "explanation": "Beispiel: def f(*args, **kwargs). Der Aufruf f(1, 2, name=\"Anne\") ergibt args = (1, 2) und kwargs = {\"name\": \"Anne\"}. Die Namen args und kwargs sind nur Konvention, wichtig sind die Sterne.",
       "choices": [
         "*args sammelt benannte Argumente in einem Dictionary, **kwargs Positionsargumente in einem Tupel.",
-        "*args sammelt beliebig viele Argumente in einer Liste, **kwargs die Zahl aller übergebenen Argumente.",
-        "*args gibt Argumente weiter, die nicht gebraucht werden, **kwargs gibt die benötigten weiter."
+        "*args sammelt Positionsargumente in einer Liste, **kwargs benannte Argumente in einem Tupel.",
+        "*args sammelt alle Argumente in einem Tupel, **kwargs nur solche mit Standardwert."
       ],
       "typedAnswers": [],
       "terms": [
@@ -646,7 +712,7 @@
       "explanation": "Wer in der Funktion etwas an die Liste anhängt, sieht es beim nächsten Aufruf noch. Üblich ist def f(x, liste=None) und darin if liste is None: liste = [].",
       "choices": [
         "Der Standardwert wird bei jedem Aufruf neu erzeugt, deshalb dauern wiederholte Aufrufe länger.",
-        "Eine Liste darf nicht als Parameter stehen, deshalb meldet Python schon beim Definieren einen Fehler.",
+        "Parameter mit Standardwert müssen nach den Pflichtparametern stehen, deshalb meldet Python einen SyntaxError.",
         "Der Standardwert wird ignoriert, deshalb ist liste in der Funktion immer leer oder None."
       ],
       "typedAnswers": [],
@@ -674,12 +740,12 @@
     {
       "id": "py-038",
       "question": "Wann läuft der finally-Block bei try, except und finally?",
-      "answer": "Immer, ob ein Fehler auftrat oder nicht.",
+      "answer": "Am Ende des Blocks, ob ein Fehler auftrat oder nicht.",
       "explanation": "Er eignet sich für Aufräumarbeiten, zum Beispiel eine Verbindung schließen. Er läuft sogar, wenn im try-Block ein return steht oder ein nicht abgefangener Fehler auftritt.",
       "choices": [
-        "Nur wenn im try-Block ein Fehler auftrat und der except-Block ihn abgefangen hat.",
-        "Nur wenn im try-Block kein Fehler auftrat und der Block bis zum Ende durchlief.",
-        "Nur wenn der Fehler im except-Block nicht passt und deshalb nach oben weitergereicht wird."
+        "Wenn im try-Block ein Fehler auftrat und der except-Block ihn abgefangen hat.",
+        "Wenn im try-Block kein Fehler auftrat und der Block bis zum Ende durchlief.",
+        "Wenn der Fehler zu keinem except-Block passt und nach oben weitergereicht wird."
       ],
       "typedAnswers": [],
       "terms": [
@@ -690,7 +756,7 @@
     {
       "id": "py-039",
       "question": "Warum schreibt man except ValueError statt nur except?",
-      "answer": "Ein leeres except fängt jeden Fehler ab und versteckt dadurch auch Fehler, die man gar nicht erwartet hat.",
+      "answer": "Ein leeres except fängt jeden Fehler ab und versteckt so auch unerwartete Bugs.",
       "explanation": "Wer nur den erwarteten Fehler abfängt, sieht echte Bugs weiterhin als Fehlermeldung. Ein leeres except fängt sogar Strg+C ab, sodass sich das Programm kaum beenden lässt.",
       "choices": [
         "Ein leeres except ist langsamer, weil Python dann jeden Fehlertyp einzeln vergleichen muss.",
@@ -705,30 +771,32 @@
     },
     {
       "id": "py-040",
-      "question": "Wie erbt eine Klasse von einer anderen, und wofür ist super() gut?",
-      "answer": "Mit class Hund(Tier). super() ruft die Methode der Elternklasse auf, zum Beispiel super().__init__(name).",
-      "explanation": "So übernimmt Hund alle Attribute und Methoden von Tier und kann sie ergänzen oder überschreiben. Mit super().__init__ setzt man die Attribute der Elternklasse, ohne den Code zu wiederholen.",
+      "question": "Wie legt man fest, dass die Klasse Hund von der Klasse Tier erbt?",
+      "answer": "class Hund(Tier):",
+      "explanation": "So übernimmt Hund alle Attribute und Methoden von Tier und kann sie ergänzen oder überschreiben.",
       "choices": [
-        "Mit class Hund extends Tier. super() erzeugt eine neue Instanz der Elternklasse als Kopie.",
-        "Mit class Hund from Tier. super() löscht die Methode der Elternklasse für die Kindklasse.",
-        "Mit class Hund inherits Tier. super() importiert das Modul der Elternklasse in die Datei."
+        "class Hund extends Tier",
+        "class Hund from Tier",
+        "class Hund inherits Tier"
       ],
-      "typedAnswers": [],
+      "typedAnswers": [
+        "class Hund(Tier):",
+        "class Hund(Tier)"
+      ],
       "terms": [
-        "term-py-inheritance",
-        "term-py-init"
+        "term-py-inheritance"
       ],
       "section": "level2"
     },
     {
       "id": "py-041",
       "question": "Was bewirkt if __name__ == \"__main__\": am Ende einer Datei?",
-      "answer": "Der Block läuft nur, wenn die Datei direkt gestartet wird, nicht wenn sie von einer anderen Datei importiert wird.",
+      "answer": "Er läuft nur beim direkten Start der Datei, nicht beim Import durch eine andere Datei.",
       "explanation": "Beim Import trägt __name__ den Modulnamen, beim direkten Start den Wert \"__main__\". So kann eine Datei sowohl Funktionen zum Importieren bereitstellen als auch als Skript laufen.",
       "choices": [
-        "Der Block läuft nur, wenn die Datei von einer anderen Datei importiert wird, nicht beim direkten Start.",
-        "Der Block läuft vor allen anderen Zeilen der Datei, damit Funktionen zuerst definiert werden.",
-        "Der Block läuft nur, wenn das Programm ohne Fehler und ohne Exceptions bis hierher kam."
+        "Er läuft nur beim Import durch eine andere Datei, nicht beim direkten Start.",
+        "Er läuft vor allen anderen Zeilen der Datei, damit Funktionen zuerst definiert werden.",
+        "Er läuft nur, wenn das Programm ohne Fehler und ohne Exceptions bis hierher kam."
       ],
       "typedAnswers": [],
       "terms": [
@@ -738,30 +806,29 @@
     },
     {
       "id": "py-042",
-      "question": "Was sind Type Hints, und prüft Python sie beim Ausführen?",
-      "answer": "Typangaben wie def gruss(name: str) -> str. Python prüft sie nicht, Editoren und Prüfwerkzeuge schon.",
-      "explanation": "Sie dokumentieren den Code, und Werkzeuge wie mypy finden damit Fehler früh. Sie bleiben als Annotationen am Objekt erhalten (__annotations__), Python wertet sie aber nicht aus. gruss(5) läuft also trotz der Angabe str los.",
+      "question": "Was sind Type Hints?",
+      "answer": "Typangaben im Code, zum Beispiel def gruss(name: str) -> str.",
+      "explanation": "Sie dokumentieren den Code, und Werkzeuge wie mypy finden damit Fehler früh. Sie bleiben als Annotationen am Objekt erhalten (__annotations__).",
       "choices": [
-        "Typangaben wie def gruss(name: str) -> str. Python prüft sie beim Start und bricht bei Fehlern ab.",
-        "Typangaben wie def gruss(name: str) -> str. Python wandelt die Werte beim Aufruf automatisch um.",
-        "Typangaben wie def gruss(name: str) -> str. Python entfernt sie vor dem Ausführen, weil sie keine Bedeutung haben."
+        "Kommentare, die ein Werkzeug in die Dokumentation einer Funktion übernimmt.",
+        "Typumwandlungen, die Python beim Aufruf einer Funktion automatisch ausführt.",
+        "Regeln, die den Aufruf einer Funktion mit einem falschen Typ verbieten."
       ],
       "typedAnswers": [],
       "terms": [
-        "term-py-type-hint",
-        "term-py-dynamic-typing"
+        "term-py-type-hint"
       ],
       "section": "level2"
     },
     {
       "id": "py-043",
-      "question": "Was machen enumerate und zip?",
-      "answer": "enumerate liefert Paare aus Index und Element, zip führt mehrere Folgen elementweise zusammen.",
-      "explanation": "for i, name in enumerate(namen) ersetzt einen manuellen Zähler. for name, wert in zip(namen, alter) läuft über zwei Listen gleichzeitig, bis die kürzere zu Ende ist.",
+      "question": "Was macht enumerate?",
+      "answer": "Es liefert beim Durchlaufen einer Folge Paare aus Index und Element.",
+      "explanation": "for i, name in enumerate(namen) ersetzt einen manuellen Zähler. Mit enumerate(namen, start=1) beginnt die Zählung bei 1.",
       "choices": [
-        "enumerate sortiert eine Folge nach dem Index, zip entfernt Duplikate aus mehreren Folgen.",
-        "enumerate zählt die Elemente einer Folge, zip komprimiert die Folge in eine Datei.",
-        "enumerate dreht eine Folge um, zip kopiert die Folge in einen zweiten Speicherbereich."
+        "Es zählt, wie oft jedes Element in der Folge vorkommt.",
+        "Es sortiert die Folge nach dem Index und gibt sie neu zurück.",
+        "Es gibt nur die Anzahl der Elemente der Folge zurück."
       ],
       "typedAnswers": [],
       "terms": [
@@ -772,11 +839,11 @@
     {
       "id": "py-044",
       "question": "Was ist ein Lambda?",
-      "answer": "Eine kleine anonyme Funktion, die nur aus einem Ausdruck besteht.",
+      "answer": "Eine kleine anonyme Funktion aus einem einzigen Ausdruck.",
       "explanation": "Beispiel: lambda x: x * 2. Praktisch ist sie als kurzes Argument, zum Beispiel sorted(personen, key=lambda p: p[\"alter\"]). Für alles Längere schreibt man besser eine normale Funktion mit def.",
       "choices": [
-        "Eine Funktion, die in einer eigenen Datei liegt und mit import in andere Dateien geladen wird.",
-        "Eine Funktion, die erst beim ersten Aufruf geladen wird und danach nicht mehr im Speicher bleibt.",
+        "Eine Funktion, die sich selbst aufruft, bis eine Abbruchbedingung erreicht ist.",
+        "Eine Funktion, die in einer Klasse steht und mit self auf die Instanz zugreift.",
         "Eine Funktion, die mehrere Werte zurückgibt und diese zu einem Tupel zusammenfasst."
       ],
       "typedAnswers": [],
@@ -790,7 +857,7 @@
       "id": "py-045",
       "question": "Was ist der Unterschied zwischen append und extend bei Listen?",
       "answer": "append hängt ein Element an, extend fügt jedes Element einer Folge einzeln hinzu.",
-      "explanation": "zahlen.append([4, 5]) hängt die Liste als ein einziges Element an, zahlen.extend([4, 5]) fügt 4 und 5 einzeln hinzu. Beide verändern die Liste selbst und liefern None. Auch + und += verbinden Listen.",
+      "explanation": "zahlen.append([4, 5]) hängt die Liste als ein einziges Element an, zahlen.extend([4, 5]) fügt 4 und 5 einzeln hinzu. Beide verändern die Liste selbst und liefern None.",
       "choices": [
         "append fügt jedes Element einer Folge einzeln hinzu, extend hängt ein Element an.",
         "append verändert die Liste selbst, extend liefert eine neue Liste und lässt das Original unverändert.",
@@ -828,13 +895,13 @@
     },
     {
       "id": "py-047",
-      "question": "Wofür dienen else und raise bei der Fehlerbehandlung?",
-      "answer": "else läuft, wenn im try-Block kein Fehler auftrat, raise löst selbst einen Fehler aus oder reicht einen weiter.",
-      "explanation": "Beispiel: if alter < 0: raise ValueError(\"alter darf nicht negativ sein\"). Eigene Fehlerarten leitet man von Exception ab. Ein else-Block hält den try-Block kurz, weil dort nur der riskante Code steht.",
+      "question": "Wann läuft ein else-Block nach try und except?",
+      "answer": "Wenn im try-Block kein Fehler auftrat.",
+      "explanation": "Ein else-Block hält den try-Block kurz, weil dort nur der riskante Code steht. Die Fortsetzung bei Erfolg steht im else.",
       "choices": [
-        "else läuft, wenn im try-Block ein Fehler auftrat, raise fängt diesen Fehler ab und beendet den Block.",
-        "else läuft vor dem try-Block als Vorbereitung, raise gibt den Wert des Blocks an den Aufrufer zurück.",
-        "else läuft nach dem finally-Block als Abschluss, raise stellt den Zustand vor dem Fehler wieder her."
+        "Wenn im try-Block ein Fehler auftrat, den kein except-Block abgefangen hat.",
+        "Am Ende des Blocks, ob ein Fehler auftrat oder nicht.",
+        "Wenn im try-Block ein Fehler auftrat und ein except-Block ihn abgefangen hat."
       ],
       "typedAnswers": [],
       "terms": [
@@ -844,25 +911,106 @@
     },
     {
       "id": "py-048",
-      "question": "Was sind Keyword-Argumente, und wo stehen Parameter mit Standardwert?",
-      "answer": "Argumente, die man beim Aufruf mit Namen übergibt, zum Beispiel f(a=1). Parameter mit Standardwert stehen normalerweise nach den Pflichtparametern.",
-      "explanation": "Mit Namen kann man die Reihenfolge ändern und Aufrufe lesbarer machen: anmelden(name=\"Anne\", aktiv=True). Erlaubt ist def f(a, b=2), dagegen löst def f(a=1, b) einen SyntaxError aus.",
+      "question": "Was sind Keyword-Argumente?",
+      "answer": "Argumente, die man beim Aufruf mit Namen übergibt, zum Beispiel f(a=1).",
+      "explanation": "Mit Namen kann man die Reihenfolge ändern und Aufrufe lesbarer machen: anmelden(name=\"Anne\", aktiv=True).",
       "choices": [
-        "Argumente, die man in einem Dictionary sammelt, zum Beispiel f(a=1). Parameter mit Standardwert stehen vor den Pflichtparametern.",
-        "Argumente, die nur aus einem Namen ohne Wert bestehen, zum Beispiel f(a). Parameter mit Standardwert stehen in einer eigenen Liste.",
-        "Argumente, die man mit einem Stern übergibt, zum Beispiel f(*a). Parameter mit Standardwert stehen in Klammern."
+        "Argumente, die man mit einem Stern übergibt, zum Beispiel f(*a).",
+        "Argumente, die man ohne Namen in fester Reihenfolge übergibt, zum Beispiel f(1).",
+        "Argumente, die einen Standardwert haben und deshalb weggelassen werden dürfen."
       ],
       "typedAnswers": [],
       "terms": [
-        "term-py-function",
-        "term-py-args-kwargs"
+        "term-py-function"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "py-065",
+      "question": "Wofür ist super() gut?",
+      "answer": "Es ruft Methoden der Elternklasse auf, etwa super().__init__(name).",
+      "explanation": "Mit super().__init__ setzt man die Attribute der Elternklasse, ohne den Code zu wiederholen. Danach ergänzt die Kindklasse ihre eigenen Attribute.",
+      "choices": [
+        "Es erzeugt eine Kopie der Elternklasse als neue Instanz.",
+        "Es löscht die Methode der Elternklasse für die Kindklasse.",
+        "Es importiert das Modul der Elternklasse in die Datei."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-py-inheritance",
+        "term-py-init"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "py-066",
+      "question": "Prüft Python Type Hints beim Ausführen?",
+      "answer": "Nein, Python erzwingt sie nicht. Editoren und Werkzeuge wie mypy prüfen sie.",
+      "explanation": "gruss(5) läuft trotz der Angabe str einfach los, Python meldet keinen Fehler. Die Typangaben helfen nur beim Schreiben und Prüfen des Codes.",
+      "choices": [
+        "Ja, Python prüft sie beim Start und bricht bei Fehlern ab.",
+        "Ja, Python wandelt die Werte beim Aufruf in den angegebenen Typ um.",
+        "Nein, Python entfernt sie vor dem Ausführen aus dem Code."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-py-type-hint",
+        "term-py-dynamic-typing"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "py-067",
+      "question": "Was macht zip?",
+      "answer": "Es führt mehrere Folgen elementweise zu Paaren zusammen.",
+      "explanation": "for name, wert in zip(namen, alter) läuft über zwei Listen gleichzeitig, bis die kürzere zu Ende ist.",
+      "choices": [
+        "Es hängt mehrere Folgen hintereinander zu einer langen Folge.",
+        "Es entfernt Duplikate aus mehreren Folgen.",
+        "Es vergleicht zwei Folgen und gibt zurück, ob sie gleich sind."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-py-iterable"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "py-068",
+      "question": "Was macht raise?",
+      "answer": "Es löst selbst einen Fehler aus, zum Beispiel raise ValueError(\"...\").",
+      "explanation": "Beispiel: if alter < 0: raise ValueError(\"alter darf nicht negativ sein\"). Ein raise ohne Angabe im except-Block reicht den aktuellen Fehler weiter. Eigene Fehlerarten leitet man von Exception ab.",
+      "choices": [
+        "Es fängt einen Fehler ab und führt den except-Block aus.",
+        "Es beendet das Programm sofort ohne Fehlermeldung.",
+        "Es gibt den Fehler als Rückgabewert der Funktion zurück."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-py-exception"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "py-069",
+      "question": "Wo stehen in einer Funktionsdefinition Parameter mit Standardwert?",
+      "answer": "Nach den Pflichtparametern.",
+      "explanation": "Erlaubt ist def f(a, b=2), dagegen löst def f(a=1, b) einen SyntaxError aus.",
+      "choices": [
+        "Vor den Pflichtparametern.",
+        "In eigenen Klammern hinter den normalen Parametern.",
+        "An beliebiger Stelle, Python ordnet sie beim Aufruf zu."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-py-function"
       ],
       "section": "level2"
     },
     {
       "id": "py-049",
       "question": "Was ist ein Generator und wofür nutzt man yield?",
-      "answer": "Eine Funktion mit yield liefert Werte nacheinander, statt alle auf einmal zu berechnen, und spart so Speicher.",
+      "answer": "Eine Funktion mit yield, die Werte nacheinander liefert statt alle auf einmal und so Speicher spart.",
       "explanation": "Bei jedem yield pausiert die Funktion und macht beim nächsten Wert dort weiter. Das lohnt sich bei großen oder unendlichen Folgen, zum Beispiel beim zeilenweisen Lesen einer riesigen Datei.",
       "choices": [
         "Eine Funktion mit yield gibt eine fertige Liste zurück und beendet sich danach endgültig.",
@@ -878,12 +1026,12 @@
     {
       "id": "py-050",
       "question": "Was ist ein Decorator?",
-      "answer": "Eine Funktion, die eine andere Funktion umhüllt und deren Verhalten erweitert, angewendet mit @ über der Funktion.",
+      "answer": "Eine Funktion, die eine andere umhüllt und erweitert, angewendet mit @.",
       "explanation": "Ein Beispiel aus dem Alltag ist @login_required in Django: Die View läuft nur, wenn man angemeldet ist. Der Decorator ersetzt die Funktion durch eine Version, die vorher oder nachher etwas ergänzt.",
       "choices": [
-        "Eine Klasse, die ihre Methoden von einer Elternklasse erbt und dabei ihre Namen ändert.",
-        "Ein Kommentar, den ein Werkzeug wie Sphinx in die Dokumentation einer Funktion übernimmt.",
-        "Ein Typ, der festlegt, welche Argumente eine Funktion annimmt und welchen Wert sie zurückgibt."
+        "Ein Kontextmanager, der mit with benutzt wird und Aufräumarbeiten erledigt.",
+        "Ein Docstring, der unter einer Funktion steht und sie beschreibt.",
+        "Eine Typangabe, die festlegt, welche Argumente eine Funktion annimmt."
       ],
       "typedAnswers": [],
       "terms": [
@@ -894,13 +1042,13 @@
     },
     {
       "id": "py-051",
-      "question": "Was ist die GIL und was bedeutet sie für Multithreading?",
-      "answer": "Die Global Interpreter Lock lässt im Standard-Python nur einen Thread gleichzeitig Python-Code ausführen.",
-      "explanation": "Rechenlast wird mit Threads deshalb nicht schneller, dafür nutzt man multiprocessing. Beim Warten auf Netzwerk oder Dateien helfen Threads und asyncio trotzdem. Einen Build ohne GIL gibt es ab Python 3.13 optional und ab 3.14 offiziell unterstützt, der Standard-Build enthält die GIL weiterhin.",
+      "question": "Was ist die GIL?",
+      "answer": "Eine Sperre, die im Standard-Python immer nur einem Thread erlaubt, Python-Code auszuführen.",
+      "explanation": "GIL steht für Global Interpreter Lock. Einen Build ohne GIL gibt es ab Python 3.13 optional und ab 3.14 offiziell unterstützt, der Standard-Build enthält sie weiterhin.",
       "choices": [
-        "Die GIL verteilt Python-Code im Standard-Python auf alle Kerne und beschleunigt Threads bei Rechenlast.",
-        "Die GIL schaltet Threads im Standard-Python ab, deshalb nutzt man dort Prozesse.",
-        "Die GIL prüft Typen vor dem Ausführen und blockiert Code mit falschen Typangaben."
+        "Eine Sperre, die Dateien sperrt, solange ein Programm sie geöffnet hat.",
+        "Eine Prüfung, die Typen vor dem Ausführen kontrolliert und falschen Code blockiert.",
+        "Ein Verfahren, das Python-Code im Standard-Python auf alle Kerne verteilt."
       ],
       "typedAnswers": [],
       "terms": [
@@ -915,8 +1063,8 @@
       "explanation": "Bei a.copy() einer Liste von Listen teilen sich Original und Kopie die inneren Listen. Eine Änderung dort wirkt in beiden. deepcopy trennt beide vollständig, kostet aber mehr Zeit.",
       "choices": [
         "Die flache Kopie legt auch alle verschachtelten Objekte neu an, deepcopy kopiert nur den Container.",
-        "Die flache Kopie gilt nur für Listen, deepcopy gilt nur für Dictionaries und Mengen.",
-        "Die flache Kopie behält die Reihenfolge der Elemente, deepcopy sortiert sie nach dem Kopieren."
+        "Die flache Kopie verweist nur auf das Original, deepcopy legt den äußeren Container neu an.",
+        "Die flache Kopie kopiert nur Werte unveränderbarer Typen, deepcopy kopiert alle Typen."
       ],
       "typedAnswers": [],
       "terms": [
@@ -928,11 +1076,11 @@
       "id": "py-053",
       "question": "Was ist der Unterschied zwischen __str__ und __repr__?",
       "answer": "__str__ liefert eine lesbare Darstellung für Nutzer, __repr__ eine eindeutige für Entwickler.",
-      "explanation": "__repr__ ist oft so gebaut, dass man das Objekt daraus nachbauen könnte. print(obj) nutzt __str__. Fehlt es, greift Python auf __repr__ zurück. Auch Listen zeigen ihre Elemente mit __repr__. Deshalb lohnt sich __repr__ beim Debuggen.",
+      "explanation": "__repr__ ist oft so gebaut, dass man das Objekt daraus nachbauen könnte. print(obj) nutzt __str__ und greift auf __repr__ zurück, wenn es fehlt. Listen zeigen ihre Elemente mit __repr__, deshalb lohnt es sich beim Debuggen.",
       "choices": [
         "__str__ liefert eine eindeutige Darstellung für Entwickler, __repr__ eine lesbare für Nutzer.",
         "__str__ wandelt ein Objekt in einen Text um, __repr__ wandelt einen Text in ein Objekt zurück.",
-        "__str__ gilt für Klassen und __repr__ für Funktionen, beide werden bei der Ausgabe aufgerufen."
+        "__str__ wird beim Erzeugen eines Objekts aufgerufen, __repr__ beim Löschen."
       ],
       "typedAnswers": [],
       "terms": [
@@ -944,7 +1092,7 @@
       "id": "py-054",
       "question": "Was bewirkt der Decorator @dataclass?",
       "answer": "Er erzeugt aus den deklarierten Feldern automatisch __init__, __repr__ und __eq__.",
-      "explanation": "So spart man viel Boilerplate bei Klassen, die vor allem Daten halten: @dataclass class Punkt: x: int, y: int genügt. Mit frozen=True werden die Instanzen unveränderbar.",
+      "explanation": "So spart man viel Boilerplate bei Klassen, die vor allem Daten halten. Es genügt, Felder wie x: int und y: int zu deklarieren. Mit frozen=True werden die Instanzen unveränderbar.",
       "choices": [
         "Er speichert alle Instanzen einer Klasse in einer Datenbank und lädt sie beim Start wieder.",
         "Er prüft beim Erzeugen jeder Instanz, ob die Werte zu den angegebenen Typen passen.",
@@ -960,12 +1108,12 @@
     {
       "id": "py-055",
       "question": "Was ist der Unterschied zwischen einem Klassenattribut und einem Instanzattribut?",
-      "answer": "Ein Klassenattribut gehört der Klasse und wird von allen Instanzen geteilt, ein Instanzattribut gehört genau einer Instanz.",
+      "answer": "Ein Klassenattribut teilen sich alle Instanzen, ein Instanzattribut gehört genau einer.",
       "explanation": "Klassenattribute stehen direkt im Klassenkörper, Instanzattribute setzt man über self in __init__. Ein veränderbares Klassenattribut wie eine Liste wirkt in allen Instanzen zugleich, das führt oft zu überraschenden Fehlern.",
       "choices": [
-        "Ein Klassenattribut gehört genau einer Instanz, ein Instanzattribut wird von allen Instanzen geteilt.",
-        "Ein Klassenattribut ist unveränderbar, ein Instanzattribut lässt sich nach dem Setzen jederzeit ändern.",
-        "Ein Klassenattribut gilt für Python-Klassen, ein Instanzattribut gilt nur für Klassen aus Paketen."
+        "Ein Klassenattribut gehört genau einer Instanz, ein Instanzattribut teilen sich alle Instanzen.",
+        "Ein Klassenattribut ist unveränderbar, ein Instanzattribut lässt sich jederzeit ändern.",
+        "Ein Klassenattribut setzt man in __init__, ein Instanzattribut direkt im Klassenkörper."
       ],
       "typedAnswers": [],
       "terms": [
@@ -995,8 +1143,8 @@
     {
       "id": "py-057",
       "question": "Warum darf eine Liste kein Dictionary-Schlüssel sein, ein Tupel aber schon?",
-      "answer": "Schlüssel müssen hashbar sein. Veränderbare Typen wie list, dict und set sind nicht hashbar, ein Tupel mit unveränderbaren Inhalten schon.",
-      "explanation": "Python findet Schlüssel über einen Hashwert, der sich nicht ändern darf. Ein Tupel, das eine Liste enthält, ist wieder nicht hashbar. Auch Mengen sind veränderbar und taugen nicht als Schlüssel, ein frozenset dagegen schon.",
+      "answer": "Schlüssel müssen hashbar sein: Veränderbare Typen wie list sind es nicht, ein Tupel schon.",
+      "explanation": "Python findet Schlüssel über einen Hashwert, der sich nicht ändern darf. Ein Tupel, das eine Liste enthält, ist wieder nicht hashbar. Auch Mengen taugen nicht als Schlüssel, ein frozenset dagegen schon.",
       "choices": [
         "Schlüssel müssen sortierbar sein. Eine Liste lässt sich nicht sortieren, ein Tupel dagegen schon.",
         "Schlüssel müssen Text sein. Eine Liste ist kein Text, ein Tupel wird dagegen in Text umgewandelt.",
@@ -1017,8 +1165,8 @@
       "explanation": "Eine classmethod nutzt man oft als alternativen Konstruktor, zum Beispiel Datum.aus_text(\"2026-12-03\"). Eine staticmethod ist im Grunde eine normale Funktion, die nur thematisch in der Klasse liegt.",
       "choices": [
         "Eine Instanzmethode bekommt cls, eine classmethod die Instanz als self, eine staticmethod beides.",
-        "Eine Instanzmethode bekommt die Klasse, eine classmethod ein Modul, eine staticmethod ein Paket.",
-        "Eine Instanzmethode läuft beim Import, eine classmethod beim Start, eine staticmethod beim Beenden."
+        "Eine Instanzmethode bekommt self, eine classmethod ebenfalls self, eine staticmethod cls.",
+        "Eine Instanzmethode bekommt nichts, eine classmethod self, eine staticmethod cls."
       ],
       "typedAnswers": [],
       "terms": [
@@ -1031,7 +1179,7 @@
     {
       "id": "py-059",
       "question": "Wie übergibt Python Argumente an Funktionen?",
-      "answer": "Als Referenz auf das Objekt. Veränderbare Objekte kann die Funktion deshalb ändern, eine Neuzuweisung des Parameters wirkt beim Aufrufer nicht.",
+      "answer": "Als Referenz auf das Objekt: Änderungen am Objekt sieht der Aufrufer, eine Neuzuweisung des Parameters nicht.",
       "explanation": "Erweitert eine Funktion eine Liste mit append, sieht der Aufrufer die Änderung. Weist die Funktion dem Parameter eine neue Liste zu, bleibt die Liste beim Aufrufer unverändert. Man spricht von call by object reference.",
       "choices": [
         "Als Kopie des Werts. Die Funktion arbeitet auf einer eigenen Kopie, Änderungen sieht der Aufrufer nicht.",
@@ -1048,7 +1196,7 @@
     {
       "id": "py-060",
       "question": "Warum kann a is b bei kleinen Ganzzahlen True liefern, obwohl is keinen Wertvergleich macht?",
-      "answer": "Python legt kleine Ganzzahlen und manche Strings nur einmal an und verwendet sie wieder, deshalb ist es dasselbe Objekt.",
+      "answer": "CPython verwendet kleine Ganzzahlen und manche Strings wieder, deshalb ist es dasselbe Objekt.",
       "explanation": "Darauf darf man sich nicht verlassen: Bei großen Zahlen oder berechneten Strings ist is oft False, obwohl == True ergibt. is nutzt man deshalb nur für Singletons wie None.",
       "choices": [
         "Python vergleicht bei is automatisch den Wert, wenn beide Objekte denselben Typ haben und klein sind.",
@@ -1058,6 +1206,26 @@
       "typedAnswers": [],
       "terms": [
         "term-py-none"
+      ],
+      "section": "level3"
+    },
+    {
+      "id": "py-070",
+      "question": "Was nutzt man in Python statt Threads, um Rechenlast auf mehrere Kerne zu verteilen?",
+      "answer": "multiprocessing",
+      "explanation": "Jeder Prozess hat seinen eigenen Interpreter und damit eine eigene GIL. Beim Warten auf Netzwerk oder Dateien helfen Threads und asyncio trotzdem.",
+      "choices": [
+        "asyncio",
+        "threading",
+        "queue"
+      ],
+      "typedAnswers": [
+        "multiprocessing",
+        "das multiprocessing-Modul",
+        "multiprocessing-Modul"
+      ],
+      "terms": [
+        "term-py-gil"
       ],
       "section": "level3"
     }
@@ -1106,33 +1274,39 @@
       "section": "basics"
     },
     {
-      "id": "term-py-none",
-      "term": "None",
-      "definition": "Der Wert für „nichts“ oder „kein Ergebnis“. Funktionen ohne return geben None zurück.",
-      "section": "level1"
-    },
-    {
       "id": "term-py-list",
       "term": "Liste (list)",
       "definition": "Geordnete, veränderbare Folge von Werten in eckigen Klammern, zum Beispiel [1, 2, 3].",
-      "section": "level1"
+      "section": "basics"
     },
     {
       "id": "term-py-tuple",
       "term": "Tupel (tuple)",
       "definition": "Geordnete, unveränderbare Folge von Werten in runden Klammern, zum Beispiel (1, 2).",
-      "section": "level1"
+      "section": "basics"
     },
     {
       "id": "term-py-dict",
       "term": "Dictionary (dict)",
       "definition": "Sammlung von Schlüssel-Wert-Paaren in geschweiften Klammern, zum Beispiel {\"name\": \"Anne\"}. Über den Schlüssel greift man auf den Wert zu.",
-      "section": "level1"
+      "section": "basics"
     },
     {
       "id": "term-py-set",
       "term": "Menge (set)",
       "definition": "Sammlung ohne Duplikate und ohne feste Reihenfolge, zum Beispiel {1, 2, 3}.",
+      "section": "basics"
+    },
+    {
+      "id": "term-py-type-hint",
+      "term": "Type Hint",
+      "definition": "Typangabe im Code, zum Beispiel name: str. Sie dokumentiert und hilft Werkzeugen wie mypy, wird von Python selbst beim Ausführen aber nicht geprüft.",
+      "section": "basics"
+    },
+    {
+      "id": "term-py-none",
+      "term": "None",
+      "definition": "Der Wert für „nichts“ oder „kein Ergebnis“. Funktionen ohne return geben None zurück.",
       "section": "level1"
     },
     {
@@ -1220,6 +1394,12 @@
       "section": "level1"
     },
     {
+      "id": "term-py-iterable",
+      "term": "Iterable",
+      "definition": "Objekt, über das man mit einer for-Schleife laufen kann, zum Beispiel Liste, String, Dictionary oder range.",
+      "section": "level1"
+    },
+    {
       "id": "term-py-comprehension",
       "term": "Comprehension",
       "definition": "Kurzschreibweise, um in einer Zeile eine neue Liste, ein Dictionary oder eine Menge aus einer Schleife zu bauen, zum Beispiel [x * 2 for x in zahlen].",
@@ -1234,7 +1414,7 @@
     {
       "id": "term-py-lambda",
       "term": "Lambda",
-      "definition": "Kleine anonyme Funktion aus genau einem Ausdruck, zum Beispiel lambda x: x * 2. Man kann sie auch einer Variablen zuweisen, meist übergibt man sie aber direkt als Argument. Praktisch als kurzes Argument, etwa für sorted.",
+      "definition": "Kleine anonyme Funktion aus genau einem Ausdruck, zum Beispiel lambda x: x * 2. Meist übergibt man sie direkt als Argument, etwa an sorted.",
       "section": "level2"
     },
     {
@@ -1248,18 +1428,6 @@
       "term": "Vererbung",
       "definition": "Eine Klasse übernimmt Attribute und Methoden einer anderen und kann sie erweitern oder überschreiben, zum Beispiel class Hund(Tier).",
       "section": "level2"
-    },
-    {
-      "id": "term-py-type-hint",
-      "term": "Type Hint",
-      "definition": "Typangabe im Code, zum Beispiel name: str. Sie dokumentiert und hilft Werkzeugen wie mypy, wird von Python selbst beim Ausführen aber nicht geprüft.",
-      "section": "basics"
-    },
-    {
-      "id": "term-py-iterable",
-      "term": "Iterable",
-      "definition": "Objekt, über das man mit einer for-Schleife laufen kann, zum Beispiel Liste, String, Dictionary oder range.",
-      "section": "level1"
     },
     {
       "id": "term-py-decorator",

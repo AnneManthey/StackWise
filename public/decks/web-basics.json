@@ -4,17 +4,17 @@
   "title": "Wie das Web funktioniert",
   "description": "Was passiert bei einer URL-Eingabe: DNS, Client und Server, HTTP und HTTPS, Browser-Rendering, Cookies, Caching und Verbindungsaufbau.",
   "language": "de",
-  "reviewedAt": "2026-12-03",
+  "reviewedAt": "2026-12-09",
   "cards": [
     {
       "id": "web-001",
       "question": "Was passiert, wenn man eine URL in den Browser eingibt?",
       "answer": "Der Browser löst den Namen per DNS auf, baut eine Verbindung zum Server auf, schickt eine HTTP-Anfrage und stellt die Antwort dar.",
-      "explanation": "Bei https kommt vor der Anfrage der Aufbau der verschlüsselten Verbindung dazu. Die Antwort enthält meist HTML. Beim Auswerten des HTML merkt der Browser, dass er weitere Dateien wie CSS, JavaScript und Bilder braucht, und lädt sie mit weiteren Anfragen nach.",
+      "explanation": "Bei https kommt vor der Anfrage der Aufbau der verschlüsselten Verbindung dazu. Die Antwort enthält meist HTML, in dem weitere Dateien wie CSS, JavaScript und Bilder genannt sind. Der Browser lädt sie mit weiteren Anfragen nach.",
       "choices": [
-        "Der Browser fragt zuerst den Webserver, dann den DNS-Server und zuletzt den Provider, bevor er die Seite lädt und anzeigt.",
-        "Der Browser schickt die URL an eine zentrale Stelle, die alle Webseiten kennt, und bekommt die fertige Seite von dort zurück.",
-        "Der Browser lädt zuerst alle Bilder und Skripte, fragt danach nach dem HTML und baut daraus die Seite zusammen."
+        "Der Browser baut eine Verbindung zum Server auf, schickt eine HTTP-Anfrage und löst danach den Namen per DNS auf.",
+        "Der Browser schickt die URL an den DNS-Server, der die fertige Seite zurückschickt, und zeigt sie an.",
+        "Der Browser lädt zuerst alle Bilder und Skripte, fragt danach nach dem HTML und baut die Seite zusammen."
       ],
       "typedAnswers": [],
       "terms": [
@@ -45,13 +45,13 @@
     },
     {
       "id": "web-003",
-      "question": "Was ist das Client-Server-Modell, und wer ist bei Angular und Django Client und Server?",
-      "answer": "Ein Client stellt Anfragen, ein Server beantwortet sie. Der Browser mit Angular ist der Client, die Django-API der Server.",
-      "explanation": "Ein Server wartet dauerhaft und bedient viele Clients gleichzeitig. Ein Browser ist Client eines Webservers, und ein Angular-Frontend ist zusätzlich Client einer API.",
+      "question": "Was ist das Client-Server-Modell?",
+      "answer": "Ein Client stellt Anfragen, ein Server beantwortet sie.",
+      "explanation": "Ein Server wartet dauerhaft und bedient viele Clients gleichzeitig. Ein Browser ist Client eines Webservers, eine Angular-Anwendung zusätzlich Client einer API.",
       "choices": [
-        "Ein Server stellt Anfragen, ein Client beantwortet sie. Die Django-API ist der Client, der Browser mit Angular der Server.",
-        "Ein Client speichert alle Daten, ein Server zeigt sie an. Die Django-API ist der Speicher, Angular die Anzeige.",
-        "Ein Client und ein Server teilen sich dieselben Daten. Angular und Django laufen dafür auf demselben Rechner."
+        "Ein Server stellt Anfragen, ein Client beantwortet sie.",
+        "Ein Client speichert die Daten, ein Server zeigt sie an.",
+        "Client und Server sind gleichberechtigt und schicken sich abwechselnd Anfragen."
       ],
       "typedAnswers": [],
       "terms": [
@@ -120,7 +120,7 @@
       "choices": [
         "HTTPS ist die schnellere Version von HTTP, die Daten werden dabei komprimiert und bleiben unverschlüsselt.",
         "HTTPS ist HTTP mit zusätzlicher Anmeldung am Server, die Daten sind mit Benutzername und Passwort lesbar.",
-        "HTTPS ist die ältere Version von HTTP, sie wurde von neueren Browsern abgeschafft und wird nicht mehr genutzt."
+        "HTTPS ist HTTP mit Teilverschlüsselung, bei der Passwörter geschützt sind und der Rest im Klartext läuft."
       ],
       "typedAnswers": [],
       "terms": [
@@ -165,14 +165,34 @@
       "section": "basics"
     },
     {
+      "id": "web-052",
+      "question": "Wer ist bei einer Angular-App mit Django-API Client und wer Server?",
+      "answer": "Der Browser mit Angular ist der Client, die Django-API ist der Server.",
+      "explanation": "Der Browser fragt Daten an, die Django-API beantwortet die Anfragen und liefert sie meist als JSON. Beide sind getrennte Programme, die über HTTP sprechen.",
+      "choices": [
+        "Die Django-API ist der Client, der Browser mit Angular ist der Server.",
+        "Angular ist der Server, weil es die Seite ausliefert, Django ist der Client, weil es Daten abruft.",
+        "Django ist Client und Server zugleich, der Browser mit Angular zeigt die Daten an."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-web-client",
+        "term-web-server",
+        "term-web-browser",
+        "term-web-frontend",
+        "term-web-backend"
+      ],
+      "section": "basics"
+    },
+    {
       "id": "web-010",
       "question": "Aus welchen Teilen besteht eine Domain wie blog.example.com?",
       "answer": "Aus der Top-Level-Domain com, dem Namen example und der Subdomain blog.",
-      "explanation": "Man liest eine Domain von rechts nach links: Die TLD steht ganz hinten, davor der Name, den man registriert, und davor optionale Subdomains wie www oder api. Subdomains kann die Inhaber frei vergeben.",
+      "explanation": "Man liest eine Domain von rechts nach links: Die TLD steht ganz hinten, davor der Name, den man registriert, und davor optionale Subdomains wie www oder api. Subdomains kann der Inhaber frei vergeben.",
       "choices": [
         "Aus der Top-Level-Domain blog, dem Namen example und der Subdomain com.",
         "Aus dem Protokoll blog, dem Hostnamen example und dem Pfad com.",
-        "Aus dem Servernamen blog, der Endung example und dem Port com."
+        "Aus der Subdomain blog, dem Namen com und der Top-Level-Domain example."
       ],
       "typedAnswers": [],
       "terms": [
@@ -230,11 +250,11 @@
       "id": "web-013",
       "question": "Was ist localhost?",
       "answer": "Der Name für den eigenen Rechner mit der IP-Adresse 127.0.0.1, zum Beispiel für Entwicklungsserver.",
-      "explanation": "Eine Anfrage an localhost verlässt den Rechner nicht. Wer mit python manage.py runserver startet, erreicht Django unter http://localhost:8000. Andere Geräte im Netz kommen darüber nicht an die Seite. Bei IPv6 heißt die Adresse ::1.",
+      "explanation": "Eine Anfrage an localhost verlässt den Rechner nicht. Wer mit python manage.py runserver startet, erreicht Django unter http://localhost:8000. Andere Geräte im Netz kommen darüber nicht an die Seite.",
       "choices": [
-        "Der Name für den Server des Providers mit der IP-Adresse 192.168.0.1, über den alle Anfragen ins Internet laufen.",
-        "Der Name für den ersten Server einer Domain mit der IP-Adresse 10.0.0.1, bei dem alle Domains eines Anbieters liegen.",
-        "Der Name für den Browser-Cache mit der IP-Adresse 127.0.0.2, in dem der Browser geladene Seiten für später speichert."
+        "Der Name für den Router im Heimnetz mit der IP-Adresse 192.168.0.1, über den alle Geräte ins Internet gehen.",
+        "Der Name für den DNS-Server des Providers mit einer festen IP-Adresse, der Domainnamen auflöst.",
+        "Der Name für einen Server im lokalen Netzwerk mit der IP-Adresse 10.0.0.1, auf den alle Geräte zugreifen."
       ],
       "typedAnswers": [],
       "terms": [
@@ -247,11 +267,11 @@
       "id": "web-014",
       "question": "Was macht der Browser mit dem HTML, das er vom Server bekommt?",
       "answer": "Er baut daraus das DOM, kombiniert es mit dem CSS zum Render Tree, berechnet das Layout und zeichnet die Seite.",
-      "explanation": "Dieser Ablauf heißt Rendering. CSS blockiert dabei die Darstellung, bis es geladen ist, und JavaScript kann das Einlesen des HTML anhalten. JavaScript darf das DOM danach ändern, der Browser rechnet dann einen Teil neu.",
+      "explanation": "Dieser Ablauf heißt Rendering. CSS blockiert dabei die Darstellung, bis es geladen ist. JavaScript darf das DOM danach ändern, der Browser rechnet dann einen Teil neu.",
       "choices": [
-        "Er schickt das HTML an den Server zurück, der daraus das fertige Bild erzeugt, und zeigt dieses Bild im Fenster an.",
-        "Er übersetzt das HTML in Maschinencode, führt es als Programm aus und zeigt die Ausgabe des Programms an.",
-        "Er speichert das HTML in einer Datenbank, filtert die sichtbaren Teile heraus und fügt sie zu einer Textseite zusammen."
+        "Er baut daraus den Render Tree, kombiniert ihn mit dem DOM zum CSS, berechnet das Layout und zeichnet die Seite.",
+        "Er übersetzt das HTML in Maschinencode, führt es als Programm aus und zeigt die Ausgabe an.",
+        "Er zeichnet die Seite sofort beim Einlesen und berechnet danach erst das DOM und das Layout."
       ],
       "typedAnswers": [],
       "terms": [
@@ -280,12 +300,12 @@
     {
       "id": "web-016",
       "question": "Was ist ein Cookie?",
-      "answer": "Ein kleiner Text, den der Server im Browser ablegt und der bei jeder weiteren Anfrage an diesen Server automatisch mitgeschickt wird.",
+      "answer": "Ein kleiner Text, den der Server im Browser ablegt und der bei jeder Anfrage an ihn automatisch mitgeschickt wird.",
       "explanation": "Cookies speichern zum Beispiel eine Kennung für die Anmeldung. Der Browser sendet sie an die passende Domain und den passenden Pfad automatisch mit. Sie sind klein und lassen sich mit Attributen wie HttpOnly und Secure schützen.",
       "choices": [
-        "Eine Datei mit dem Quelltext der Seite, die der Browser beim ersten Besuch speichert und bei weiteren Besuchen anzeigt.",
-        "Ein Programm im Browser, das Werbung blockiert und auf Wunsch der Besucher bestimmte Seiten sperrt oder umleitet.",
-        "Ein Eintrag im DNS, der festlegt, zu welcher IP-Adresse die Domain gehört und wie lange der Eintrag gilt."
+        "Eine Datei mit dem Quelltext der Seite, die der Browser beim ersten Besuch speichert und später anzeigt.",
+        "Ein kleiner Datenspeicher im Browser, auf den nur JavaScript zugreift und der nicht an den Server geht.",
+        "Ein Eintrag im DNS, der festlegt, zu welcher IP-Adresse die Domain gehört und wie lange das gilt."
       ],
       "typedAnswers": [],
       "terms": [
@@ -299,9 +319,9 @@
       "answer": "Der Browser hat Dateien wie CSS, JavaScript und Bilder im Cache gespeichert und lädt sie nicht erneut vom Server.",
       "explanation": "Der Server steuert über Header wie Cache-Control, wie lange der Browser eine Datei behalten darf. Ändert sich eine Datei, muss man den Cache umgehen, zum Beispiel mit einem neuen Dateinamen oder mit der Tastenkombination Strg+F5.",
       "choices": [
-        "Der Server erkennt die Besucher wieder und baut die Seite bevorzugt auf, weil sie bei ihm als bekannte Nutzerin gespeichert ist.",
-        "Der Browser hat die Seite beim ersten Besuch auf dem Server als Datei markiert und lädt sie deshalb nicht mehr neu.",
-        "Der Provider hat die Seite auf einem schnelleren Server gespeichert und leitet alle Anfragen ab dem zweiten Besuch dorthin."
+        "Der Server erkennt den Besucher wieder und baut die Seite bevorzugt auf, weil er ihn gespeichert hat.",
+        "Der Browser merkt sich beim ersten Besuch die Zugangsdaten und überspringt deshalb die Anmeldung.",
+        "Der Browser komprimiert die Seite beim ersten Besuch stärker und lädt beim zweiten Mal weniger Daten."
       ],
       "typedAnswers": [],
       "terms": [
@@ -312,12 +332,12 @@
     {
       "id": "web-018",
       "question": "Was ist der Unterschied zwischen einer statischen und einer dynamischen Webseite?",
-      "answer": "Eine statische Seite liefert der Server als fertige Datei aus, eine dynamische erzeugt er bei jeder Anfrage, zum Beispiel aus einer Datenbank.",
+      "answer": "Statisch liefert der Server fertige Dateien aus, dynamisch erzeugt er die Seite pro Anfrage, zum Beispiel aus einer Datenbank.",
       "explanation": "Statische Seiten sind schnell und einfach zu hosten. Dynamische Seiten zeigen bei jedem Aufruf andere Inhalte, etwa den Warenkorb eines Nutzers. Eine Seite mit JavaScript-Animationen ist deshalb noch nicht dynamisch im Sinne des Servers.",
       "choices": [
         "Eine statische Seite enthält kein JavaScript, eine dynamische Seite enthält JavaScript und ist deshalb vom Server erzeugt.",
-        "Eine statische Seite liegt beim Nutzer, eine dynamische Seite liegt bei einem Hoster und lädt sich bei jedem Besuch neu.",
-        "Eine statische Seite ist über HTTP erreichbar, eine dynamische Seite läuft zusätzlich verschlüsselt über HTTPS."
+        "Eine statische Seite hat nur eine HTML-Datei, eine dynamische besteht aus mehreren Dateien mit CSS und Bildern.",
+        "Eine statische Seite lässt sich nicht ändern, eine dynamische kann man später mit einem Editor bearbeiten."
       ],
       "typedAnswers": [],
       "terms": [
@@ -328,12 +348,12 @@
     {
       "id": "web-019",
       "question": "Was ist der Unterschied zwischen IPv4 und IPv6?",
-      "answer": "IPv4-Adressen sind kurz (zum Beispiel 192.168.0.1) und knapp geworden, IPv6-Adressen sind deutlich länger und lösen sie nach und nach ab.",
+      "answer": "IPv4-Adressen sind kurz, zum Beispiel 192.168.0.1, und knapp geworden. IPv6-Adressen sind länger und lösen sie ab.",
       "explanation": "IPv4 hat rund 4,3 Milliarden mögliche Adressen, die für alle Geräte nicht mehr ausreichen. IPv6 hat so viele Adressen, dass jedes Gerät eine eigene bekommen kann. Beide laufen zurzeit nebeneinander.",
       "choices": [
-        "IPv4-Adressen sind verschlüsselt und deshalb sicherer, IPv6-Adressen sind unverschlüsselt und werden nach und nach abgelöst.",
-        "IPv4 ist die Adresse für Webserver, IPv6 für Clients. Beide haben gleich viele Adressen.",
-        "IPv4 gilt für das Web und IPv6 gilt für E-Mail, beide Arten laufen auf getrennten Netzen und sind nicht kombinierbar."
+        "IPv4 ist die neuere Version mit mehr Adressen, IPv6 ist die ältere und wird nach und nach abgelöst.",
+        "IPv4 gilt für das Web und IPv6 für E-Mail, beide laufen auf getrennten Netzen und sind nicht kombinierbar.",
+        "IPv4 und IPv6 sind gleich lang, aber IPv6 ist schneller und verschlüsselt die Verbindung."
       ],
       "typedAnswers": [],
       "terms": [
@@ -360,9 +380,9 @@
     },
     {
       "id": "web-021",
-      "question": "Wie heißt der klassische Befehl, der Testpakete (ICMP-Echo) an einen Rechner schickt und die Antwortzeit misst?",
+      "question": "Wie heißt der Befehl, der prüft, ob ein Rechner erreichbar ist, und die Antwortzeit misst?",
       "answer": "ping",
-      "explanation": "ping schickt kleine Anfragen an eine Adresse und zeigt, ob und wie schnell Antworten kommen. Man nutzt es mit einem Namen oder einer IP-Adresse, zum Beispiel ping example.com. Manche Server beantworten ping aus Sicherheitsgründen nicht.",
+      "explanation": "ping schickt kleine Anfragen (ICMP-Echo) an eine Adresse und zeigt, ob und wie schnell Antworten kommen. Man nutzt es mit einem Namen oder einer IP-Adresse, zum Beispiel ping example.com. Manche Server beantworten ping aus Sicherheitsgründen nicht.",
       "choices": [
         "ipconfig",
         "nslookup",
@@ -379,12 +399,12 @@
     {
       "id": "web-022",
       "question": "Wie läuft eine DNS-Abfrage ab, wenn der Browser den Namen noch nicht kennt?",
-      "answer": "Browser und Betriebssystem fragen zuerst ihren Cache, dann fragt der Resolver bei Root-, TLD- und zuständigem Nameserver nach.",
-      "explanation": "Der Resolver fragt zunächst einen Root-Server nach dem zuständigen Server für die TLD, dann diesen nach dem zuständigen Nameserver der Domain und bekommt dort die IP-Adresse. Das Ergebnis merkt er sich für die TTL, damit die nächste Abfrage sofort klappt. Vorher schaut das Betriebssystem noch in die hosts-Datei.",
+      "answer": "Zuerst prüfen Browser und Betriebssystem ihren Cache, dann fragt der Resolver nacheinander Root-, TLD- und Nameserver der Domain.",
+      "explanation": "Der Resolver fragt den Root-Server nach dem Server der TLD, diesen nach dem Nameserver der Domain und bekommt dort die IP-Adresse. Er merkt sie sich für die TTL. Vorher schaut das Betriebssystem noch in die hosts-Datei.",
       "choices": [
-        "Der Browser fragt zuerst den Webserver der Domain, dann den Resolver des Providers und zuletzt den Root-Server.",
-        "Der Browser fragt zuerst den Root-Server, dann den Webserver der Domain und zuletzt seinen eigenen Cache.",
-        "Der Resolver fragt zuerst den Nameserver der Domain, dann den Root-Server und zuletzt den TLD-Server."
+        "Der Browser fragt direkt den Root-Server, der ihm die IP-Adresse der Domain nennt, ohne Cache und Resolver.",
+        "Der Resolver fragt zuerst den TLD-Server, dann den Root-Server und zuletzt den Nameserver der Domain.",
+        "Der Resolver fragt zuerst den Nameserver der Domain, dann den TLD-Server und zuletzt den Root-Server."
       ],
       "typedAnswers": [],
       "terms": [
@@ -397,13 +417,13 @@
     },
     {
       "id": "web-023",
-      "question": "Was bedeutet TTL bei einem DNS-Eintrag, und warum ist sie wichtig?",
-      "answer": "Sie legt fest, wie lange der Eintrag zwischengespeichert werden darf. Ändert man die IP, gilt der alte Wert bis zum Ablauf der TTL.",
-      "explanation": "Eine lange TTL spart Abfragen, eine kurze macht Änderungen schneller sichtbar.",
+      "question": "Was bedeutet TTL bei einem DNS-Eintrag?",
+      "answer": "Sie legt fest, wie lange der Eintrag zwischengespeichert werden darf, bevor neu gefragt wird.",
+      "explanation": "Eine lange TTL spart Abfragen, eine kurze macht Änderungen schneller sichtbar. Ändert man die IP, gilt bei Resolvern der alte Wert bis zum Ablauf der TTL.",
       "choices": [
-        "Sie legt fest, wie schnell ein Server antworten muss. Läuft die TTL ab, bricht der Browser die Verbindung ab.",
-        "Sie legt fest, wie oft ein Eintrag pro Tag abgefragt werden darf. Läuft die TTL ab, sperrt der Resolver die Domain.",
-        "Sie legt fest, wie lange ein Zertifikat gültig ist. Läuft die TTL ab, zeigt der Browser eine Sicherheitswarnung an."
+        "Sie legt fest, wie viele Zwischenstationen ein Paket durchlaufen darf, bevor es verworfen wird.",
+        "Sie legt fest, wie lange ein Zertifikat gültig ist, bevor der Browser eine Warnung zeigt.",
+        "Sie legt fest, wie lange der Browser ein Cookie der Domain aufbewahrt, bevor er es löscht."
       ],
       "typedAnswers": [],
       "terms": [
@@ -414,13 +434,13 @@
     },
     {
       "id": "web-024",
-      "question": "Welche DNS-Einträge sind üblich, und wofür steht jeder?",
-      "answer": "A verweist auf eine IPv4-Adresse, AAAA auf IPv6, CNAME auf einen anderen Namen und MX auf den Mailserver.",
-      "explanation": "Mit einem A-Eintrag zeigt example.com auf den Server. Ein CNAME macht aus www.example.com einen Alias für example.com. Der MX-Eintrag legt fest, wohin E-Mails an die Domain gehen.",
+      "question": "Worauf zeigen A- und AAAA-Einträge im DNS?",
+      "answer": "A auf eine IPv4-Adresse, AAAA auf eine IPv6-Adresse.",
+      "explanation": "Mit einem A-Eintrag zeigt example.com auf den Server. Hat der Server auch eine IPv6-Adresse, kommt ein AAAA-Eintrag dazu.",
       "choices": [
-        "A verweist auf einen anderen Namen, AAAA auf IPv4, CNAME auf eine IPv6-Adresse und MX auf den Webserver.",
-        "A verweist auf den Mailserver, AAAA auf IPv6, CNAME auf eine IPv4-Adresse und MX auf einen anderen Namen.",
-        "A verweist auf IPv6, AAAA auf IPv4, CNAME auf den Mailserver und MX auf einen anderen Namen."
+        "A auf eine IPv6-Adresse, AAAA auf eine IPv4-Adresse.",
+        "A auf einen anderen Namen, AAAA auf eine IPv4-Adresse.",
+        "A auf eine IPv4-Adresse, AAAA auf den Mailserver."
       ],
       "typedAnswers": [],
       "terms": [
@@ -431,29 +451,30 @@
     {
       "id": "web-025",
       "question": "Was passiert beim TCP-Handshake?",
-      "answer": "Client und Server tauschen drei Nachrichten (SYN, SYN-ACK, ACK) aus, bevor Daten fließen, und bauen so eine zuverlässige Verbindung auf.",
+      "answer": "Client und Server tauschen drei Nachrichten (SYN, SYN-ACK, ACK) aus, bevor Daten fließen.",
       "explanation": "TCP sorgt dafür, dass Daten vollständig und in der richtigen Reihenfolge ankommen. Der Handshake kostet einen Hin- und Rückweg Zeit, deshalb ist die Latenz zum Server für den Seitenaufbau wichtig. Erst danach kommen bei HTTPS noch TLS und die eigentliche Anfrage.",
       "choices": [
-        "Client und Server tauschen ihre Zertifikate aus und prüfen die Unterschriften, bevor sie Daten senden und die Seite laden.",
-        "Client und Server vergleichen ihre IP-Adressen mit dem DNS-Eintrag und melden Abweichungen an den Resolver zurück.",
-        "Client und Server einigen sich auf eine Bildschirmgröße und ein Format, bevor der Server die ersten Daten ausliefert."
+        "Client und Server tauschen ihre Zertifikate aus und prüfen die Unterschriften, bevor sie Daten senden.",
+        "Client und Server tauschen Anfrage und Antwort aus und prüfen danach, ob alle Daten angekommen sind.",
+        "Der Client fragt den DNS-Server nach der IP-Adresse des Servers und schickt danach die erste Anfrage."
       ],
       "typedAnswers": [],
       "terms": [
         "term-web-tcp",
-        "term-web-latency"
+        "term-web-latency",
+        "term-web-handshake"
       ],
       "section": "level2"
     },
     {
       "id": "web-026",
       "question": "Was passiert beim Aufbau einer HTTPS-Verbindung (TLS)?",
-      "answer": "Der Server schickt sein Zertifikat, der Browser prüft es, beide einigen sich auf einen Sitzungsschlüssel, und danach ist alles verschlüsselt.",
+      "answer": "Der Server schickt sein Zertifikat, der Browser prüft es, beide vereinbaren einen Sitzungsschlüssel.",
       "explanation": "Beim Schlüsselaustausch einigen sich beide auf einen gemeinsamen Sitzungsschlüssel, ohne ihn offen zu übertragen. Die eigentlichen Daten verschlüsselt man danach schnell mit diesem Schlüssel. Zertifikat und Verschlüsselung stehen, bevor die erste HTTP-Anfrage rausgeht.",
       "choices": [
-        "Der Browser schickt sein Passwort, der Server prüft es, beide einigen sich auf eine Kennung, und danach ist alles verschlüsselt.",
-        "Der Server schickt die Seite im Klartext, der Browser prüft sie, beide einigen sich auf ein Kennwort, und danach ist die Seite verschlüsselt.",
-        "Der Browser schickt sein Zertifikat, der Server prüft es, beide einigen sich auf eine IP-Adresse, und danach ist alles verschlüsselt."
+        "Der Browser schickt ein Passwort an den Server, der es prüft, und danach ist alles verschlüsselt.",
+        "Der Server schickt die Seite im Klartext, der Browser prüft sie, beide einigen sich auf ein Kennwort.",
+        "Der Server schickt seinen privaten Schlüssel, der Browser prüft ihn, und beide nutzen ihn zum Verschlüsseln."
       ],
       "typedAnswers": [],
       "terms": [
@@ -467,11 +488,11 @@
       "id": "web-027",
       "question": "Was sagt ein HTTPS-Zertifikat aus, und was nicht?",
       "answer": "Es bestätigt, dass der öffentliche Schlüssel zur Domain gehört. Es sagt nicht, ob die Seite seriös ist.",
-      "explanation": "Die Verschlüsselung leistet TLS, das Zertifikat belegt, zu welcher Domain der Schlüssel gehört. Auch Betrugsseiten können ein gültiges Zertifikat haben, denn Domain-Zertifikate bekommt, wer die Domain kontrolliert. Teurere Zertifikate nennen zusätzlich eine geprüfte Organisation. Das Schloss im Browser steht für eine sichere Übertragung, nicht für einen seriösen Betreiber.",
+      "explanation": "Die Verschlüsselung leistet TLS, das Zertifikat belegt, zu welcher Domain der Schlüssel gehört. Auch Betrugsseiten können ein gültiges Zertifikat haben, denn Domain-Zertifikate bekommt, wer die Domain kontrolliert. Das Schloss im Browser steht für eine sichere Übertragung, nicht für einen seriösen Betreiber.",
       "choices": [
         "Es bestätigt, dass der Betreiber seriös ist und der Inhalt geprüft wurde. Zertifikate gibt es für Seiten, die ein Mensch vorher geprüft hat.",
         "Es bestätigt, dass die Seite frei von Schadsoftware ist und keine Daten weitergibt. Die Verbindung selbst bleibt unverschlüsselt.",
-        "Es bestätigt, dass der Browser aktuell ist und die Seite richtig anzeigt. Die Domain wird dabei nicht geprüft."
+        "Es bestätigt, dass der Server die Daten nach dem Senden nicht speichert. Mit der Domain hat das nichts zu tun."
       ],
       "typedAnswers": [],
       "terms": [
@@ -482,13 +503,13 @@
     },
     {
       "id": "web-028",
-      "question": "Was ist der Unterschied zwischen Server-Side Rendering, Client-Side Rendering und einer SPA?",
-      "answer": "Beim SSR baut der Server das HTML, beim CSR baut der Browser es mit JavaScript. Eine SPA lädt eine Seite und tauscht Inhalte per JavaScript aus.",
+      "question": "Was ist der Unterschied zwischen Server-Side Rendering und Client-Side Rendering?",
+      "answer": "Beim SSR baut der Server das HTML, beim CSR baut der Browser es mit JavaScript.",
       "explanation": "Ein Angular-Frontend ist meist eine SPA mit CSR: Der Browser holt Daten von der API und baut die Ansicht selbst. Angular kann auch SSR mit anschließender Hydration. Django-Templates sind klassisches SSR.",
       "choices": [
-        "Beim SSR baut der Browser das HTML, beim CSR baut der Server es mit JavaScript. Eine SPA besteht aus vielen einzelnen Seiten.",
-        "Beim SSR läuft alles im Browser, beim CSR läuft alles auf dem Server. Eine SPA kann auf keinem von beiden laufen.",
-        "Beim SSR werden Bilder vom Server geladen, beim CSR werden sie im Browser erzeugt. Eine SPA nutzt dafür ein CDN."
+        "Beim SSR baut der Browser das HTML, beim CSR baut der Server es.",
+        "Beim SSR kommt das HTML aus dem Cache des Browsers, beim CSR von einem CDN.",
+        "Beim SSR läuft JavaScript auf dem Server, beim CSR läuft es im Browser und baut kein HTML."
       ],
       "typedAnswers": [],
       "terms": [
@@ -500,15 +521,16 @@
       "id": "web-029",
       "question": "Wofür sind defer und async bei Skripten?",
       "answer": "Sie verhindern, dass ein Skript das Einlesen des HTML blockiert. defer läuft nach dem Einlesen in Reihenfolge, async sofort nach dem Laden.",
-      "explanation": "Ein normales Skript hält das Einlesen des HTML an, bis es geladen und ausgeführt ist, und CSS blockiert die Darstellung. defer behält die Reihenfolge der Skripte bei, async nicht. Angular-Bundles laufen als type=\"module\" standardmäßig wie defer.",
+      "explanation": "Ein normales Skript hält das Einlesen des HTML an, bis es geladen und ausgeführt ist. defer behält die Reihenfolge der Skripte bei, async nicht. Angular-Bundles laufen als type=\"module\" standardmäßig wie defer.",
       "choices": [
         "Sie verhindern, dass ein Skript das Rendering blockiert. defer läuft sofort nach dem Laden, async nach dem Einlesen in Reihenfolge.",
-        "Sie verschieben ein Skript auf den Server. defer läuft bei jeder Anfrage erneut, async läuft einmal beim Start der Anwendung.",
-        "Sie verschlüsseln ein Skript vor der Auslieferung. defer gilt für Schriften und async für Bilder, die der Browser nachlädt."
+        "Sie sorgen dafür, dass ein Skript vor dem Einlesen des HTML läuft. defer läuft in Reihenfolge, async sofort.",
+        "Sie verhindern, dass CSS die Darstellung blockiert. defer gilt für Stylesheets, async für Schriften."
       ],
       "typedAnswers": [],
       "terms": [
-        "term-web-render-tree"
+        "term-web-render-tree",
+        "term-web-defer-async"
       ],
       "section": "level2"
     },
@@ -519,8 +541,8 @@
       "explanation": "Eine schnelle Leitung hilft wenig, wenn der Server weit weg ist: Jeder Handshake kostet Latenz. Deshalb verkürzen CDNs den Weg. Bei HTTP/1.1 sind außerdem viele kleine Anfragen teurer als eine große.",
       "choices": [
         "Latenz ist die Datenmenge pro Sekunde, Bandbreite ist die Verzögerung pro Anfrage in Millisekunden.",
-        "Latenz ist die Größe einer Datei in Megabyte, Bandbreite ist die Zeit, die der Browser zum Laden braucht.",
-        "Latenz gilt für Server und Bandbreite für Browser, beide Werte werden in Prozent der Auslastung gemessen."
+        "Latenz ist die Zeit, die ein Download insgesamt dauert, Bandbreite ist die Größe der Datei in Megabyte.",
+        "Latenz ist die Zahl gleichzeitiger Verbindungen zu einem Server, Bandbreite ist die Zahl der Anfragen pro Sekunde."
       ],
       "typedAnswers": [],
       "terms": [
@@ -530,13 +552,13 @@
     },
     {
       "id": "web-031",
-      "question": "Was heißt es, dass HTTP zustandslos ist, und wie löst man das?",
-      "answer": "Der Server merkt sich nichts zwischen zwei Anfragen. Darum schickt der Client bei jeder Anfrage eine Session-ID oder ein Token mit.",
-      "explanation": "Jede Anfrage steht für sich, deshalb weiß der Server nicht von selbst, dass dieselbe Person schon angemeldet ist. Wie man den Zustand mitschickt, zum Beispiel per Cookie oder Token, steht im Deck APIs & HTTP. Ein Vorteil: Anfragen lassen sich leicht auf mehrere Server verteilen.",
+      "question": "Was heißt es, dass HTTP zustandslos ist?",
+      "answer": "Der Server merkt sich nichts zwischen zwei Anfragen, jede Anfrage steht für sich.",
+      "explanation": "Der Server weiß deshalb nicht von selbst, dass dieselbe Person schon angemeldet ist. Ein Vorteil: Anfragen lassen sich leicht auf mehrere Server verteilen.",
       "choices": [
         "Der Server vergisst die Anfragen nach 24 Stunden und fordert dann die Anmeldung erneut an.",
         "HTTP merkt sich Anmeldungen automatisch in der Verbindung, deshalb braucht es keine Cookies oder Tokens.",
-        "Der Server merkt sich alle Anfragen und speichert dafür den Browserverlauf der Nutzer. Die Anmeldung gleicht er damit bei jedem Aufruf ab."
+        "Der Server merkt sich die IP-Adresse jedes Clients und erkennt Nutzer daran bei der nächsten Anfrage wieder."
       ],
       "typedAnswers": [],
       "terms": [
@@ -546,46 +568,43 @@
     },
     {
       "id": "web-032",
-      "question": "Was sind XSS und CSRF?",
-      "answer": "Bei XSS wird fremder Skriptcode in eine Seite eingeschleust, bei CSRF löst eine fremde Seite mit den Cookies der angemeldeten Person eine ungewollte Anfrage aus.",
-      "explanation": "XSS nutzt fehlende Bereinigung von Eingaben aus. Dagegen helfen Escaping (Angular und Django-Templates machen das standardmäßig) und eine Content-Security-Policy, HttpOnly-Cookies begrenzen den Schaden. CSRF nutzt aus, dass Browser Cookies automatisch mitschicken, dagegen helfen CSRF-Token und SameSite. Mehr dazu im Deck APIs & HTTP.",
+      "question": "Was ist XSS (Cross-Site Scripting)?",
+      "answer": "Ein Angreifer schleust fremden Skriptcode in eine Seite ein, der dann im Browser anderer Nutzer läuft.",
+      "explanation": "XSS nutzt fehlende Bereinigung von Eingaben aus. Dagegen helfen Escaping (Angular und Django-Templates machen das standardmäßig) und eine Content-Security-Policy, HttpOnly-Cookies begrenzen den Schaden. Mehr dazu im Deck Web-Sicherheit.",
       "choices": [
-        "Bei XSS löst eine fremde Seite mit den Cookies der angemeldeten Person eine ungewollte Anfrage aus, bei CSRF wird fremder Skriptcode eingeschleust.",
-        "Bei XSS wird die Datenbank mit eingeschleustem SQL ausgelesen, bei CSRF wird die Verbindung zwischen Browser und Server abgehört.",
-        "Bei XSS wird eine Seite mit Anfragen überlastet, bei CSRF wird ein Passwort durch systematisches Ausprobieren erraten."
+        "Eine fremde Seite löst mit den Cookies der angemeldeten Person eine ungewollte Anfrage aus.",
+        "Ein Angreifer schleust SQL-Befehle in ein Eingabefeld ein und liest damit die Datenbank aus.",
+        "Ein Angreifer überlastet eine Seite mit sehr vielen Anfragen, bis sie nicht mehr erreichbar ist."
       ],
       "typedAnswers": [],
       "terms": [
-        "term-web-xss",
-        "term-web-csrf",
-        "term-web-cookie"
+        "term-web-xss"
       ],
       "section": "level2"
     },
     {
       "id": "web-033",
-      "question": "Was sind HttpOnly, Secure und SameSite bei Cookies?",
-      "answer": "HttpOnly sperrt den Zugriff per JavaScript, Secure erlaubt das Senden nur über HTTPS, SameSite begrenzt das Mitsenden bei Anfragen von fremden Seiten.",
-      "explanation": "HttpOnly schützt Session-Cookies vor Diebstahl durch eingeschleusten JavaScript-Code (XSS). Secure verhindert, dass das Cookie unverschlüsselt über das Netz geht. SameSite macht ungewollte Anfragen fremder Seiten (CSRF) deutlich schwerer. Browser setzen SameSite=Lax inzwischen standardmäßig.",
+      "question": "Was bewirkt das Cookie-Attribut HttpOnly?",
+      "answer": "Das Cookie ist für JavaScript auf der Seite nicht lesbar, wird aber weiter mit Anfragen mitgeschickt.",
+      "explanation": "HttpOnly schützt Session-Cookies vor Diebstahl durch eingeschleusten JavaScript-Code (XSS). Der Browser sendet das Cookie weiterhin automatisch mit.",
       "choices": [
-        "HttpOnly erlaubt den Zugriff per JavaScript, Secure erlaubt das Senden über HTTP, SameSite bindet das Cookie an eine IP-Adresse.",
-        "HttpOnly verschlüsselt den Inhalt des Cookies, Secure löscht es beim Schließen, SameSite begrenzt die Größe auf eine Seite.",
-        "HttpOnly gilt für Cookies auf dem Server, Secure gilt für Cookies im Cache, SameSite gilt für Cookies mit Anmeldedaten."
+        "Das Cookie wird über HTTP statt über HTTPS gesendet, weil HttpOnly das Protokoll festlegt.",
+        "Das Cookie wird im Browser verschlüsselt gespeichert, damit der Inhalt für Nutzer unlesbar ist.",
+        "Das Cookie wird beim Schließen des Browsers gelöscht und nicht auf der Festplatte gespeichert."
       ],
       "typedAnswers": [],
       "terms": [
         "term-web-cookie",
-        "term-web-https",
-        "term-web-xss",
-        "term-web-csrf"
+        "term-web-cookie-attribute",
+        "term-web-xss"
       ],
       "section": "level2"
     },
     {
       "id": "web-034",
-      "question": "Was ist ein Reverse Proxy, und wofür nutzt man ihn?",
+      "question": "Was ist ein Reverse Proxy?",
       "answer": "Ein Server vor der Anwendung, der Anfragen annimmt und weiterleitet, zum Beispiel Nginx vor dem Anwendungsserver.",
-      "explanation": "Er kann HTTPS beenden, statische Dateien direkt ausliefern, Antworten zwischenspeichern und die eigentliche Anwendung vor dem Internet abschirmen.",
+      "explanation": "Er kann HTTPS beenden, statische Dateien direkt ausliefern, Antworten zwischenspeichern und die Anwendung vor dem Internet abschirmen.",
       "choices": [
         "Ein Server hinter der Anwendung, der Antworten sammelt und an den Browser zurückschickt, zum Beispiel ein Cache wie Redis.",
         "Ein Programm im Browser, das Anfragen mit einer anderen IP-Adresse an die Anwendung schickt und so Besucher anonymisiert.",
@@ -599,12 +618,12 @@
     },
     {
       "id": "web-035",
-      "question": "Was ist ein CDN, und wofür nutzt man es?",
+      "question": "Was ist ein CDN?",
       "answer": "Ein Netz aus vielen Servern weltweit, das meist statische Dateien nahe bei den Nutzern ausliefert und so die Ladezeit verkürzt.",
       "explanation": "Bilder, CSS und JavaScript liegen als Kopie auf CDN-Servern. Eine Anfrage aus Berlin geht an einen Server in der Nähe statt an den Ursprungsserver in den USA. Das senkt die Latenz und entlastet den Ursprungsserver.",
       "choices": [
-        "Ein Netz aus vielen Servern weltweit, das Zugriffe der Nutzer auf Seiten sperrt, die als gefährlich gelten.",
-        "Ein Netz aus vielen Servern weltweit, das mehrere Backends auf einen Server zusammenlegt und so Kosten spart.",
+        "Ein Netz aus vielen Servern weltweit, das Domainnamen in IP-Adressen übersetzt und Anfragen so zum richtigen Server leitet.",
+        "Ein Netz aus vielen Servern weltweit, das die Anwendung selbst ausführt und dem Backend die Rechenarbeit abnimmt.",
         "Ein Netz aus vielen Servern weltweit, das Datenbanken spiegelt und so die Datenabfragen des Backends schneller macht."
       ],
       "typedAnswers": [],
@@ -617,10 +636,10 @@
     {
       "id": "web-036",
       "question": "Wie bereitet man einen Serverumzug DNS-seitig vor?",
-      "answer": "Man senkt die TTL des Eintrags mindestens so lange vor dem Wechsel, wie die alte TTL dauert, und ändert danach die IP-Adresse.",
-      "explanation": "Nach einer Änderung zeigt eine Domain noch eine Zeit lang den alten Server, weil Resolver den Eintrag bis zum Ablauf der TTL behalten. Mit kurzer TTL ist der Übergang schneller, danach kann man sie wieder erhöhen.",
+      "answer": "Man senkt die TTL rechtzeitig vorher und ändert erst danach die IP-Adresse.",
+      "explanation": "Rechtzeitig heißt mindestens so lange, wie die alte TTL dauert. Sonst zeigt die Domain noch eine Zeit lang den alten Server, weil Resolver den Eintrag bis zum Ablauf der TTL behalten. Nach dem Umzug kann man die TTL wieder erhöhen.",
       "choices": [
-        "Man erhöht die TTL vorher und ändert danach die IP-Adresse, damit alle Resolver den neuen Eintrag länger behalten.",
+        "Man erhöht die TTL vorher und ändert danach die IP-Adresse, damit die Resolver den neuen Eintrag länger behalten.",
         "Man löscht den Eintrag am Vortag und legt ihn danach neu an, damit die Resolver die alte Adresse vergessen.",
         "Man ändert die IP-Adresse sofort und senkt die TTL erst danach, damit die Resolver die Änderung schneller übernehmen."
       ],
@@ -654,12 +673,12 @@
     {
       "id": "web-038",
       "question": "Was ist der Unterschied zwischen TCP und UDP?",
-      "answer": "TCP baut eine Verbindung auf und liefert Daten vollständig und in richtiger Reihenfolge, UDP sendet ohne Verbindungsaufbau und ohne Garantie.",
+      "answer": "TCP baut eine Verbindung auf und stellt Daten vollständig und in Reihenfolge zu, UDP sendet ohne Verbindung und ohne Garantie.",
       "explanation": "TCP nutzt man für Webseiten und E-Mail, UDP dort, wo Tempo wichtiger ist als jedes einzelne Paket, zum Beispiel bei Videoanrufen, Spielen und DNS-Abfragen.",
       "choices": [
-        "UDP baut eine Verbindung auf und liefert Daten vollständig und in richtiger Reihenfolge, TCP sendet ohne Verbindungsaufbau und ohne Garantie.",
-        "TCP gilt für Webseiten im Browser und UDP für Dateien auf dem Server, beide sichern die Übertragung gleich stark ab.",
-        "TCP verschlüsselt die Daten auf dem Weg, UDP sendet sie im Klartext, beide bauen eine Verbindung vor dem Senden auf."
+        "UDP baut eine Verbindung auf und stellt Daten vollständig und in Reihenfolge zu, TCP sendet ohne Verbindung und ohne Garantie.",
+        "TCP ist schneller, weil es auf die Bestätigung der Pakete verzichtet, UDP ist langsamer, dafür zuverlässiger.",
+        "TCP verschlüsselt die Daten auf dem Weg, UDP sendet sie im Klartext, beide bauen vor dem Senden eine Verbindung auf."
       ],
       "typedAnswers": [],
       "terms": [
@@ -671,8 +690,8 @@
     {
       "id": "web-039",
       "question": "Was macht ein Load Balancer?",
-      "answer": "Er verteilt Anfragen auf mehrere Server, damit keiner überlastet wird und bei einem Ausfall die anderen weiterarbeiten.",
-      "explanation": "So lässt sich eine Anwendung auf mehrere Server verteilen. Der Load Balancer prüft, welche Server erreichbar sind, und schickt Anfragen nur dorthin. Oft übernimmt ein Reverse Proxy diese Aufgabe mit. Weitere Funktionen wie Caching oder Rate Limiting übernehmen oft Reverse Proxys und andere Dienste zusätzlich.",
+      "answer": "Er verteilt Anfragen auf mehrere Server, damit keiner überlastet wird.",
+      "explanation": "So lässt sich eine Anwendung auf mehrere Server verteilen. Der Load Balancer prüft, welche Server erreichbar sind, und schickt Anfragen nur dorthin, fällt ein Server aus, arbeiten die anderen weiter. Oft übernimmt ein Reverse Proxy diese Aufgabe mit.",
       "choices": [
         "Er speichert Antworten für wiederkehrende Anfragen, damit die Server sie nicht erneut berechnen müssen.",
         "Er übersetzt Domainnamen in IP-Adressen, damit Anfragen den richtigen Server finden.",
@@ -688,11 +707,11 @@
       "id": "web-040",
       "question": "Was ist TLS-Terminierung?",
       "answer": "Ein Reverse Proxy oder Load Balancer beendet die HTTPS-Verbindung und leitet die Anfrage intern oft unverschlüsselt weiter.",
-      "explanation": "Dadurch müssen sich die Anwendungsserver nicht um Zertifikate kümmern, das Zertifikat liegt zentral am Proxy. Django muss dann den Header X-Forwarded-Proto auswerten (SECURE_PROXY_SSL_HEADER), um zu erkennen, dass die Anfrage ursprünglich HTTPS war. Im internen Netz kann man trotzdem verschlüsseln, wenn Sicherheitsvorgaben das verlangen.",
+      "explanation": "Die Anwendungsserver müssen sich dann nicht um Zertifikate kümmern, sie liegen zentral am Proxy. Django wertet den Header X-Forwarded-Proto aus (SECURE_PROXY_SSL_HEADER), um zu erkennen, dass die Anfrage ursprünglich HTTPS war. Im internen Netz kann man trotzdem verschlüsseln.",
       "choices": [
         "Der Reverse Proxy leitet die verschlüsselten Daten unverändert an Django weiter, damit Django sie selbst entschlüsselt.",
-        "Der Browser verschlüsselt die Anfrage doppelt, einmal für den Proxy und einmal für Django, und beide öffnen sie nacheinander.",
-        "Die Datenbank beendet die HTTPS-Verbindung und gibt die Anfrage erst nach der Prüfung des Zertifikats an Django."
+        "Der Browser beendet die HTTPS-Verbindung und schickt die Daten danach unverschlüsselt an den Proxy.",
+        "Der Reverse Proxy beendet die Verbindung zwischen Django und der Datenbank und verschlüsselt sie neu."
       ],
       "typedAnswers": [],
       "terms": [
@@ -705,8 +724,8 @@
     {
       "id": "web-041",
       "question": "Wie läuft eine Anfrage an eine Django-App in der Produktion ab?",
-      "answer": "Ein Reverse Proxy wie Nginx nimmt sie an und reicht sie an einen Anwendungsserver wie Gunicorn oder Uvicorn weiter, der Django ausführt und die Datenbank fragt.",
-      "explanation": "Nginx beendet HTTPS und liefert statische Dateien direkt aus. Der Anwendungsserver startet mehrere Worker-Prozesse, die Django laden. Django fragt bei Bedarf die Datenbank und gibt die Antwort über Anwendungsserver und Nginx zurück. Mit runserver testet man das nur lokal.",
+      "answer": "Ein Reverse Proxy wie Nginx nimmt sie an und reicht sie an einen Anwendungsserver wie Gunicorn weiter, der Django ausführt.",
+      "explanation": "Nginx beendet HTTPS und liefert statische Dateien direkt aus. Der Anwendungsserver startet mehrere Worker-Prozesse, die Django laden. Django fragt bei Bedarf die Datenbank, die Antwort läuft zurück über Anwendungsserver und Nginx. Mit runserver testet man nur lokal.",
       "choices": [
         "Django nimmt sie direkt an Port 443 an und liefert Seiten und statische Dateien selbst aus, zum Beispiel mit runserver.",
         "Nginx führt den Django-Code selbst aus, fragt die Datenbank und reicht das Ergebnis direkt an den Browser weiter.",
@@ -716,19 +735,20 @@
       "terms": [
         "term-web-reverse-proxy",
         "term-web-server",
-        "term-web-backend"
+        "term-web-backend",
+        "term-web-app-server"
       ],
       "section": "level2"
     },
     {
       "id": "web-042",
       "question": "Was ist der Unterschied zwischen Domain-Registrierung und DNS-Hosting?",
-      "answer": "Bei der Registrierung hat man das Nutzungsrecht an der Domain, beim DNS-Hosting liegen ihre Einträge auf Nameservern, die auch ein anderer Anbieter betreiben kann.",
+      "answer": "Die Registrierung sichert das Nutzungsrecht an der Domain, das DNS-Hosting betreibt die Nameserver mit ihren Einträgen.",
       "explanation": "Man kann eine Domain bei einem Anbieter registrieren und die DNS-Einträge bei einem anderen verwalten, zum Beispiel bei Cloudflare. Dafür trägt man beim Registrar dessen Nameserver ein.",
       "choices": [
-        "Bei der Registrierung liegen die Einträge der Domain auf Nameservern, beim DNS-Hosting hat man das Nutzungsrecht an der Domain.",
-        "Die Registrierung gilt für .de-Domains, das DNS-Hosting gilt für .com-Domains, beide Anbieter sind verschieden.",
-        "Die Registrierung speichert die Dateien der Seite, das DNS-Hosting liefert sie an die Besucher aus, beide laufen auf demselben Server."
+        "Die Registrierung betreibt die Nameserver mit den Einträgen der Domain, das DNS-Hosting sichert das Nutzungsrecht an ihr.",
+        "Die Registrierung legt fest, auf welchen Server die Domain zeigt, das DNS-Hosting prüft, ob der Name frei ist.",
+        "Die Registrierung ist die Anmeldung beim Hoster der Webseite, das DNS-Hosting ist die Miete des Servers für die Dateien."
       ],
       "typedAnswers": [],
       "terms": [
@@ -756,12 +776,114 @@
       "section": "level2"
     },
     {
+      "id": "web-053",
+      "question": "Wofür nutzt man CNAME- und MX-Einträge im DNS?",
+      "answer": "CNAME ist ein Alias auf einen anderen Namen, MX nennt den Mailserver der Domain.",
+      "explanation": "Ein CNAME macht aus www.example.com einen Alias für example.com. Der MX-Eintrag legt fest, wohin E-Mails an die Domain gehen.",
+      "choices": [
+        "CNAME nennt den Mailserver der Domain, MX ist ein Alias auf einen anderen Namen.",
+        "CNAME verweist auf eine IPv4-Adresse, MX auf eine IPv6-Adresse.",
+        "CNAME legt die Nameserver der Domain fest, MX den Webserver."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-web-dns-record"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "web-054",
+      "question": "Was ist eine SPA (Single-Page-Application)?",
+      "answer": "Eine Anwendung, die ein HTML-Dokument lädt und Inhalte danach per JavaScript austauscht.",
+      "explanation": "Eine SPA wirkt wie mehrere Seiten, weil der Router die Adresse ändert und Ansichten wechselt. Angular-Anwendungen sind typische SPAs.",
+      "choices": [
+        "Eine Anwendung, die aus genau einer Seite besteht und keine Links oder Unterseiten hat.",
+        "Eine Anwendung, die jede Ansicht als eigene HTML-Seite vom Server lädt und die Seite neu aufbaut.",
+        "Eine Anwendung, die auf dem Server läuft und fertiges HTML an den Browser schickt."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-web-csr-ssr-spa"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "web-055",
+      "question": "Wie erkennt ein Server bei zustandslosem HTTP, dass jemand angemeldet ist?",
+      "answer": "Der Client schickt bei jeder Anfrage eine Session-ID oder ein Token mit, zum Beispiel per Cookie.",
+      "explanation": "Die Session-ID verweist auf Daten, die der Server speichert, ein Token trägt die Angaben selbst. Mehr dazu im Deck APIs & HTTP.",
+      "choices": [
+        "Der Server erkennt die Person an ihrer IP-Adresse, die er sich bei der ersten Anfrage merkt.",
+        "Der Browser hält die Verbindung offen, solange die Person angemeldet ist, und der Server erkennt sie daran.",
+        "Der Server nutzt den User-Agent-Header des Browsers, um die angemeldete Person wiederzuerkennen."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-web-stateless",
+        "term-web-cookie"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "web-056",
+      "question": "Was ist CSRF (Cross-Site Request Forgery)?",
+      "answer": "Eine fremde Seite löst mit den Cookies der angemeldeten Person eine ungewollte Anfrage aus.",
+      "explanation": "CSRF nutzt aus, dass Browser Cookies automatisch mitschicken. Dagegen helfen CSRF-Token und das Cookie-Attribut SameSite.",
+      "choices": [
+        "Ein Angreifer schleust fremden Skriptcode in eine Seite ein, der im Browser anderer Nutzer läuft.",
+        "Ein Angreifer hört die Verbindung zwischen Browser und Server ab und liest dabei Cookies mit.",
+        "Ein Angreifer rät Passwörter durch systematisches Ausprobieren, bis eine Anmeldung klappt."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-web-csrf",
+        "term-web-cookie"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "web-057",
+      "question": "Was bewirkt das Cookie-Attribut Secure?",
+      "answer": "Das Cookie wird nur über HTTPS gesendet, nicht über unverschlüsseltes HTTP.",
+      "explanation": "Secure verhindert, dass das Cookie unverschlüsselt über das Netz geht und dort mitgelesen wird.",
+      "choices": [
+        "Das Cookie wird verschlüsselt gespeichert, damit niemand den Inhalt auf dem Rechner lesen kann.",
+        "Das Cookie ist für JavaScript nicht lesbar und kann so nicht per XSS gestohlen werden.",
+        "Das Cookie wird an Anfragen von fremden Seiten nicht angehängt und schützt so vor CSRF."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-web-cookie",
+        "term-web-cookie-attribute",
+        "term-web-https"
+      ],
+      "section": "level2"
+    },
+    {
+      "id": "web-058",
+      "question": "Was bewirkt das Cookie-Attribut SameSite?",
+      "answer": "Es begrenzt, ob das Cookie bei Anfragen von fremden Seiten mitgeschickt wird.",
+      "explanation": "SameSite macht ungewollte Anfragen fremder Seiten (CSRF) deutlich schwerer. Chromium-Browser setzen SameSite=Lax inzwischen standardmäßig.",
+      "choices": [
+        "Es legt fest, auf welcher Subdomain das Cookie gespeichert wird.",
+        "Es bindet das Cookie an die IP-Adresse des Clients, sodass andere Geräte es nicht nutzen können.",
+        "Es legt fest, wie lange das Cookie gültig ist, bevor der Browser es löscht."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-web-cookie",
+        "term-web-cookie-attribute",
+        "term-web-csrf"
+      ],
+      "section": "level2"
+    },
+    {
       "id": "web-044",
       "question": "Was ändert sich bei HTTP/2 gegenüber HTTP/1.1?",
       "answer": "Mehrere Anfragen laufen gleichzeitig über eine einzige Verbindung (Multiplexing), und Header werden komprimiert.",
       "explanation": "Bei HTTP/1.1 öffnete der Browser mehrere Verbindungen oder wartete, bis eine Antwort kam. HTTP/2 vermeidet das und ist deshalb bei Seiten mit vielen kleinen Dateien schneller. Die Methoden und Statuscodes bleiben gleich.",
       "choices": [
-        "Anfragen laufen nacheinander über eine Verbindung, aber jeder Aufruf wird mit einem eigenen Zertifikat verschlüsselt.",
+        "Anfragen laufen nacheinander über eine Verbindung, aber die Antworten werden komprimiert und gebündelt.",
         "Anfragen laufen über mehrere Verbindungen, und Methoden und Statuscodes werden durch neue Werte ersetzt.",
         "Anfragen laufen über UDP statt TCP, und der Browser muss keine Verbindung mehr zum Server aufbauen."
       ],
@@ -775,12 +897,12 @@
     {
       "id": "web-045",
       "question": "Worauf basiert HTTP/3?",
-      "answer": "Auf QUIC, das auf UDP aufsetzt, statt auf TCP.",
+      "answer": "Auf QUIC, das auf UDP statt auf TCP aufsetzt.",
       "explanation": "QUIC baut Verbindungen schneller auf und hat die Verschlüsselung eingebaut. Geht bei TCP ein Paket verloren, warten alle Anfragen darauf, bei QUIC nur die betroffene. Alle gängigen Browser unterstützen HTTP/3. Der Server kündigt es an, sonst fällt der Browser auf HTTP/2 zurück.",
       "choices": [
-        "Auf SPDY, das auf TCP aufsetzt, statt auf QUIC.",
-        "Auf TLS, das auf FTP aufsetzt, statt auf TCP.",
-        "Auf WebSockets, die auf DNS aufsetzen, statt auf HTTP."
+        "Auf SPDY, das auf TCP aufsetzt.",
+        "Auf TCP wie HTTP/2, nur mit schnellerem Verbindungsaufbau.",
+        "Auf WebSockets, die auf TCP aufsetzen."
       ],
       "typedAnswers": [],
       "terms": [
@@ -810,12 +932,12 @@
     {
       "id": "web-047",
       "question": "Wie prüft der Browser, ob ein Serverzertifikat vertrauenswürdig ist?",
-      "answer": "Er folgt der Kette der Unterschriften bis zu einer Root-CA, der das Betriebssystem oder der Browser von Haus aus vertraut.",
+      "answer": "Er folgt der Kette der Unterschriften bis zu einer Root-CA, der das System vertraut.",
       "explanation": "Das Serverzertifikat ist von einer Zwischen-CA unterschrieben, diese von einer Root-CA. Außerdem prüft der Browser, ob die Domain zum Zertifikat passt und ob es noch gültig ist. Fehlt ein Glied der Kette, erscheint eine Warnung.",
       "choices": [
-        "Er fragt bei jeder Verbindung den Betreiber der Domain, ob das Zertifikat echt ist, und erhält die Antwort per DNS.",
-        "Er vergleicht das Zertifikat mit einer Liste aller Webseiten der Welt, die von einer zentralen Stelle gepflegt wird.",
-        "Er prüft, ob das Zertifikat mit einem Passwort geschützt ist, das die Betreiber im Browser eingegeben hat."
+        "Er vergleicht das Zertifikat mit dem, das er beim ersten Besuch der Domain gespeichert hat.",
+        "Er prüft, ob der Betreiber der Domain das Zertifikat selbst unterschrieben hat.",
+        "Er fragt beim DNS-Server nach, ob die Domain ein Zertifikat hat, und vertraut der Antwort."
       ],
       "typedAnswers": [],
       "terms": [
@@ -828,11 +950,11 @@
       "id": "web-048",
       "question": "Was verhindert HTTPS bei einem Man-in-the-Middle-Angriff?",
       "answer": "Ein Angreifer im Netz kann den Inhalt weder mitlesen noch unbemerkt verändern, und er kann sich nicht als der Server ausgeben.",
-      "explanation": "Das Zertifikat belegt, zu welcher Domain der Schlüssel gehört, die Verschlüsselung schützt den Inhalt. Metadaten wie Zieladresse und Datenmenge bleiben sichtbar. Eine Warnung im Browser erscheint, wenn ein Zertifikat nicht passt. Wer sie wegklickt, hebelt den Schutz selbst aus, und in Firmennetzen mit eigenem Root-Zertifikat kann ein Proxy trotzdem mitlesen.",
+      "explanation": "Das Zertifikat belegt, zu welcher Domain der Schlüssel gehört, die Verschlüsselung schützt den Inhalt. Metadaten wie Zieladresse und Datenmenge bleiben sichtbar. Wer eine Browserwarnung wegklickt, hebelt den Schutz selbst aus.",
       "choices": [
         "Ein Angreifer im Netz kann den Inhalt zwar mitlesen, aber nicht verändern, und er kann sich nicht als der Server ausgeben.",
         "Ein Angreifer im Netz kann den Inhalt nicht lesen, ihn aber unbemerkt verändern, weil die Verschlüsselung keinen Schutz vor Änderungen bietet.",
-        "Ein Angreifer im Netz kann den Inhalt verändern, aber nicht lesen, solange der Browser die Seite im Cache behält."
+        "Ein Angreifer im Netz kann den Inhalt weder lesen noch verändern, sich aber als der Server ausgeben, wenn er irgendein Zertifikat vorzeigt."
       ],
       "typedAnswers": [],
       "terms": [
@@ -846,12 +968,12 @@
     {
       "id": "web-049",
       "question": "Wie läuft ein Aufruf einer Angular-Seite mit Django-API von der Eingabe bis zur Anzeige der Daten ab?",
-      "answer": "Der Browser lädt HTML, JavaScript und CSS vom Frontend-Server, führt Angular aus und holt die Daten mit einer weiteren Anfrage von der Django-API.",
+      "answer": "Der Browser lädt HTML, JavaScript und CSS vom Frontend-Server, führt Angular aus und holt die Daten von der Django-API.",
       "explanation": "Zuerst kommt ein HTML-Gerüst mit den Skripten, dann baut Angular im Browser die Ansicht auf. Die Daten kommen erst danach über einen HttpClient-Aufruf als JSON von der API. Liegen Frontend und API auf verschiedenen Origins, braucht es CORS (siehe Deck APIs & HTTP).",
       "choices": [
         "Der Browser lädt von der Django-API eine fertige HTML-Seite mit allen Daten, Angular wird dabei nicht benötigt.",
-        "Der Browser lädt das JavaScript von der Django-API und fragt danach bei Angular nach den Daten, die als Antwort kommen.",
-        "Der Browser lädt die Daten von der Datenbank und gibt sie an Django weiter, das daraus Angular-Komponenten erzeugt."
+        "Der Browser lädt von der Django-API das HTML und das JavaScript und holt die Daten danach aus der Datenbank.",
+        "Der Browser lädt zuerst die Daten als JSON von der API und danach das Angular-Gerüst, das sie darstellt."
       ],
       "typedAnswers": [],
       "terms": [
@@ -863,13 +985,13 @@
     },
     {
       "id": "web-050",
-      "question": "Was ist Server-Side Rendering bei Angular, und wofür braucht man Hydration?",
-      "answer": "Beim SSR baut ein Server die erste Ansicht als HTML, danach übernimmt der Browser per Hydration und macht die Seite interaktiv.",
-      "explanation": "Das hilft bei der ersten Ladezeit und bei Suchmaschinen. Bei Angular läuft das SSR meist auf einem Node-Server, nicht in Django. Hydration bedeutet, dass Angular das vorhandene HTML übernimmt, statt es neu zu bauen.",
+      "question": "Was ist Hydration bei Angular mit SSR?",
+      "answer": "Angular übernimmt im Browser das vom Server vorgerenderte HTML und macht es interaktiv, statt es neu zu bauen.",
+      "explanation": "SSR hilft bei der ersten Ladezeit und bei Suchmaschinen. Bei Angular läuft es meist auf einem Node-Server, nicht in Django.",
       "choices": [
-        "Beim SSR baut der Browser die erste Ansicht als HTML, danach schickt er sie an den Server, der sie interaktiv macht.",
-        "Beim SSR baut Django die Angular-Komponenten, danach übernimmt der Browser per Hydration die Datenbankabfragen.",
-        "Beim SSR lädt der Browser die erste Ansicht aus dem Cache, danach lädt er per Hydration alle Bilder und Skripte nach."
+        "Angular baut das HTML im Browser nach dem Laden komplett neu auf und verwirft dabei die Seite vom Server.",
+        "Angular lädt die Daten der Seite vom Server nach, sobald der Nutzer scrollt.",
+        "Der Server speichert das gerenderte HTML zwischen und liefert es bei späteren Anfragen aus dem Cache."
       ],
       "typedAnswers": [],
       "terms": [
@@ -880,18 +1002,37 @@
     },
     {
       "id": "web-051",
-      "question": "Warum reicht ein Redirect von http auf https allein nicht aus, und was ist SSL-Stripping?",
-      "answer": "Der erste Aufruf läuft über http und lässt sich abfangen, ein Angreifer kann den Redirect unterdrücken (SSL-Stripping).",
-      "explanation": "Der Redirect, zum Beispiel mit Status 301, leitet erst um, nachdem die unverschlüsselte Anfrage rausgegangen ist, und Cookies ohne Secure-Flag wären schon darin enthalten. Ein Angreifer im Netz kann den Redirect unterdrücken und die Verbindung auf http halten. Gegen den allerersten Aufruf hilft erst eine Preload-Liste.",
+      "question": "Warum reicht ein Redirect von http auf https allein nicht aus?",
+      "answer": "Der erste Aufruf läuft noch über http und lässt sich abfangen oder manipulieren.",
+      "explanation": "Der Redirect, zum Beispiel mit Status 301, leitet erst um, nachdem die unverschlüsselte Anfrage rausgegangen ist, und Cookies ohne Secure-Flag wären schon darin enthalten. Gegen den allerersten Aufruf hilft erst eine Preload-Liste für HSTS.",
       "choices": [
-        "Der Redirect wird von Suchmaschinen beachtet, Browser ignorieren ihn und bleiben bei http.",
-        "Ein 301-Redirect ist zu langsam, deshalb nutzt man stattdessen ein Zertifikat für beide Protokolle.",
-        "Der Redirect verschlüsselt die Anfrage zu spät, deshalb muss man ihn zusätzlich im Zertifikat eintragen."
+        "Browser ignorieren Redirects mit Statuscode 301 auf https und bleiben bei http.",
+        "Ein Redirect gilt für die Startseite, alle anderen Seiten bleiben über http erreichbar.",
+        "Das Zertifikat der Seite wird beim Redirect ungültig, weil sich die Adresse ändert."
       ],
       "typedAnswers": [],
       "terms": [
         "term-web-hsts",
-        "term-web-https"
+        "term-web-https",
+        "term-web-redirect"
+      ],
+      "section": "level3"
+    },
+    {
+      "id": "web-059",
+      "question": "Was ist SSL-Stripping?",
+      "answer": "Ein Angreifer im Netz fängt die http-Anfrage ab, unterdrückt den Redirect und hält die Verbindung auf http.",
+      "explanation": "Der Browser merkt dann nicht, dass er nie auf https gewechselt hat. Dagegen hilft HSTS, weil der Browser die Domain dann direkt per https aufruft.",
+      "choices": [
+        "Ein Angreifer knackt die Verschlüsselung einer https-Verbindung, indem er den Sitzungsschlüssel errät.",
+        "Ein Angreifer stiehlt das Zertifikat vom Server und gibt sich damit als die Webseite aus.",
+        "Ein Angreifer löscht die Cookies im Browser, damit sich die Person erneut über http anmeldet."
+      ],
+      "typedAnswers": [],
+      "terms": [
+        "term-web-ssl-stripping",
+        "term-web-hsts",
+        "term-web-mitm"
       ],
       "section": "level3"
     }
@@ -1120,30 +1261,6 @@
       "section": "level2"
     },
     {
-      "id": "term-web-hsts",
-      "term": "HSTS",
-      "definition": "HTTP Strict Transport Security: ein Header, der dem Browser sagt, diese Domain für eine bestimmte Zeit nur noch per HTTPS aufzurufen.",
-      "section": "level3"
-    },
-    {
-      "id": "term-web-multiplexing",
-      "term": "Multiplexing",
-      "definition": "Bei HTTP/2 und HTTP/3 laufen mehrere Anfragen und Antworten gleichzeitig über eine einzige Verbindung, ohne aufeinander zu warten.",
-      "section": "level3"
-    },
-    {
-      "id": "term-web-quic",
-      "term": "QUIC",
-      "definition": "Protokoll auf Basis von UDP, auf dem HTTP/3 läuft. Es baut Verbindungen schneller auf und bleibt bei Paketverlust flüssiger als TCP.",
-      "section": "level3"
-    },
-    {
-      "id": "term-web-chain-of-trust",
-      "term": "Zertifikatskette",
-      "definition": "Das Serverzertifikat ist von einem Zwischenzertifikat unterschrieben, dieses von einer Root-CA, der das Betriebssystem oder der Browser vertraut.",
-      "section": "level3"
-    },
-    {
       "id": "term-web-udp",
       "term": "UDP",
       "definition": "Protokoll mit weniger Verwaltungsaufwand und geringerer Verzögerung als TCP, dafür ohne Zustellgarantie. Beispiele: DNS, Videoanrufe und QUIC.",
@@ -1168,6 +1285,60 @@
       "section": "level2"
     },
     {
+      "id": "term-web-handshake",
+      "term": "Handshake",
+      "definition": "Vereinbarung zu Beginn einer Verbindung. Beim TCP-Handshake tauschen Client und Server drei Nachrichten (SYN, SYN-ACK, ACK) aus, bevor Daten fließen.",
+      "section": "level2"
+    },
+    {
+      "id": "term-web-app-server",
+      "term": "Anwendungsserver",
+      "definition": "Programm wie Gunicorn oder Uvicorn, das den Code der Anwendung (zum Beispiel Django) ausführt und Anfragen vom Reverse Proxy entgegennimmt.",
+      "section": "level2"
+    },
+    {
+      "id": "term-web-cookie-attribute",
+      "term": "Cookie-Attribute (HttpOnly, Secure, SameSite)",
+      "definition": "Einstellungen, mit denen ein Cookie geschützt wird. HttpOnly sperrt den Zugriff per JavaScript, Secure erlaubt das Senden nur über HTTPS, SameSite begrenzt das Mitsenden bei Anfragen von fremden Seiten.",
+      "section": "level2"
+    },
+    {
+      "id": "term-web-defer-async",
+      "term": "defer und async",
+      "definition": "Attribute für Skripte, die verhindern, dass ein Skript das Einlesen des HTML blockiert. defer führt nach dem Einlesen in Reihenfolge aus, async sofort nach dem Laden.",
+      "section": "level2"
+    },
+    {
+      "id": "term-web-redirect",
+      "term": "Redirect",
+      "definition": "Weiterleitung: Der Server antwortet mit einem Statuscode wie 301 und einer neuen Adresse, und der Browser ruft diese auf.",
+      "section": "level2"
+    },
+    {
+      "id": "term-web-hsts",
+      "term": "HSTS",
+      "definition": "HTTP Strict Transport Security: ein Header, der dem Browser sagt, diese Domain für eine bestimmte Zeit nur noch per HTTPS aufzurufen.",
+      "section": "level3"
+    },
+    {
+      "id": "term-web-multiplexing",
+      "term": "Multiplexing",
+      "definition": "Bei HTTP/2 und HTTP/3 laufen mehrere Anfragen und Antworten gleichzeitig über eine einzige Verbindung, ohne aufeinander zu warten.",
+      "section": "level3"
+    },
+    {
+      "id": "term-web-quic",
+      "term": "QUIC",
+      "definition": "Protokoll auf Basis von UDP, auf dem HTTP/3 läuft. Es baut Verbindungen schneller auf und bleibt bei Paketverlust flüssiger als TCP.",
+      "section": "level3"
+    },
+    {
+      "id": "term-web-chain-of-trust",
+      "term": "Zertifikatskette",
+      "definition": "Das Serverzertifikat ist von einem Zwischenzertifikat unterschrieben, dieses von einer Root-CA, der das Betriebssystem oder der Browser vertraut.",
+      "section": "level3"
+    },
+    {
       "id": "term-web-mitm",
       "term": "Man-in-the-Middle",
       "definition": "Angriff, bei dem sich jemand unbemerkt zwischen Browser und Server schaltet, um Daten mitzulesen oder zu verändern.",
@@ -1177,6 +1348,12 @@
       "id": "term-web-hydration",
       "term": "Hydration",
       "definition": "Der Browser übernimmt vom Server vorgerendertes HTML und macht es per JavaScript interaktiv, statt es neu aufzubauen.",
+      "section": "level3"
+    },
+    {
+      "id": "term-web-ssl-stripping",
+      "term": "SSL-Stripping",
+      "definition": "Angriff, bei dem jemand im Netz die Weiterleitung von http auf https unterdrückt und die Verbindung unverschlüsselt hält.",
       "section": "level3"
     }
   ]
