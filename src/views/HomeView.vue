@@ -311,7 +311,7 @@ summary:focus-visible {
    so 20+ decks need no per-breakpoint rules. */
 .tiles {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
   gap: var(--space-sm);
 }
 

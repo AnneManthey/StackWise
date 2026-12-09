@@ -84,6 +84,7 @@ watch(
           :answer="store.current.answer"
           :choices="store.current.choices"
           :explanation="store.current.explanation"
+          :code="store.current.typedAnswers.length > 0"
           @grade="store.grade"
         />
         <TypedAnswer

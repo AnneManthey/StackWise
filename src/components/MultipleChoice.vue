@@ -16,6 +16,8 @@ const props = defineProps<{
   /** Wrong answers. */
   choices: string[]
   explanation?: string
+  /** Options are code, such as commands or SQL. Cards that can be typed have code answers. */
+  code?: boolean
 }>()
 
 const emit = defineEmits<{
@@ -96,7 +98,8 @@ function optionClass(option: string): string {
         >
           <StateIcon v-if="optionClass(option) === 'is-correct'" kind="right" />
           <StateIcon v-else-if="optionClass(option) === 'is-wrong'" kind="not-yet" />
-          <span class="option-text">{{ option }}</span>
+          <code v-if="code" class="option-text option-code">{{ option }}</code>
+          <span v-else class="option-text">{{ option }}</span>
           <kbd class="key" aria-hidden="true">{{ index + 1 }}</kbd>
         </button>
       </li>
@@ -131,6 +134,15 @@ function optionClass(option: string): string {
 
 .option-text {
   flex: 1;
+}
+
+/* Plain monospace without the inline code box, the button is already the frame. */
+.option-code {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--font-mono);
+  font-weight: 400;
 }
 
 /* After answering the buttons are locked, but their text stays easy to read. */

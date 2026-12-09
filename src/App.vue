@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { RouterLink, RouterView } from 'vue-router'
+import { RouterLink, RouterView, useRoute } from 'vue-router'
 import LogoMark from '@/components/LogoMark.vue'
 import ThemeToggle from '@/components/ThemeToggle.vue'
 
 const main = ref<HTMLElement>()
+const route = useRoute()
 
 /** Moves the focus to the content without changing the address. */
 function skipToContent(): void {
@@ -26,7 +27,7 @@ function skipToContent(): void {
       <ThemeToggle />
     </div>
   </header>
-  <main id="main" ref="main" tabindex="-1">
+  <main id="main" ref="main" tabindex="-1" :class="{ wide: route.name === 'home' }">
     <RouterView />
   </main>
   <footer class="band app-footer">
@@ -62,7 +63,10 @@ function skipToContent(): void {
   border-bottom: 1px solid var(--color-border);
 }
 
+/* No wrapping in the header: on phones the tagline breaks instead,
+   so the theme toggle stays next to the logo. */
 .app-header .band-inner {
+  flex-wrap: nowrap;
   padding-block: var(--space-md);
 }
 
@@ -74,10 +78,16 @@ main {
   padding: var(--space-2xl) var(--space-md) var(--space-3xl);
 }
 
+/* The home page uses the width of the bands, so wide screens fit three deck tiles per row. */
+main.wide {
+  max-width: 80rem;
+}
+
 .brand {
   display: flex;
   align-items: center;
   gap: var(--space-md);
+  min-width: 0;
   color: var(--color-ink);
   text-decoration: none;
 }
